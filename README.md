@@ -129,6 +129,30 @@ NUMBA_CUDA_LOW_OCCUPANCY_WARNINGS=0 python benchmarks/benchmark_matchms.py
 
 The full-precision results include the dataset SHA-256, software versions, timings and peak memory for each row. [Benchmark script](benchmarks/benchmark_matchms.py) · [Measured results](benchmarks/rtx4060.json)
 
+## Multi-GPU Validation & Scaling
+
+Both GPUs ran the same `simms-gpu 1.0.0` wheel in fresh Python 3.12 environments. The wheel smoke test exercised all nine GPU scorers. All 13 dense matchms comparisons met the [RTX 4060 benchmark](#rtx-4060-laptop-benchmark) parity tolerances, and the 1,024-spectrum transitive alignment matched the CPU reference exactly on both GPUs.
+
+| GPU | Architecture | Wheel extras | PyTorch / CUDA runtime | Pytest | Transitive alignment, warm GPU / CPU (s) |
+|---|---|---|---:|---:|---:|
+| [NVIDIA GeForce RTX 4090](benchmarks/vast_rtx_4090.json) | Ada Lovelace | `cu12,fingerprints` | 2.10.0 / 12.8 | 341/341 | 0.102 / 17.47 |
+| [NVIDIA A100-SXM4-80GB](benchmarks/vast_a100_sxm4.json) | Ampere | `cu13,fingerprints` | 2.15.0 / 13.2 | 341/341 | 0.097 / 32.97 |
+
+Each cell gives **million pairs/s / peak process VRAM (MiB)** for one warmed call with prepacked FP64 `PeakArrays` and tile size 256. Torch returns a dense device tensor. Sparse applies `min_score=0.7` on the GPU and returns the retained coordinates and scores on the host. Throughput counts every evaluated pair. NVML samples process memory every 5 ms, including the CUDA context and allocator caches.
+
+| Scorer | Output | RTX 4090, 4,096 × 2,048 | A100, 4,096 × 2,048 | RTX 4090, 9,000 × 2,048 | A100, 9,000 × 2,048 |
+|---|---|---:|---:|---:|---:|
+| `CudaCosineGreedy` | Torch | 11.24 / 8,480 | 11.22 / 9,502 | 11.04 / 9,110 | 11.27 / 10,132 |
+| `CudaCosineGreedy` | Sparse | 11.08 / 8,544 | 11.11 / 9,566 | 10.40 / 9,252 | 11.02 / 10,274 |
+| `CudaModifiedCosineGreedy` | Torch | 10.80 / 8,544 | 10.79 / 9,566 | 10.05 / 9,534 | 10.68 / 10,556 |
+| `CudaModifiedCosineGreedy` | Sparse | 10.67 / 8,546 | 10.60 / 9,568 | 9.87 / 9,534 | 10.61 / 10,556 |
+| `CudaEntropyGreedy` | Torch | 34.11 / 8,546 | 24.51 / 9,568 | 37.39 / 9,534 | 25.59 / 10,556 |
+| `CudaEntropyGreedy` | Sparse | 31.83 / 8,546 | 22.22 / 9,568 | 34.67 / 9,534 | 24.32 / 10,556 |
+| `CudaCosineLinear` | Torch | 54.45 / 8,546 | 36.42 / 9,568 | 57.96 / 9,534 | 38.04 / 10,556 |
+| `CudaCosineLinear` | Sparse | 47.67 / 8,546 | 31.48 / 9,568 | 50.71 / 9,534 | 33.93 / 10,556 |
+
+GNPS-10k yielded 9,977 eligible spectra in file order. The 8,388,608-pair run used the first 4,096 references and the next 2,048 queries. The 18,432,000-pair run used the first 9,000 references and the last 2,048 queries, including 1,071 spectra present on both sides. Each GPU report includes the dataset and wheel checksums, package versions, exact slices, probe code, timings and memory measurements.
+
 ## How do I get reference IDs, query IDs and scores as arrays?
 
 Use `min_score` for an inclusive threshold on the GPU. Cosine scorers also accept `min_matches`. Each selected field is available as a SciPy `coo_array`. Its row and column indices refer to positions in your two input collections.
