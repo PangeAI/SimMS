@@ -88,6 +88,8 @@ for edge in result.transitive_edges:
     print(edge.score, result.paths[key], result.peak_pairs[key])
 ```
 
+The aligner is available by explicit import. `simms.similarity.__all__` lists the pairwise scorers. Use `aligner.sparse_matrix(spectra, min_score=0.8)` to filter the final edges after path selection.
+
 Pass `base_scores=...` to `align`, `matrix`, or `sparse_matrix` to reuse dense or sparse direct scores with both `score` and `matches` fields. Use the same spectrum order and preprocessing as the original calculation. Paths use input spectrum indices. Peak pairs use zero-based indices after precursor and noise filtering. The score matrices store edges symmetrically with a zero diagonal. Use `result.to_dict()` to serialize the paths and evidence to JSON.
 
 ## RTX 4060 Laptop benchmark
@@ -129,13 +131,19 @@ The full-precision results include the dataset SHA-256, software versions, timin
 
 ## How do I get reference IDs, query IDs and scores as arrays?
 
-Use a predicate on the full pair result. Each selected field is available as a SciPy `coo_array`. Its row and column indices refer to positions in your two input collections.
+Use `min_score` for an inclusive threshold on the GPU. Cosine scorers also accept `min_matches`. Each selected field is available as a SciPy `coo_array`. Its row and column indices refer to positions in your two input collections.
 
 ```python
-hits = sim.sparse_matrix(refs, queries, score_filter=lambda s: s["score"] >= 0.75)
+hits = sim.sparse_matrix(refs, queries, min_score=0.75)
 coo = hits.to_coo("score")
 ref_idx, query_idx, values = coo.row, coo.col, coo.data
 matched_peaks = hits.to_coo("matches").data  # same stored coordinates
+```
+
+For a custom rule, pass a Python predicate. When combined with a threshold, it receives only the surviving full scores, before field projection.
+
+```python
+hits = sim.sparse_matrix(refs, queries, min_score=0.75, score_filter=lambda s: 3 <= s["matches"] <= 10)
 ```
 
 Use `idx_row` and `idx_col` to score only a supplied set of coordinate pairs. Repeated coordinates count once. In a commutative self-comparison, either triangle selects the pair and both directions are returned. Thresholding alone still evaluates the pairs before selecting which results to store.

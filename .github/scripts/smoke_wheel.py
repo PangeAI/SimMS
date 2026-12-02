@@ -50,6 +50,11 @@ def main(version):
         if "matches" in expected.score_fields:
             assert planes[1] == expected.to_array("matches").item() == 2
         print(f"Cuda{name}: {planes.tolist()} ({actual.device})")
+    network = gpu.CudaTransitiveAlignment(min_direct_matches=2).sparse_matrix([spectrum, spectrum])
+    matches = network.to_coo("matches")
+    assert sorted(zip(matches.row, matches.col, matches.data)) == [(0, 1, 2), (1, 0, 2)]
+    np.testing.assert_allclose(network.to_coo("score").data, [1.0, 1.0], atol=1e-12, rtol=0)
+    print("CudaTransitiveAlignment: one symmetric direct edge")
     print(f"simms-gpu {version} from {simms.__file__}")
 
 

@@ -90,59 +90,89 @@ class CudaSimilarity(BaseSimilarityWithSparse):
                 columns[c] = list(dict.fromkeys(positions))
         return tiles
 
+    def _filtered_tiles(self, tiles, symmetric, min_score, min_matches, score_filter=None, diagonal=0):
+        """Yield retained upper-triangle or rectangular coordinates and full host records."""
+        predicate = score_filter
+        if predicate is None and getattr(self.keep_score, "__func__", None) is not BaseSimilarityWithSparse.keep_score:
+            predicate = self.keep_score
+        structured = self.is_structured_score
+        score_dtype = self.score_datatype["score"] if structured else self.score_datatype
+        for rs, cs, positions, tile in tiles:
+            score = tile[0] if structured else tile
+            keep = None
+            if min_score is not None:
+                # Compare at the precision of the public NumPy score and threshold.
+                dtype = np.result_type(score_dtype, min_score)
+                keep = score.to(getattr(torch, dtype.name)) >= min_score
+            if min_matches is not None:
+                enough = tile[1].double() >= min_matches
+                keep = enough if keep is None else keep & enough
+            if predicate is None and keep is None:
+                keep = score != 0
+                if structured:
+                    keep &= tile[1] != 0
+
+            width = cs.stop - cs.start
+            if symmetric and rs == cs and positions is None:
+                # Explicit coordinates have already been canonicalized and deduplicated.
+                if keep is None:
+                    keep = torch.ones_like(score, dtype=torch.bool)
+                keep.view(-1, width).triu_(diagonal)
+
+            if keep is None:
+                # An arbitrary Python predicate needs every remaining candidate.
+                local = np.arange(score.numel()) if positions is None else positions
+            else:
+                indices = torch.nonzero(keep).flatten()
+                if not indices.numel():
+                    continue
+                tile = tile.index_select(-1, indices)
+                local = indices.cpu().numpy()
+                if positions is not None:
+                    local = positions[local]
+            host = tile.cpu().numpy()
+            if structured:
+                values = np.empty(len(local), dtype=self.score_datatype)
+                values["score"], values["matches"] = host
+            else:
+                values = host
+            if predicate is not None:
+                keep = np.fromiter(map(predicate, self._predicate_values(values)), bool, count=len(local))
+                local, values = local[keep], values[keep]
+            if len(local):
+                i, j = np.divmod(local, width)
+                yield i + rs.start, j + cs.start, values
+
+    _predicate_values = staticmethod(iter)
+
     def sparse_matrix(
-        self,
-        spectra_1,
-        spectra_2=None,
-        idx_row=None,
-        idx_col=None,
-        score_fields=None,
-        score_filter=None,
-        progress_bar=True,
+        self, spectra_1, spectra_2=None, idx_row=None, idx_col=None,
+        score_fields=None, score_filter=None, progress_bar=True, *, min_score=None, min_matches=None,
     ):
-        """Filter complete, recovered scores before projecting fields into COO arrays."""
+        """Apply inclusive device thresholds before any callable and field projection."""
         fields = self._fields(score_fields)
         left, right, symmetric = self._inputs(spectra_1, spectra_2)
-        shape = (len(left), len(right))
+        # SciPy sparse fingerprint matrices expose their number of rows only via shape.
+        shape = tuple(data.shape[0] if hasattr(data, "shape") else len(data) for data in (left, right))
         requested = self._coordinate_tiles(idx_row, idx_col, shape, symmetric)
-        rows, cols, values = [], [], []
-        for rs, cs, positions, tile in self._tiles(left, right, symmetric, requested, progress_bar):
-            score, matches = tile.cpu().numpy()
-            if positions is None:
-                positions = np.arange(score.size)
-            i, j = np.divmod(positions, cs.stop - cs.start)
-            i, j = i + rs.start, j + cs.start
-            if symmetric and rs.start == cs.start:
-                upper = i <= j
-                i, j, score, matches = i[upper], j[upper], score[upper], matches[upper]
-            full = np.empty(len(i), dtype=self.score_datatype)
-            full["score"], full["matches"] = score, matches
-            if score_filter is None and type(self).keep_score is BaseSimilarityWithSparse.keep_score:
-                keep = (score != 0) & (matches != 0)
-            else:
-                predicate = self.keep_score if score_filter is None else score_filter
-                keep = np.fromiter((predicate(s) for s in full), dtype=bool, count=len(i))
-            if not keep.any():
-                continue
-            i, j, full = i[keep], j[keep], full[keep]
-            rows.append(i)
-            cols.append(j)
-            values.append(full)
+        tiles = self._tiles(left, right, symmetric, requested, progress_bar)
+        chunks = []
+        for i, j, values in self._filtered_tiles(tiles, symmetric, min_score, min_matches, score_filter):
+            chunks.append((i, j, values))
             if symmetric:
                 off = i != j
-                rows.append(j[off])
-                cols.append(i[off])
-                values.append(full[off])
+                chunks.append((j[off], i[off], values[off]))
+        if chunks:
+            rows, cols, values = map(np.concatenate, zip(*chunks))
+        else:
+            rows = cols = np.empty(0, dtype=np.intp)
+            values = np.empty(0, dtype=self.score_datatype)
+        return Scores(self._build_sparse_result(rows, cols, values, shape, fields))
 
-        def joined(parts, dtype):
-            return np.concatenate(parts) if parts else np.empty(0, dtype=dtype)
 
-        return Scores(
-            self._build_sparse_result(
-                joined(rows, np.intp),
-                joined(cols, np.intp),
-                joined(values, self.score_datatype),
-                shape,
-                fields,
-            )
-        )
+class _ScalarCudaSimilarity(CudaSimilarity):
+    def sparse_matrix(self, spectra_1, spectra_2=None, idx_row=None, idx_col=None,
+                      score_fields=None, score_filter=None, progress_bar=True, *, min_score=None):
+        """Apply an inclusive device score threshold before any callable."""
+        return super().sparse_matrix(spectra_1, spectra_2, idx_row, idx_col, score_fields,
+                                     score_filter, progress_bar, min_score=min_score)

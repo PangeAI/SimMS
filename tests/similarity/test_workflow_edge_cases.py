@@ -8,15 +8,17 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import torch
 from matchms import Pipeline, Scores, SpectraCollection, Spectrum, calculate_scores
 from matchms import similarity as cpu
 from matchms.importing import load_from_mgf
 from matchms.pipeline import create_workflow
 from rdkit.Chem.rdFingerprintGenerator import GetMorganGenerator
+from scipy.sparse import coo_array
 
 from simms import PeakArrays
 from simms import similarity as gpu
-from simms.utils import download, process_spectrum
+from simms.utils import download, get_device, process_spectrum
 from tests.utils import assert_scores_equal
 
 
@@ -144,6 +146,92 @@ def test_sparse_coordinates_filters_and_projection(cls):
     if len(sim.score_fields) == 1:
         with pytest.raises(ValueError, match="score field"):
             sim.sparse_matrix(rows, score_fields=["matches"])
+
+
+@pytest.mark.github_ci
+@pytest.mark.parametrize("cls", METHODS)
+@pytest.mark.parametrize("symmetric", [True, False], ids=["self", "rectangular"])
+@pytest.mark.parametrize("explicit", [False, True], ids=["all_pairs", "coordinates"])
+def test_sparse_thresholds_match_callable(cls, symmetric, explicit):
+    rows = [spectrum([50, 60 + i], compound=i) for i in range(3)]
+    rhs = None if symmetric else rows[1:]
+    sim = cls(batch_size=2, **parameters(cls))
+    options = {"score_fields": sim.score_fields[::-1], "progress_bar": False}
+    if explicit:
+        options.update(idx_row=[2, 1, 1, 0, 0], idx_col=[0, 0, 1, 1, 1])
+    thresholds = {"min_score": 0.125}
+    if sim.is_structured_score:
+        thresholds["min_matches"] = 2
+
+    def keep(s):
+        return s["score"] >= 0.125 and s["matches"] >= 2 if sim.is_structured_score else s >= 0.125
+
+    actual = sim.sparse_matrix(rows, rhs, **thresholds, **options)
+    expected = sim.sparse_matrix(rows, rhs, score_filter=keep, **options)
+    empty = sim.sparse_matrix(rows, rhs, min_score=2, **options)
+    assert actual.shape == expected.shape == empty.shape == (3, 3 if symmetric else 2)
+    assert actual.score_fields == expected.score_fields == sim.score_fields[::-1]
+    for field in actual.score_fields:
+        a, b, e = (result.to_coo(field) for result in (actual, expected, empty))
+        assert isinstance(a, coo_array) and isinstance(e, coo_array)
+        assert a.dtype == b.dtype == e.dtype
+        assert e.nnz == 0
+        assert a.nnz == len(set(zip(a.row, a.col)))
+        for attr in ("row", "col", "data"):
+            np.testing.assert_array_equal(getattr(a, attr), getattr(b, attr))
+
+
+@pytest.mark.github_ci
+@pytest.mark.parametrize("cls", [gpu.CudaCosineLinear, gpu.CudaEntropyGreedy, gpu.CudaBinnedEmbeddingSimilarity])
+def test_sparse_device_compaction_boundaries_and_custom_predicates(cls, monkeypatch):
+    # Inject the same recovered tile to cover NaN, exact ties, explicit zero
+    # fields and a float64 threshold between adjacent float32 scores.
+    sim = cls(dtype=np.float32) if cls is gpu.CudaEntropyGreedy else cls(precision="float32")
+    structured = sim.is_structured_score
+    data = [[float("nan"), 0, 0.5, 0.75], [2, 2, 0, 2]]
+    tile = torch.tensor(data if structured else data[0], dtype=torch.float32, device=get_device())
+    monkeypatch.setattr(sim, "_inputs", lambda *args: (range(1), range(4), False))
+    monkeypatch.setattr(sim, "_tiles", lambda *args: [(slice(0, 1), slice(0, 4), None, tile)])
+    transfers = []
+    cpu = torch.Tensor.cpu
+
+    def track_cpu(tensor, *args, **kwargs):
+        transfers.append(tensor.shape[-1])
+        return cpu(tensor, *args, **kwargs)
+
+    monkeypatch.setattr(torch.Tensor, "cpu", track_cpu)
+    def scores(**kwargs):
+        return sim.sparse_matrix([], progress_bar=False, **kwargs)
+
+    default = scores().to_coo("score")
+    assert default.col.tolist() == ([0, 3] if structured else [0, 2, 3])
+    assert np.isnan(default.data[0])
+    assert max(transfers) == default.nnz
+    transfers.clear()
+    called = []
+
+    def keep(s):
+        value = s["score"] if structured else s
+        called.append(float(value))
+        return value == 0.75
+
+    result = scores(min_score=0.5, score_filter=keep, score_fields=["matches"] if structured else ["score"])
+    assert called == [0.5, 0.75]
+    assert max(transfers) == 2
+    assert result.to_coo(result.score_fields[0]).col.tolist() == [3]
+    higher = np.nextafter(np.float64(0.5), np.inf)
+    assert scores(min_score=higher).to_coo("score").col.tolist() == [3]
+    assert scores(min_score=np.nan).to_coo("score").nnz == 0
+    if structured:
+        assert scores(min_matches=2).to_coo("matches").col.tolist() == [0, 1, 3]
+        assert scores(min_score=0, min_matches=2).to_coo("matches").col.tolist() == [1, 3]
+    monkeypatch.setattr(sim, "keep_score", keep)
+    called.clear()
+    assert scores().to_coo("score").col.tolist() == [3]
+    assert len(called) == 4 and np.isnan(called[0])
+    called.clear()
+    assert scores(min_score=0.75).to_coo("score").col.tolist() == [3]
+    assert called == [0.75]
 
 
 @pytest.mark.github_ci

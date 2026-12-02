@@ -12,13 +12,12 @@ from matchms.similarity.entropy_greedy import (
     _entropy_neutral_loss_similarity_greedy,
 )
 from matchms.similarity.flash_utils import _clean_and_weight
-from matchms.similarity.base_similarity import BaseSimilarityWithSparse
 from numba import cuda
 from tqdm import tqdm
 
 from ..peaks import _spectrum_rows
 from ..utils import get_device
-from ._base import CudaSimilarity
+from ._base import _ScalarCudaSimilarity
 from .CudaCosineGreedy import _positive_int, _scratch_size
 from .spectrum_similarity_functions import ENTROPY_HYBRID_CAP, entropy_kernel
 
@@ -42,7 +41,7 @@ class _Prepared:
         return tuple(torch.as_tensor(a, device=device) for a in arrays), int(np.diff(offsets).max())
 
 
-class CudaEntropyGreedy(CudaSimilarity, EntropyGreedy):
+class CudaEntropyGreedy(_ScalarCudaSimilarity, EntropyGreedy):
     """Li spectral entropy with matchms preprocessing and greedy matching order.
 
     Set weighted=False to normalize intensities without Li weighting. batch_size
@@ -179,38 +178,7 @@ class CudaEntropyGreedy(CudaSimilarity, EntropyGreedy):
                 result[cols, rows] = tile.T
         return Scores({"score": result}) if array_type == "scores" else result
 
-    def sparse_matrix(self, spectra_1, spectra_2=None, idx_row=None, idx_col=None,
-                      score_fields=None, score_filter=None, progress_bar=True):
-        fields = self._fields(score_fields)
-        left, right, symmetric = self._inputs(spectra_1, spectra_2)
-        shape = (len(left), len(right))
-        requested = self._coordinate_tiles(idx_row, idx_col, shape, symmetric)
-        chunks = []
-        for rows, cols, positions, tile in self._tiles(left, right, symmetric, requested, progress_bar):
-            scores = tile.cpu().numpy()
-            width = cols.stop - cols.start
-            if positions is None:
-                if symmetric and rows.start == cols.start:
-                    i, j = np.triu_indices(width)
-                    scores = scores[i * width + j]
-                    positions = i * width + j
-                else:
-                    positions = np.arange(len(scores))
-            if score_filter is None and type(self).keep_score is BaseSimilarityWithSparse.keep_score:
-                keep = scores != 0
-            else:
-                keep = np.fromiter((self._should_keep(np.asarray(v), score_filter) for v in scores),
-                                   dtype=bool, count=len(scores))
-            if keep.any():
-                i, j = np.divmod(positions[keep], width)
-                i, j, values = i + rows.start, j + cols.start, scores[keep]
-                chunks.append((i, j, values))
-                if symmetric:
-                    off = i != j
-                    chunks.append((j[off], i[off], values[off]))
-        if chunks:
-            rows, cols, values = map(np.concatenate, zip(*chunks))
-        else:
-            rows = cols = np.empty(0, dtype=np.intp)
-            values = np.empty(0, dtype=self.dtype)
-        return Scores(self._build_sparse_result(rows, cols, values, shape, fields))
+    # EntropyGreedy callbacks receive a zero-dimensional array for each scalar.
+    @staticmethod
+    def _predicate_values(values):
+        return map(np.asarray, values)

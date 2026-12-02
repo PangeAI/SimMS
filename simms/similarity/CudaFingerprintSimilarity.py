@@ -170,6 +170,7 @@ class CudaFingerprintSimilarity(_TiledVectorSimilarity, FingerprintSimilarity):
         score_filter=None,
         progress_bar=True,
         *,
+        min_score=None,
         fingerprints_1=None,
         fingerprints_2=None,
     ):
@@ -177,7 +178,8 @@ class CudaFingerprintSimilarity(_TiledVectorSimilarity, FingerprintSimilarity):
         right = self._source(spectra_2, fingerprints_2)
         if left is None:
             raise ValueError("Either spectra_1 or fingerprints_1 must be provided.")
-        return super().sparse_matrix(left, right, idx_row, idx_col, score_fields, score_filter, progress_bar)
+        return super().sparse_matrix(left, right, idx_row, idx_col, score_fields, score_filter,
+                                     progress_bar, min_score=min_score)
 
     def pair(self, spectrum_1, spectrum_2):
         """Compare two vectors, single-row containers, or two spectra with a generator.

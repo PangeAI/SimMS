@@ -8,7 +8,7 @@ from scipy import sparse
 from tqdm import tqdm
 
 from ..utils import get_device
-from ._base import CudaSimilarity
+from ._base import _ScalarCudaSimilarity
 
 
 def tile_slices(shape, batch_size, symmetric, requested, progress_bar):
@@ -104,7 +104,7 @@ def _compact_csr(left, right):
     return a, a if left is right else compact(right)
 
 
-class _TiledVectorSimilarity(CudaSimilarity):
+class _TiledVectorSimilarity(_ScalarCudaSimilarity):
     """Scalar Scores and NumPy outputs live on the host. Torch returns a 2D device tensor."""
 
     is_commutative = True
@@ -169,53 +169,12 @@ class _TiledVectorSimilarity(CudaSimilarity):
         left, right, symmetric = self._inputs(spectra_1, spectra_2)
         return self._dense_vectors(left, right, symmetric, array_type, progress_bar)
 
-    def sparse_matrix(
-        self,
-        spectra_1,
-        spectra_2=None,
-        idx_row=None,
-        idx_col=None,
-        score_fields=None,
-        score_filter=None,
-        progress_bar=True,
-    ):
-        fields = self._fields(score_fields)
-        left, right, symmetric = self._inputs(spectra_1, spectra_2)
-        shape = left.shape[0], right.shape[0]
-        requested = self._coordinate_tiles(idx_row, idx_col, shape, symmetric)
-        rows, cols, values = [], [], []
-        for rs, cs, positions, tile in self._vector_tiles(left, right, symmetric, requested, progress_bar):
-            if positions is None:
-                positions = np.arange(tile.numel())
-            i, j = np.divmod(positions, tile.shape[1])
-            data = tile.flatten()[torch.as_tensor(positions, device=tile.device)].cpu().numpy()
-            i, j = rs.start + i, cs.start + j
-            if symmetric and rs == cs:
-                upper = i <= j
-                i, j, data = i[upper], j[upper], data[upper]
-            if score_filter is None and type(self).keep_score is CudaSimilarity.keep_score:
-                keep = data != 0
-            else:
-                predicate = self.keep_score if score_filter is None else score_filter
-                keep = np.fromiter(map(predicate, data), bool, count=len(data))
-            i, j, data = i[keep], j[keep], data[keep]
-            rows.append(i)
-            cols.append(j)
-            values.append(data)
-            if symmetric:
-                off = i != j
-                rows.append(j[off])
-                cols.append(i[off])
-                values.append(data[off])
-
-        def join(parts, dtype):
-            return np.concatenate(parts) if parts else np.empty(0, dtype=dtype)
-
-        return Scores(
-            self._build_sparse_result(
-                join(rows, int), join(cols, int), join(values, self.score_datatype), shape, fields
-            )
-        )
+    def _tiles(self, left, right, symmetric, requested, progress_bar):
+        for rows, cols, positions, tile in self._vector_tiles(left, right, symmetric, requested, progress_bar):
+            scores = tile.flatten()
+            if positions is not None:
+                scores = scores.index_select(0, torch.as_tensor(positions, device=tile.device))
+            yield rows, cols, positions, scores
 
 
 def _raw_matrix(references, queries, metric, batch_size, precision):

@@ -86,6 +86,19 @@ def test_supported_inputs_and_transitive_only_scores(kind):
 
 
 @pytest.mark.github_ci
+def test_sparse_output_threshold_preserves_bridge_paths():
+    rows = chain_spectra(2)
+    base = base_matrix(3, [(0, 1, 0.75, 6), (1, 2, 0.8, 6)])
+    method = CudaTransitiveAlignment()
+    scores = method.sparse_matrix(rows, base_scores=base, min_score=1)
+    np.testing.assert_array_equal(scores.to_array("score"), [[0, 0, 1], [0, 0, 0], [1, 0, 0]])
+    empty = method.sparse_matrix(rows, base_scores=base, min_score=np.nextafter(1.0, np.inf))
+    for field, dtype in [("score", np.float64), ("matches", np.intp)]:
+        coo = empty.to_coo(field)
+        assert isinstance(coo, coo_array) and coo.nnz == 0 and coo.dtype == dtype
+
+
+@pytest.mark.github_ci
 @pytest.mark.parametrize("rows", [[], chain_spectra(0), [spectrum([], [], 500), spectrum([], [], 500)]])
 def test_empty_singleton_and_empty_peak_rows(rows):
     result = CudaTransitiveAlignment().align(iter(rows))

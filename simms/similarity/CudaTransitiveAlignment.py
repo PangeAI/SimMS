@@ -53,10 +53,12 @@ class TransitiveAlignmentResult:
             ],
         }
 
-    def to_scores(self, *, sparse=False, transitive_only=False):
+    def to_scores(self, *, sparse=False, transitive_only=False, min_score=None):
         edges = self.transitive_edges if transitive_only else chain(self.direct_edges, self.transitive_edges)
         rows, cols, scores, counts = [], [], [], []
         for e in edges:
+            if min_score is not None and not e.score >= min_score:
+                continue
             rows.extend((e.row, e.col))
             cols.extend((e.col, e.row))
             scores.extend((e.score, e.score))
@@ -216,17 +218,14 @@ class CudaTransitiveAlignment:
         edges = []
         if len(peaks) < 2:
             return edges
-        for rows, cols, _, tile in self.direct._tiles(peaks, peaks, True, None, progress_bar):
-            score, matches = tile.cpu().numpy().reshape(2, rows.stop - rows.start, cols.stop - cols.start)
-            keep = (score >= self.min_direct_score) & (matches >= self.min_direct_matches)
-            if rows.start == cols.start:
-                keep = np.triu(keep, 1)
-            for i, j in zip(*np.nonzero(keep)):
-                edges.append(
-                    AlignmentEdge(
-                        int(rows.start + i), int(cols.start + j), float(score[i, j]), int(matches[i, j]), 1
-                    )
-                )
+        tiles = self.direct._tiles(peaks, peaks, True, None, progress_bar)
+        for rows, cols, values in self.direct._filtered_tiles(
+            tiles, True, self.min_direct_score, self.min_direct_matches, diagonal=1
+        ):
+            edges.extend(
+                AlignmentEdge(int(i), int(j), float(score), int(matches), 1)
+                for i, j, (score, matches) in zip(rows, cols, values)
+            )
         return sorted(edges, key=lambda e: (e.row, e.col))
 
     def align(self, spectra, *, base_scores=None, return_peak_pairs=False, progress_bar=False):
@@ -288,8 +287,9 @@ class CudaTransitiveAlignment:
             transitive_only=transitive_only
         )
 
-    def sparse_matrix(self, spectra, *, base_scores=None, transitive_only=False, progress_bar=False):
-        """Symmetric sparse matchms Scores with one stored entry per direction per edge."""
+    def sparse_matrix(self, spectra, *, base_scores=None, transitive_only=False, progress_bar=False,
+                      min_score=None):
+        """Return symmetric sparse scores for final edges meeting the optional min_score."""
         return self.align(spectra, base_scores=base_scores, progress_bar=progress_bar).to_scores(
-            sparse=True, transitive_only=transitive_only
+            sparse=True, transitive_only=transitive_only, min_score=min_score
         )
