@@ -33,6 +33,7 @@ def generator():
 @pytest.mark.parametrize("count,csr", [(False, False), (True, True), (True, False), (False, True)])
 @pytest.mark.parametrize("metric", ["cosine", "tanimoto"])
 def test_matchms_generated_and_stored_fingerprints(count, csr, metric):
+    pytest.importorskip("chemap")
     data = spectra()
     source = SpectraCollection(data)
     gen = generator()
@@ -126,11 +127,12 @@ def test_empty_sparse_rows_wide_csr_and_precision():
 def test_invalid_metadata_and_input_contract():
     gen = generator()
     invalid = [spectra()[3]]
-    for sim in [FingerprintSimilarity(gen), CudaFingerprintSimilarity(gen)]:
-        with pytest.raises(ValueError, match="container is empty"):
-            sim.matrix(invalid)
-        with pytest.raises(ValueError, match="Provide either"):
-            sim.matrix(invalid, fingerprints_1=Fingerprints(gen))
+    if pytest.importorskip("chemap", reason="chemap required for generator-backed Fingerprints"):
+        for sim in [FingerprintSimilarity(gen), CudaFingerprintSimilarity(gen)]:
+            with pytest.raises(ValueError, match="container is empty"):
+                sim.matrix(invalid)
+            with pytest.raises(ValueError, match="Provide either"):
+                sim.matrix(invalid, fingerprints_1=Fingerprints(gen))
     gpu = CudaFingerprintSimilarity()
     with pytest.raises(ValueError, match="2D"):
         gpu.matrix(np.arange(3))

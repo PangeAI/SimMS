@@ -42,7 +42,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/smoke"
           py="$RUNNER_TEMP/smoke/bin/python"
           "$py" -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          "$py" -m pip install dist/*.whl chemap
+          "$py" -m pip install dist/*.whl chemap nvidia-cuda-runtime
           cd "$RUNNER_TEMP"
           "$py" -I "$GITHUB_WORKSPACE/.github/scripts/smoke_wheel.py" "${RELEASE_TAG#v}"
       - uses: actions/upload-artifact@v4

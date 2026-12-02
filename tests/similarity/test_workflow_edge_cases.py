@@ -38,6 +38,7 @@ CHEMICALS = (
 
 def parameters(cls):
     if cls is gpu.CudaFingerprintSimilarity:
+        pytest.importorskip("chemap")
         return {"fingerprint_generator": GetMorganGenerator(radius=2, fpSize=64)}
     return {}
 
@@ -451,6 +452,7 @@ def test_configuration_with_numpy_parameters(cls):
 @pytest.mark.github_ci
 @pytest.mark.parametrize("count", [False, True])
 def test_unfolded_fingerprint_scores(count):
+    pytest.importorskip("chemap")
     from rdkit import Chem
 
     gen = GetMorganGenerator(radius=2)
