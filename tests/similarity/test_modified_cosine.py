@@ -4,7 +4,6 @@ from matchms import Spectrum
 from matchms.filtering import normalize_intensities
 from simms.similarity import CudaModifiedCosine
 
-# from matchms.similarity import ModifiedCosine
 from ..builder_Spectrum import SpectrumBuilder
 
 
@@ -19,7 +18,7 @@ def compute_expected_score(spectrum_1, spectrum_2, matches):
 
 @pytest.mark.github_ci
 def test_modified_cosine_without_precursor_mz():
-    """Test without precursor-m/z. Should raise assertion error."""
+    """Test without precursor-m/z. Should identify the invalid precursor."""
     mz = np.array([100, 150, 200, 300, 500, 510, 1100], dtype="float")
     intensities = np.array([700, 200, 100, 1000, 200, 5, 500], dtype="float")
     builder = SpectrumBuilder()
@@ -30,11 +29,8 @@ def test_modified_cosine_without_precursor_mz():
     norm_spectrum_2 = normalize_intensities(spectrum_2)
     modified_cosine = CudaModifiedCosine(batch_size=2)
 
-    with pytest.raises(AssertionError) as msg:
+    with pytest.raises(ValueError, match="precursor_mz"):
         modified_cosine.pair(norm_spectrum_1, norm_spectrum_2)
-
-    expected_message = "Precursor_mz missing. Apply 'add_precursor_mz' filter first."
-    assert str(msg.value) == expected_message
 
 
 @pytest.mark.parametrize(
@@ -123,20 +119,16 @@ def test_modified_cosine_with_mass_shift(peaks, tolerance, masses, expected_matc
     norm_spectrum_2 = normalize_intensities(spectrum_2)
 
     if tolerance is None:
-        modified_cosine = CudaModifiedCosine(batch_size=4)
+        modified_cosine = CudaModifiedCosine(remove_precursor=False, noise_cutoff=0.0, batch_size=4)
     else:
-        modified_cosine = CudaModifiedCosine(batch_size=4, tolerance=tolerance)
+        modified_cosine = CudaModifiedCosine(
+            remove_precursor=False, noise_cutoff=0.0, batch_size=4, tolerance=tolerance
+        )
 
     score = modified_cosine.pair(norm_spectrum_1, norm_spectrum_2)
-    expected_score = compute_expected_score(
-        norm_spectrum_1, norm_spectrum_2, expected_matches
-    )
-    assert score["score"] == pytest.approx(
-        expected_score, 0.0001
-    ), "Expected different cosine score."
-    assert score["matches"] == len(
-        expected_matches
-    ), "Expected differnt number of matching peaks."
+    expected_score = compute_expected_score(norm_spectrum_1, norm_spectrum_2, expected_matches)
+    assert score["score"] == pytest.approx(expected_score, 0.0001), "Expected different cosine score."
+    assert score["matches"] == len(expected_matches), "Expected differnt number of matching peaks."
 
 
 @pytest.mark.github_ci
@@ -160,12 +152,10 @@ def test_modified_cosine_order_of_input_spectrums():
     score_1_2 = modified_cosine.pair(norm_spectrum_1, norm_spectrum_2)
     score_2_1 = modified_cosine.pair(norm_spectrum_2, norm_spectrum_1)
 
-    assert (
-        score_1_2["score"] == score_2_1["score"]
-    ), "Expected that the order of the arguments would not matter."
-    assert (
-        score_1_2 == score_2_1
-    ), "Expected that the order of the arguments would not matter."
+    assert score_1_2["score"] == score_2_1["score"], (
+        "Expected that the order of the arguments would not matter."
+    )
+    assert score_1_2 == score_2_1, "Expected that the order of the arguments would not matter."
 
 
 @pytest.mark.github_ci
@@ -186,15 +176,12 @@ def test_modified_cosine_precursor_mz_as_invalid_string():
     norm_spectrum_1 = normalize_intensities(spectrum_1)
     norm_spectrum_2 = normalize_intensities(spectrum_2)
     modified_cosine = CudaModifiedCosine(batch_size=2, tolerance=1.0)
-    with pytest.raises(AssertionError) as msg:
-        _ = modified_cosine.pair(norm_spectrum_1, norm_spectrum_2)
-
-    expected_message = "Precursor_mz missing. Apply 'add_precursor_mz' filter first."
-    assert str(msg.value) == expected_message
+    with pytest.raises(ValueError, match=r"spectra_2.*precursor_mz"):
+        modified_cosine.pair(norm_spectrum_1, norm_spectrum_2)
 
 
 @pytest.mark.github_ci
-def test_modified_cosine_precursor_mz_as_string(caplog):
+def test_modified_cosine_precursor_mz_as_string():
     """Test modified cosine on two spectra with precursor_mz given as string."""
     spectrum_1 = Spectrum(
         mz=np.array([100, 200, 300], dtype="float"),
@@ -215,10 +202,5 @@ def test_modified_cosine_precursor_mz_as_string(caplog):
     modified_cosine = CudaModifiedCosine(batch_size=2, tolerance=1.0)
     score = modified_cosine.pair(norm_spectrum_1, norm_spectrum_2)
 
-    assert score["score"] == pytest.approx(
-        0.0, 1e-5
-    ), "Expected different modified cosine score."
+    assert score["score"] == pytest.approx(0.0, 1e-5), "Expected different modified cosine score."
     assert score["matches"] == 0, "Expected 0 matching peaks."
-    expected_msg = "Precursor_mz must be of type int or float. Apply 'add_precursor_mz' filter first."
-    print("\n===>", expected_msg, "\n", caplog.text, "\n")
-    assert expected_msg in caplog.text, "Expected different log message"

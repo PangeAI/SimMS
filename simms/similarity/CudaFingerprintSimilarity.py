@@ -1,8 +1,7 @@
 from typing import List, Literal, Union
 import numpy as np
 from matchms import Spectrum
-from matchms.similarity.BaseSimilarity import BaseSimilarity
-from sparsestack import StackedSparseArray
+from matchms.similarity.base_similarity import BaseSimilarity
 from .vector_similarity_functions import (
     cosine_similarity_matrix,
     dice_similarity_matrix,
@@ -171,12 +170,6 @@ class CudaFingerprintSimilarity(BaseSimilarity):
             similarity_matrix[
                 np.ix_(idx_fingerprints1, idx_fingerprints2)
             ] = cosine_similarity_matrix(fingerprints1, fingerprints2)
-        if array_type == "sparse":
-            scores_array = StackedSparseArray(len(references), len(queries))
-            scores_array.add_dense_matrix(
-                similarity_matrix.astype(self.score_datatype), ""
-            )
-            return scores_array
         if array_type == "numpy":
             return similarity_matrix.astype(self.score_datatype)
         raise NotImplementedError("Output array type is not yet implemented.")

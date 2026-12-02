@@ -1,16 +1,20 @@
 [project]
-name = "simms"
-version = "0.0.3a0"
+name = "simms-gpu"
+version = "1.0.0"
 description = "Faster Similarity for Mass Spec on GPU"
 authors = [
     {name="Tornike Onoprishvili", email="tornikeonoprishvili@gmail.com"}
 ]
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.8,<3.13"
+requires-python = ">=3.11,<3.15"
 dependencies = [
-    "matchms>=0.24",
-    "torch>=2.0.0",
+    "matchms>=1.0.0,<2.0.0",
+    "torch>=2.4.0",
+    "numba>=0.61",
+    "numba-cuda>=0.30",
+    "numpy>=2.0,<2.5",
+    "scipy>=1.11",
     "tqdm>=4.66.4",
     "joblib>=1.4.0",
     "requests>=2.31.0",
@@ -20,7 +24,6 @@ classifiers = [
     "Intended Audience :: Education",
     "Intended Audience :: Science/Research",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Programming Language :: Python :: 3",
 ]
@@ -32,17 +35,22 @@ keywords = [
     "CUDA",
 ]
 
+[project.optional-dependencies]
+cu12 = ["numba-cuda[cu12]>=0.30", "cuda-core<1.3"]
+cu13 = ["numba-cuda[cu13]>=0.30", "torch>=2.11"]
+fingerprints = ["chemap>=0.3.9"]
+
 [project.urls]
 homepage = "https://github.com/PangeAI/simms"
 repository = "https://github.com/PangeAI/simms"
 "Bug Tracker" = "https://github.com/PangeAI/simms/issues"
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
+requires = ["poetry-core>=2.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry]
-package-mode = true
+packages = [{include = "simms"}]
 
 [tool.poetry.group.docs]
 optional = true
