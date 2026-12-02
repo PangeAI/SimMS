@@ -1,13 +1,14 @@
-import logging
 import os
 import shutil
+import tempfile
 import time
 from pathlib import Path
 from typing import Iterable, Literal, Optional, Type
-import numpy as np
 import requests
 import torch
-from matchms import Spectrum
+from joblib import Memory
+from numba import cuda
+from matchms import Scores, Spectrum
 from matchms.filtering import (
     normalize_intensities,
     reduce_to_number_of_peaks,
@@ -15,24 +16,10 @@ from matchms.filtering import (
     select_by_mz,
     select_by_relative_intensity,
 )
-from matchms.similarity.BaseSimilarity import BaseSimilarity
+from matchms.similarity.base_similarity import BaseSimilarity
 
 
-try:
-    from joblib import Memory
-
-    cache = Memory(
-        "cache",
-        verbose=0,
-    ).cache
-except ImportError:
-
-    def nop(fun):
-        return fun
-
-    cache = nop
-
-logger = logging.getLogger("simms")
+cache = Memory("cache", verbose=0).cache
 
 
 def argbatch(lst: list, batch_size: int) -> Iterable[tuple[int, int]]:
@@ -58,40 +45,6 @@ def mkdir(p: Path, clean=False) -> Path:
     return p
 
 
-def spectra_peaks_to_tensor(
-    spectra: list,
-    dtype: str = "float32",
-    n_max_peaks: int = None,
-    ignore_null_spectra: bool = False,
-) -> tuple[np.ndarray, np.ndarray]:
-    """
-    Working with GPU requires us to have a fixed shape for mz/int arrays.
-    This isn't the case for real-life data, so we have to either pad or trim the spectra so that
-    all of them are the same size.
-
-    Returns:
-        spectra: [2, len(spectra)] float32
-        batch: [len(spectra)] int32
-    """
-    dynamic_shape = max(len(s.peaks) for s in spectra)
-    n_max_peaks = dynamic_shape if n_max_peaks is None else n_max_peaks
-
-    mz = np.empty((len(spectra), n_max_peaks), dtype=dtype)
-    int = np.empty((len(spectra), n_max_peaks), dtype=dtype)
-    batch = np.empty(len(spectra), dtype=np.int32)
-    for i, s in enumerate(spectra):
-        if s is not None:
-            # .to_numpy creates an unneeded copy - we don't need to do that twice
-            spec_len = min(len(s.peaks), n_max_peaks)
-            mz[i, :spec_len] = s._peaks.mz[:spec_len]
-            int[i, :spec_len] = s._peaks.intensities[:spec_len]
-            batch[i] = spec_len
-        elif s is None and ignore_null_spectra:
-            batch[i] = 0
-    spec = np.stack([mz, int], axis=0)
-    return spec, batch
-
-
 def process_spectrum(spectrum: Spectrum) -> Optional[Spectrum]:
     """
     One of the many ways to preprocess the spectrum - we use this by default.
@@ -104,23 +57,9 @@ def process_spectrum(spectrum: Spectrum) -> Optional[Spectrum]:
     return spectrum
 
 
-def download(
-    name: Literal[
-        "ALL_GNPS.mgf",
-        "ALL_GNPS.pickle",
-        "GNPS-random-1k.mgf",
-        "GNPS-random-10k.mgf",
-        "GNPS-LIBRARY.mgf",
-        "GNPS-LIBRARY.pickle",
-        "GNPS-LIBRARY-default-filter-nmax-2048.pickle",
-        "GNPS-LIBRARY-default-filter-nmax-1024.pickle",
-        "pesticides.mgf",
-        "GNPS-MSMLS.mgf",
-        "MASSBANK.mgf",
-    ]
-) -> str:
+def download(name: Literal["GNPS-random-10k.mgf", "pesticides.mgf"]) -> str:
     """
-    Downloads a set of sample spectra files from https://github.com/PangeAI/simms/releases/tag/samples-0.1
+    Downloads a set of sample spectra files from https://github.com/PangeAI/simms/releases/tag/sample-files
     Downloaded files are cached, and not re-downloaded after the initial call.
     """
     # Define the local file path
@@ -135,18 +74,19 @@ def download(
     # URL for downloading the file
     url = f"https://github.com/PangeAI/simms/releases/download/sample-files/{name}"
 
-    # Download the file using requests
-    response = requests.get(url, stream=True)
-    if response.status_code == 200:
-        with open(local_file, "wb") as f:
-            for chunk in response.iter_content(chunk_size=8192):
-                if chunk:  # Filter out keep-alive new chunks
-                    f.write(chunk)
-        return str(local_file)
-    else:
-        raise Exception(
-            f"Failed to download file from {url}. HTTP status code: {response.status_code}"
-        )
+    temp_path = None
+    try:
+        with requests.get(url, stream=True, timeout=60) as response:
+            response.raise_for_status()
+            with tempfile.NamedTemporaryFile(dir=local_dir, delete=False) as temp:
+                temp_path = Path(temp.name)
+                for chunk in response.iter_content(chunk_size=8192):
+                    temp.write(chunk)
+        os.replace(temp_path, local_file)
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+    return str(local_file)
 
 
 class Timer:
@@ -164,7 +104,7 @@ def get_correct_scores(
     queries: list,
     similarity_class: Type[BaseSimilarity],
     **similarity_parameters,
-) -> np.ndarray:
+) -> Scores:
     """
     MatchMS is quite slow for large number of spectra. To avoid re-calculating same scores with exact same arguments for testing,
     we cache the results on the disk and read them back if everything matches (class, args, all spectra involved).
@@ -172,12 +112,15 @@ def get_correct_scores(
     return similarity_class(**similarity_parameters).matrix(references, queries)
 
 
-def get_device() -> str:
-    """
-    Return device 'cpu' or 'cuda' if available.
-    """
-    if (
-        os.getenv("NUMBA_ENABLE_CUDASIM") == "1"
-    ):  # Used for testing the kernel then CUDA isn't available
+def get_device(*, require_cuda=False) -> str:
+    """Select the scoring device, allowing CPU vector math and the Numba simulator."""
+    if cuda.config.ENABLE_CUDASIM:
         return "cpu"
-    return "cuda" if torch.cuda.is_available() else "cpu"
+    if torch.cuda.is_available():
+        return "cuda"
+    if require_cuda:
+        raise RuntimeError(
+            "Spectral scoring requires CUDA. Install CUDA-enabled PyTorch and a compatible "
+            "NVIDIA driver, or set NUMBA_ENABLE_CUDASIM=1 before starting Python for testing."
+        )
+    return "cpu"

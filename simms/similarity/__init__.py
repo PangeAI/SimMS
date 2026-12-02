@@ -1,6 +1,24 @@
+from .CudaBinnedEmbeddingSimilarity import CudaBinnedEmbeddingSimilarity
 from .CudaCosineGreedy import CudaCosineGreedy
+from .CudaCosineLinear import CudaCosineLinear, CudaModifiedCosineLinear
+from .CudaEntropyGreedy import CudaEntropyGreedy
 from .CudaFingerprintSimilarity import CudaFingerprintSimilarity
-from .CudaModifiedCosine import CudaModifiedCosine
+from .CudaModifiedCosine import CudaModifiedCosine, CudaModifiedCosineGreedy
+from .CudaNeutralLossesCosine import CudaNeutralLossesCosine
+from .CudaTransitiveAlignment import CudaTransitiveAlignment as CudaTransitiveAlignment
+from .CudaTransitiveAlignment import TransitiveAlignmentResult as TransitiveAlignmentResult
 
 
-__all__ = ["CudaCosineGreedy", "CudaFingerprintSimilarity", "CudaModifiedCosine"]
+# Callers enumerate __all__ to discover pairwise similarities. The network
+# aligner and its result are available as explicit package imports above.
+__all__ = [
+    "CudaBinnedEmbeddingSimilarity",
+    "CudaCosineGreedy",
+    "CudaCosineLinear",
+    "CudaEntropyGreedy",
+    "CudaFingerprintSimilarity",
+    "CudaModifiedCosine",
+    "CudaModifiedCosineGreedy",
+    "CudaModifiedCosineLinear",
+    "CudaNeutralLossesCosine",
+]

@@ -1,12 +1,4 @@
-# This workflow will upload a Python Package using Twine when a release is created
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python#publishing-to-package-registries
-
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-
-name: Upload Python Package
+name: Publish simms-gpu
 
 on:
   release:
@@ -16,24 +8,57 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
-
+  build:
+    if: startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v3
-    - name: Set up Python
-      uses: actions/setup-python@v3
-      with:
-        python-version: '3.x'
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install build
-    - name: Build package
-      run: python -m build
-    - name: Publish package
-      uses: pypa/gh-action-pypi-publish@27b31702a0e7fc50959f5ad993c78deac1bdfc29
-      with:
-        user: __token__
-        password: ${{ secrets.PYPI_API_TOKEN }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify release version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          python - <<'PY'
+          import os, runpy, tomllib
+          from pathlib import Path
+          project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
+          version = runpy.run_path("simms/__version__.py")["__version__"]
+          assert project["name"] == "simms-gpu"
+          assert project["version"] == version and os.environ["RELEASE_TAG"] == f"v{version}"
+          PY
+      - name: Build and check sdist and wheel
+        run: |
+          python -m pip install build twine
+          python -m build
+          twine check --strict dist/*
+      - name: Smoke test installed wheel
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          NUMBA_CUDA_LOW_OCCUPANCY_WARNINGS: "0"
+          NUMBA_ENABLE_CUDASIM: "1"
+        run: |
+          python -m venv "$RUNNER_TEMP/smoke"
+          py="$RUNNER_TEMP/smoke/bin/python"
+          "$py" -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          "$py" -m pip install dist/*.whl chemap nvidia-cuda-runtime
+          cd "$RUNNER_TEMP"
+          "$py" -I "$GITHUB_WORKSPACE/.github/scripts/smoke_wheel.py" "${RELEASE_TAG#v}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

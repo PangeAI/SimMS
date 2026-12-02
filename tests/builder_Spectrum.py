@@ -2,6 +2,11 @@ import numpy as np
 from matchms import Spectrum
 
 
+def _peak_array(values):
+    array = np.asarray(values)
+    return array.copy() if array.dtype.kind == "f" else array.astype(float)
+
+
 class SpectrumBuilder:
     """Builder class to better handle Spectrum creation throughout all matchms unit tests."""
 
@@ -19,17 +24,11 @@ class SpectrumBuilder:
         )
 
     def with_mz(self, mz: np.ndarray):
-        if isinstance(mz, np.ndarray):
-            self._mz = np.copy(mz)
-        else:
-            self._mz = np.array(mz, dtype="float")
+        self._mz = _peak_array(mz)
         return self
 
     def with_intensities(self, intensities: np.ndarray):
-        if isinstance(intensities, np.ndarray):
-            self._intensities = np.copy(intensities)
-        else:
-            self._intensities = np.array(intensities, dtype="float")
+        self._intensities = _peak_array(intensities)
         return self
 
     def with_metadata(self, metadata: dict, metadata_harmonization: bool = False):
@@ -38,13 +37,12 @@ class SpectrumBuilder:
         return self
 
     def build(self) -> Spectrum:
-        spectrum = Spectrum(
+        return Spectrum(
             mz=self._mz,
             intensities=self._intensities,
             metadata=self._metadata,
             metadata_harmonization=self._metadata_harmonization,
         )
-        return spectrum
 
 
 def spectra_factory(key, values):

@@ -1,67 +1,20 @@
-from pathlib import Path
 import numpy as np
-from matchms import calculate_scores
-from matchms.filtering import (
-    default_filters,
-    normalize_intensities,
-    reduce_to_number_of_peaks,
-)
-from matchms.importing import load_from_mgf
+import pytest
+from matchms import SpectraCollection, calculate_scores
 from matchms.similarity import CosineGreedy
-from numba import cuda
+
+from simms import PeakArrays
 from simms.similarity import CudaCosineGreedy
-from simms.utils import download
+from tests.utils import assert_scores_equal
 
 
-def readme_fn():
-    from matchms import calculate_scores
-    from matchms.importing import load_from_mgf
-    from simms.similarity import (
-        CudaCosineGreedy,
-        CudaFingerprintSimilarity,
-        CudaModifiedCosine,
-    )
-    from simms.utils import download
-
-    sample_file = download("pesticides.mgf")
-    references = list(load_from_mgf(sample_file))
-    queries = list(load_from_mgf(sample_file))
-
-    similarity_function = CudaCosineGreedy()
-
-    scores = calculate_scores(
-        references=references,
-        queries=queries,
-        similarity_function=similarity_function,
-    )
-
-    scores.scores_by_query(queries[42], "CudaCosineGreedy_score", sort=True)
-    return scores
-
-
-def test_readme_not_fail():
-    readme_fn()
-
-
-def test_readme_correct():
-
-    scores_cu = readme_fn()
-
-    from matchms import calculate_scores
-    from matchms.importing import load_from_mgf
-    from matchms.similarity import CosineGreedy
-    from simms.utils import download
-
-    sample_file = download("pesticides.mgf")  # Download sample file
-    references = list(load_from_mgf(sample_file))  # Read using MatchMS
-    queries = list(load_from_mgf(sample_file))
-
-    scores = calculate_scores(
-        references=references,
-        queries=queries,
-        similarity_function=CosineGreedy(),
-    )
-    assert np.isclose(
-        scores._scores["CosineGreedy_score"],
-        scores_cu._scores["CudaCosineGreedy_score"],
-    ).all()
+@pytest.mark.github_ci
+def test_readme_quickstart(pesticides):
+    refs, queries = SpectraCollection(pesticides[:4]), SpectraCollection(pesticides[2:5])
+    sim = CudaCosineGreedy()
+    actual = calculate_scores(refs, queries, sim)
+    expected = calculate_scores(list(refs), list(queries), CosineGreedy())
+    assert_scores_equal(actual, expected)
+    tensor = sim.matrix(PeakArrays.from_spectra(refs), PeakArrays.from_spectra(queries), array_type="torch")
+    np.testing.assert_array_equal(tensor[0].cpu(), expected.to_array("score"))
+    np.testing.assert_array_equal(tensor[1].cpu(), expected.to_array("matches"))

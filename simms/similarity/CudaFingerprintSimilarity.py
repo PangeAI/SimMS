@@ -1,182 +1,207 @@
-from typing import List, Literal, Union
+"""Tiled GPU similarity of matchms molecular fingerprints."""
+
+import json
+from itertools import chain
+
 import numpy as np
-from matchms import Spectrum
-from matchms.similarity.BaseSimilarity import BaseSimilarity
-from sparsestack import StackedSparseArray
-from .vector_similarity_functions import (
-    cosine_similarity_matrix,
-    dice_similarity_matrix,
-    jaccard_similarity_matrix,
-)
+import torch
+from matchms import Fingerprints
+from matchms.similarity import FingerprintSimilarity
+from scipy import sparse
+
+from ..peaks import PeakArrays
+from .vector_similarity_functions import _TiledVectorSimilarity
 
 
-class CudaFingerprintSimilarity(BaseSimilarity):
-    """Calculate similarity between molecules based on their fingerprints.
+class CudaFingerprintSimilarity(_TiledVectorSimilarity, FingerprintSimilarity):
+    """Compute one score per pair of valid unique compounds in matchms fingerprint order.
 
-    For this similarity measure to work, fingerprints are expected to be derived
-    by running :meth:`~matchms.filtering.add_fingerprint`.
-
-    Code example:
-
-    .. testcode::
-
-    >>> import numpy as np
-    >>> from matchms import calculate_scores
-    >>> from matchms import Spectrum
-    >>> from matchms.filtering import add_fingerprint
-    >>> from simms.similarity import CudaFingerprintSimilarity
-    >>> spectrum_1 = Spectrum(mz=np.array([], dtype="float"),
-    ...                       intensities=np.array([], dtype="float"),
-    ...                       metadata={"smiles": "CCC(C)C(C(=O)O)NC(=O)CCl"})
-    >>> spectrum_2 = Spectrum(mz=np.array([], dtype="float"),
-    ...                       intensities=np.array([], dtype="float"),
-    ...                       metadata={"smiles": "CC(C)C(C(=O)O)NC(=O)CCl"})
-    >>> spectrum_3 = Spectrum(mz=np.array([], dtype="float"),
-    ...                       intensities=np.array([], dtype="float"),
-    ...                       metadata={"smiles": "C(C(=O)O)(NC(=O)O)S"})
-    >>> spectrums = [spectrum_1, spectrum_2, spectrum_3]
-    >>> # Add fingerprints
-    >>> spectrums = [add_fingerprint(x, nbits=256) for x in spectrums]
-    >>> # Specify type and calculate similarities
-    >>> similarity_measure = CudaFingerprintSimilarity("jaccard")
-    >>> scores = calculate_scores(spectrums, spectrums, similarity_measure)
-    >>> print(np.round(scores.scores.to_array(), 3))
-    [[1.    0.878 0.415]
-     [0.878 1.    0.444]
-     [0.415 0.444 1.   ]]
-
+    Pass spectra and a chemap generator, existing Fingerprints containers, or
+    precomputed 2D arrays with fingerprint_generator=None. Jaccard aliases
+    generalized Tanimoto. Dice uses twice the sum of minima divided by the sum
+    of both vectors (two empty vectors score zero for Dice and one for Tanimoto).
     """
-
-    is_commutative = True
-    score_datatype = np.float32
 
     def __init__(
         self,
-        similarity_measure: Literal["cosine", "dice", "jaccard"] = "jaccard",
-        set_empty_scores: Union[float, int, str] = "nan",
-        batch_size: int = 2048,
+        fingerprint_generator=None,
+        similarity_measure="tanimoto",
+        set_empty_scores="nan",
+        ignore_stereochemistry=False,
+        count=False,
+        folded=True,
+        return_csr=False,
+        invalid_policy="raise",
+        *,
+        batch_size=2048,
+        precision="float64",
+        **fingerprint_config_kwargs,
     ):
-        """
+        if similarity_measure not in ("cosine", "tanimoto", "jaccard", "dice"):
+            raise ValueError("Unknown similarity measure")
+        if isinstance(fingerprint_generator, dict):
+            from rdkit.Chem.rdFingerprintGenerator import FingerprintGeneratorFromJSON
 
-        Parameters
-        ----------
-        similarity_measure:
-            Chose similarity measure form "cosine", "dice", "jaccard".
-            The default is "jaccard".
-        set_empty_scores:
-            Define what should be given instead of a similarity score in cases
-            where fingprints are missing. The default is "nan", which will return
-            np.nan's in such cases.
-        """
-        self.set_empty_scores = set_empty_scores
-        assert similarity_measure in [
-            "cosine",
-            "dice",
-            "jaccard",
-        ], "Unknown similarity measure."
+            fingerprint_generator = FingerprintGeneratorFromJSON(json.dumps(fingerprint_generator))
+        weights = fingerprint_config_kwargs.get("unfolded_weights")
+        if weights is not None:
+            # JSON object keys are strings. chemap looks up integer feature IDs.
+            fingerprint_config_kwargs["unfolded_weights"] = {int(k): float(v) for k, v in weights.items()}
+        super().__init__(
+            fingerprint_generator,
+            "cosine" if similarity_measure == "cosine" else "tanimoto",
+            set_empty_scores,
+            ignore_stereochemistry,
+            count,
+            folded,
+            return_csr,
+            invalid_policy,
+            **fingerprint_config_kwargs,
+        )
         self.similarity_measure = similarity_measure
-        self.batch_size = batch_size
+        self._configure_tiles(batch_size, precision)
 
-    def pair(self, reference: Spectrum, query: Spectrum) -> float:
-        """Calculate fingerprint based similarity score between two spectra.
+    @property
+    def _metric(self):
+        return self.similarity_measure
 
-        Parameters
-        ----------
-        reference
-            Single reference spectrum.
-        query
-            Single query spectrum.
-        """
-        fingerprint_ref = reference.get("fingerprint")
-        fingerprint_query = query.get("fingerprint")
+    def to_dict(self):
+        parameters = super().to_dict()
+        if self.fingerprint_generator is not None:
+            if not hasattr(self.fingerprint_generator, "ToJSON"):
+                raise TypeError("Serializing a fingerprint generator requires RDKit's ToJSON support")
+            parameters["fingerprint_generator"] = json.loads(self.fingerprint_generator.ToJSON())
+        config = dict(parameters.pop("fingerprint_config_kwargs"))
+        if config.get("folded_weights") is not None:
+            config["folded_weights"] = np.asarray(config["folded_weights"]).tolist()
+        return {**parameters, **config}
 
-        if self.similarity_measure == "jaccard":
-            return jaccard_similarity_matrix([fingerprint_ref], [fingerprint_query])
+    def _vectors(self, data):
+        if isinstance(data, Fingerprints):
+            return self._fingerprint_matrix(data)
+        if (
+            isinstance(data, torch.Tensor)
+            or sparse.issparse(data)
+            or (isinstance(data, np.ndarray) and data.ndim == 2)
+        ):
+            if self.fingerprint_generator is not None:
+                raise ValueError("Precomputed arrays require fingerprint_generator=None")
+            if data.ndim != 2:
+                raise ValueError("Expected a 2D fingerprint matrix")
+            if isinstance(data, torch.Tensor) and data.layout == torch.sparse_csr:
+                data = data.detach().cpu()
+                return sparse.csr_matrix(
+                    (data.values().numpy(), data.col_indices().numpy(), data.crow_indices().numpy()),
+                    shape=tuple(data.shape),
+                )
+            return data.tocsr() if sparse.issparse(data) else data
+        if not hasattr(data, "__len__"):
+            data = list(data)
+        if len(data) == 0:
+            # Empty spectra have no feature width until the other axis is prepared.
+            return None
+        if isinstance(data, PeakArrays):
+            raise ValueError("Generating fingerprints requires spectra with chemical metadata")
+        if self.fingerprint_generator is None:
+            raise ValueError("Provide a fingerprint_generator for spectra or pass a 2D fingerprint matrix")
+        return self._fingerprint_matrix(self._compute_fingerprints_from_spectra(data))
 
-        if self.similarity_measure == "dice":
-            return dice_similarity_matrix([fingerprint_ref], [fingerprint_query])
+    @staticmethod
+    def _unfolded_matrices(left, right):
+        # chemap returns feature IDs for binary rows, and (IDs, counts) for count rows.
+        # Build a common vocabulary before scoring disjoint compound collections.
+        rows = left if left is right else chain(left or (), right or ())
+        keys, values, offsets = [], [], [0]
+        for row in rows:
+            bits, weights = row if isinstance(row, tuple) else (row, np.ones(len(row)))
+            keys.append(bits)
+            values.append(weights)
+            offsets.append(offsets[-1] + len(bits))
+        vocabulary, columns = np.unique(np.concatenate(keys), return_inverse=True)
+        matrix = sparse.csr_matrix((np.concatenate(values), columns, offsets),
+                                   shape=(len(offsets) - 1, len(vocabulary)))
+        if left is right:
+            return matrix, matrix
+        split = len(left) if left is not None else 0
+        return matrix[:split], matrix[split:]
 
-        if self.similarity_measure == "cosine":
-            score = cosine_similarity_matrix([fingerprint_ref], [fingerprint_query])
-            return np.asarray(score, dtype=self.score_datatype)
+    def _inputs(self, spectra_1, spectra_2):
+        left = self._vectors(spectra_1)
+        right = left if spectra_2 is None or spectra_1 is spectra_2 else self._vectors(spectra_2)
+        if isinstance(left, list) or isinstance(right, list):
+            if any(side is not None and not isinstance(side, list) for side in (left, right)):
+                raise ValueError("Both inputs must use unfolded fingerprints with feature IDs")
+            left, right = self._unfolded_matrices(left, right)
+        if left is None:
+            left = np.empty((0, 0 if right is None else right.shape[1]))
+        if right is None:
+            right = np.empty((0, left.shape[1]))
+        return left, right, spectra_2 is None
 
-        raise NotImplementedError
+    @staticmethod
+    def _source(spectra, fingerprints):
+        if spectra is not None and fingerprints is not None:
+            raise ValueError("Provide either spectra or fingerprints for each input, not both")
+        return spectra if fingerprints is None else fingerprints
 
     def matrix(
         self,
-        references: List[Spectrum],
-        queries: List[Spectrum],
-        array_type: str = "numpy",
-        is_symmetric: bool = False,
-    ) -> np.array:
-        """Calculate matrix of fingerprint based similarity scores.
+        spectra_1=None,
+        spectra_2=None,
+        fingerprints_1=None,
+        fingerprints_2=None,
+        score_fields=None,
+        progress_bar=True,
+        array_type="scores",
+    ):
+        left = self._source(spectra_1, fingerprints_1)
+        right = self._source(spectra_2, fingerprints_2)
+        if left is None:
+            raise ValueError("Either spectra_1 or fingerprints_1 must be provided.")
+        return super().matrix(left, right, score_fields, progress_bar, array_type)
 
-        Parameters
-        ----------
-        references:
-            List of reference spectrums.
-        queries:
-            List of query spectrums.
-        array_type
-            Specify the output array type. Can be "numpy" or "sparse".
-            Default is "numpy" and will return a numpy array. "sparse" will return a COO-sparse array
+    def sparse_matrix(
+        self,
+        spectra_1=None,
+        spectra_2=None,
+        idx_row=None,
+        idx_col=None,
+        score_fields=None,
+        score_filter=None,
+        progress_bar=True,
+        *,
+        min_score=None,
+        fingerprints_1=None,
+        fingerprints_2=None,
+    ):
+        left = self._source(spectra_1, fingerprints_1)
+        right = self._source(spectra_2, fingerprints_2)
+        if left is None:
+            raise ValueError("Either spectra_1 or fingerprints_1 must be provided.")
+        return super().sparse_matrix(left, right, idx_row, idx_col, score_fields, score_filter,
+                                     progress_bar, min_score=min_score)
+
+    def pair(self, spectrum_1, spectrum_2):
+        """Compare two vectors, single-row containers, or two spectra with a generator.
+
+        This extends matchms 1.0.0, whose FingerprintSimilarity.pair raises
+        NotImplementedError. Invalid spectra raise the same error as matrix().
         """
-        if array_type == "sparse":
-            raise NotImplementedError(
-                "Sparse Fingerprint similarity is not yet implemented"
-            )
 
-        def get_fingerprints(spectrums):
-            for index, spectrum in enumerate(spectrums):
-                yield index, spectrum.get("fingerprint")
+        def single(value):
+            if isinstance(value, Fingerprints):
+                if value.fingerprint_count != 1:
+                    raise ValueError("pair expects a single fingerprint per input")
+                return value
+            if hasattr(value, "peaks"):
+                return [value]
+            array = value if isinstance(value, torch.Tensor) or sparse.issparse(value) else np.asarray(value)
+            if array.ndim == 1:
+                return array.reshape(1, -1)
+            if array.ndim != 2 or array.shape[0] != 1:
+                raise ValueError("pair expects a single fingerprint per input")
+            return array
 
-        def collect_fingerprints(spectrums):
-            """Collect fingerprints and indices of spectrum with finterprints."""
-            idx_fingerprints = []
-            fingerprints = []
-            for index, fp in get_fingerprints(spectrums):
-                if fp is not None:
-                    idx_fingerprints.append(index)
-                    fingerprints.append(fp)
-            return np.asarray(fingerprints), np.asarray(idx_fingerprints)
-
-        def create_full_matrix():
-            """Create matrix for all similarities."""
-            similarity_matrix = np.zeros((len(references), len(queries)))
-            if self.set_empty_scores == "nan":
-                similarity_matrix[:] = np.nan
-            elif isinstance(self.set_empty_scores, (float, int)):
-                similarity_matrix[:] = self.set_empty_scores
-            return similarity_matrix
-
-        fingerprints1, idx_fingerprints1 = collect_fingerprints(references)
-        fingerprints2, idx_fingerprints2 = collect_fingerprints(queries)
-        assert idx_fingerprints1.size > 0 and idx_fingerprints2.size > 0, (
-            "Not enough molecular fingerprints.",
-            "Apply 'add_fingerprint'filter first.",
-        )
-
-        # Calculate similarity score matrix following specified method
-        similarity_matrix = create_full_matrix()
-
-        if self.similarity_measure == "jaccard":
-            similarity_matrix[
-                np.ix_(idx_fingerprints1, idx_fingerprints2)
-            ] = jaccard_similarity_matrix(fingerprints1, fingerprints2)
-        elif self.similarity_measure == "dice":
-            similarity_matrix[
-                np.ix_(idx_fingerprints1, idx_fingerprints2)
-            ] = dice_similarity_matrix(fingerprints1, fingerprints2)
-        elif self.similarity_measure == "cosine":
-            similarity_matrix[
-                np.ix_(idx_fingerprints1, idx_fingerprints2)
-            ] = cosine_similarity_matrix(fingerprints1, fingerprints2)
-        if array_type == "sparse":
-            scores_array = StackedSparseArray(len(references), len(queries))
-            scores_array.add_dense_matrix(
-                similarity_matrix.astype(self.score_datatype), ""
-            )
-            return scores_array
-        if array_type == "numpy":
-            return similarity_matrix.astype(self.score_datatype)
-        raise NotImplementedError("Output array type is not yet implemented.")
+        return self.matrix(
+            single(spectrum_1), single(spectrum_2), progress_bar=False, array_type="numpy"
+        ).reshape(())

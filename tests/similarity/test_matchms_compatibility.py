@@ -1,124 +1,39 @@
-from typing import List
-import numpy as np
 import pytest
-from matchms import Scores, Spectrum, calculate_scores
-from matchms.similarity import (
-    BaseSimilarity,
-    CosineGreedy,
-    FingerprintSimilarity,
-    ModifiedCosine,
-)
-from simms.similarity import (
-    CudaCosineGreedy,
-    CudaFingerprintSimilarity,
-    CudaModifiedCosine,
-)
-from simms.utils import get_correct_scores
+from matchms import calculate_scores
+from matchms import similarity as cpu
+from matchms.filtering import derive_inchikey_from_inchi
+from rdkit.Chem.rdFingerprintGenerator import GetMorganGenerator
+
+from simms import similarity as gpu
+from tests.utils import assert_scores_equal
 
 
-def equality_function(prefix: str):
-    def equality(scores: Scores, scores_cu: Scores):
-        score = scores["score"]
-        matches = scores["matches"]
-
-        score_cu = scores_cu[f"Cuda{prefix}_score"]
-        matches_cu = scores_cu[f"Cuda{prefix}_matches"]
-        not_ovfl = 1 - scores_cu[f"Cuda{prefix}_overflow"]
-
-        # We allow only overflowed values to be different (don't count toward acc)
-        acc = np.isclose(matches * not_ovfl, matches_cu * not_ovfl, equal_nan=True)
-        assert acc.mean() >= 0.99
-
-        acc = np.isclose(score * not_ovfl, score_cu * not_ovfl, equal_nan=True)
-        assert acc.mean() >= 0.99
-
-        # We allow only few overflows
-        assert not_ovfl.mean() >= 0.99
-
-    return equality
-
-
-def equality_function_fingerprint(
-    scores: Scores,
-    scores_cu: Scores,
-):
-    acc = np.isclose(scores, scores_cu, equal_nan=True)
-    assert acc.mean() >= 0.99
-
-
+@pytest.mark.github_ci
 @pytest.mark.parametrize(
-    "SimilarityClass, args, CudaSimilarityClass, cu_args, equality_function",
+    "method,kwargs",
     [
-        (
-            CosineGreedy,
-            dict(),
-            CudaCosineGreedy,
-            dict(),
-            equality_function("CosineGreedy"),
-        ),
-        (
-            ModifiedCosine,
-            dict(),
-            CudaModifiedCosine,
-            dict(),
-            equality_function("ModifiedCosine"),
-        ),
-        (
-            FingerprintSimilarity,
-            dict(
-                similarity_measure="jaccard",
-            ),
-            CudaFingerprintSimilarity,
-            dict(
-                similarity_measure="jaccard",
-            ),
-            equality_function_fingerprint,
-        ),
-        (
-            FingerprintSimilarity,
-            dict(
-                similarity_measure="cosine",
-            ),
-            CudaFingerprintSimilarity,
-            dict(
-                similarity_measure="cosine",
-            ),
-            equality_function_fingerprint,
-        ),
-        (
-            FingerprintSimilarity,
-            dict(
-                similarity_measure="dice",
-            ),
-            CudaFingerprintSimilarity,
-            dict(
-                similarity_measure="dice",
-            ),
-            equality_function_fingerprint,
-        ),
+        ("CosineGreedy", {}),
+        ("ModifiedCosineGreedy", {}),
+        ("NeutralLossesCosine", {}),
+        ("EntropyGreedy", {"matching_mode": "fragment"}),
+        ("EntropyGreedy", {"matching_mode": "hybrid"}),
+        ("CosineLinear", {}),
+        ("ModifiedCosineLinear", {}),
+        ("BinnedEmbeddingSimilarity", {}),
+        ("FingerprintSimilarity", {"similarity_measure": "tanimoto"}),
+        ("FingerprintSimilarity", {"similarity_measure": "cosine"}),
     ],
 )
-def test_compatibility(
-    gnps_with_fingerprint: List[Spectrum],
-    SimilarityClass: BaseSimilarity,
-    args: dict,
-    CudaSimilarityClass: BaseSimilarity,
-    cu_args: dict,
-    equality_function: callable,
-):
-    references, queries = gnps_with_fingerprint[:256], gnps_with_fingerprint[:256]
-
-    scores = get_correct_scores(
-        references=references, queries=queries, similarity_class=SimilarityClass, **args
-    )
-
-    cuda_kernel = CudaSimilarityClass(
-        **cu_args, batch_size=max(len(references), len(queries))
-    )
-    scores_cu = calculate_scores(
-        references=references,
-        queries=queries,
-        similarity_function=cuda_kernel,
-    ).to_array()
-
-    equality_function(scores, scores_cu)
+def test_calculate_scores_compatibility(pesticides, method, kwargs):
+    refs, queries = pesticides[:3], pesticides[2:6]
+    atol = 1e-12 if method in {"BinnedEmbeddingSimilarity", "EntropyGreedy"} else 0.0
+    if method == "FingerprintSimilarity":
+        pytest.importorskip("chemap")
+        refs, queries = ([derive_inchikey_from_inchi(s) for s in side] for side in (refs, queries))
+        kwargs = dict(kwargs, fingerprint_generator=GetMorganGenerator(radius=2, fpSize=2048))
+        # matchms computes fingerprint similarities on float32 inputs.
+        atol = 2e-7
+    expected = calculate_scores(refs, queries, getattr(cpu, method)(**kwargs))
+    actual = calculate_scores(refs, queries, getattr(gpu, "Cuda" + method)(**kwargs, batch_size=2))
+    assert_scores_equal(actual, expected, atol=atol)
+    assert actual.to_array("score").max() > 0

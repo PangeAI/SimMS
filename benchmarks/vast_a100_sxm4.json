@@ -1,0 +1,794 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "extras": [
+    "cu13",
+    "fingerprints"
+  ],
+  "wheel_sha256": "f56bbc33b66ac9c77ed33332a179e426f3bbbe9b74224351b03aecf617087022",
+  "git_commit": "720403d56a736bcf135113f9c87b6d3095a1fb51",
+  "instance_id": 63729303,
+  "offer": {
+    "id": 36994170,
+    "gpu_name": "A100 SXM4",
+    "cuda_max_good": 13.2,
+    "gpu_ram": 81920,
+    "machine_id": 41522,
+    "dph_total": 1.075,
+    "inet_down_cost": 0.009114583333333334,
+    "inet_up_cost": 0.013020833333333334,
+    "inet_down": 794.6,
+    "cpu_cores_effective": 19.0,
+    "direct_port_count": 124,
+    "verification": "verified",
+    "reliability2": 0.9923219,
+    "geolocation": "Taiwan, TW"
+  },
+  "run_utc": "2026-12-02T17:40:36.686159+00:00",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "architecture": "Ampere",
+    "compute_capability": "8.0",
+    "vram_mib": 81920,
+    "driver": "595.91.07",
+    "driver_cuda": "13.2",
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8368 CPU @ 2.40GHz",
+    "visible_sockets": 2,
+    "visible_cores_per_socket": 38,
+    "visible_threads_per_core": 2,
+    "visible_logical_cpus": 152,
+    "benchmark_cpu_affinity": 152,
+    "cgroup_cpu_quota_cores": 18.24
+  },
+  "wheel_smoke": [
+    "CudaCosineGreedy: [1.0, 2.0] (cuda:0)",
+    "CudaModifiedCosineGreedy: [1.0, 2.0] (cuda:0)",
+    "CudaNeutralLossesCosine: [1.0, 2.0] (cuda:0)",
+    "CudaEntropyGreedy: [1.0] (cuda:0)",
+    "CudaCosineLinear: [1.0, 2.0] (cuda:0)",
+    "CudaModifiedCosineLinear: [1.0, 2.0] (cuda:0)",
+    "CudaBinnedEmbeddingSimilarity: [1.0] (cuda:0)",
+    "CudaFingerprintSimilarity: [1.0] (cuda:0)",
+    "CudaTransitiveAlignment: one symmetric direct edge",
+    "simms-gpu 1.0.0 from /opt/simms-venv/lib/python3.12/site-packages/simms/__init__.py"
+  ],
+  "pytest": {
+    "tests": 341,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 341,
+    "warnings": 8,
+    "seconds": 105.637
+  },
+  "packages": [
+    "anyio==4.16.0",
+    "certifi==2026.11.20",
+    "charset-normalizer==3.5.3",
+    "chemap==0.3.9",
+    "click==8.5.1",
+    "cloudpickle==3.1.3",
+    "contourpy==1.4.0",
+    "cuda-bindings==13.5.0",
+    "cuda-core==1.3.1",
+    "cuda-pathfinder==1.9.1",
+    "cuda-toolkit==13.2.2",
+    "cycler==0.12.1",
+    "deprecated==3.0.1",
+    "descriptastorus==2.8.0",
+    "e3fp==1.2.7",
+    "filelock==4.3.2",
+    "fonttools==4.69.1",
+    "fsspec==2026.9.0",
+    "h11==0.16.0",
+    "hf-xet==1.8.0",
+    "httpcore==1.0.9",
+    "httpx==0.29.0",
+    "huggingface-hub==1.33.0",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "jinja2==3.1.6",
+    "joblib==1.6.0",
+    "kiwisolver==1.5.1",
+    "llvmlite==0.50.0",
+    "lxml==6.2.1",
+    "markupsafe==3.0.4",
+    "matchms==1.0.0",
+    "matplotlib==3.11.2",
+    "mmh3==5.3.1",
+    "mordredcommunity==2.1.0",
+    "mpmath==1.3.0",
+    "narwhals==2.30.0",
+    "networkx==3.7",
+    "numba==0.68.1",
+    "numba-cuda==0.30.4",
+    "numpy==2.4.6",
+    "nvidia-cublas==13.4.1.3",
+    "nvidia-cuda-cccl==13.2.86",
+    "nvidia-cuda-cupti==13.2.86",
+    "nvidia-cuda-nvrtc==13.2.86",
+    "nvidia-cuda-runtime==13.2.86",
+    "nvidia-cudnn-cu13==9.26.0.51",
+    "nvidia-cufft==12.2.0.57",
+    "nvidia-cufile==1.17.1.22",
+    "nvidia-cusolver==12.2.0.11",
+    "nvidia-cusparse==12.7.10.12",
+    "nvidia-cusparselt-cu13==0.8.1",
+    "nvidia-ml-py==13.615.71",
+    "nvidia-nccl-cu13==2.30.7",
+    "nvidia-nvjitlink==13.5.37",
+    "nvidia-nvshmem-cu13==3.7.2",
+    "nvidia-nvtx==13.2.86",
+    "nvidia-nvvm==13.2.86",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "pandas-flavor==0.8.1",
+    "pickydict==0.5.0",
+    "pillow==13.0.0",
+    "platformdirs==4.14.9",
+    "pluggy==1.7.0",
+    "pooch==1.9.0",
+    "psims==1.4.0",
+    "pubchempy==1.0.5",
+    "pyarrow==26.0.0",
+    "pygments==2.21.0",
+    "pynndescent==0.8.0",
+    "pyparsing==3.3.3",
+    "pyteomics==5.0.2",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "pyyaml==6.0.4",
+    "rdkit==2026.3.5",
+    "requests==2.34.2",
+    "scikit-fingerprints==2.1.0",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "sdaxen-python-utilities==0.1.5",
+    "setuptools==84.2.1",
+    "simms-gpu @ file:///opt/simms-job/simms_gpu-1.0.0-py3-none-any.whl",
+    "six==1.17.0",
+    "smart-open==10.0.1",
+    "sqlalchemy==2.1.9",
+    "sympy==1.14.0",
+    "threadpoolctl==3.8.0",
+    "torch==2.15.0",
+    "tqdm==4.70.1",
+    "triton==3.9.0",
+    "typing-extensions==4.16.0",
+    "tzdata==2026.6",
+    "urllib3==2.8.0",
+    "wrapt==2.5.2",
+    "xarray==2026.9.0"
+  ],
+  "matchms": {
+    "dataset": "GNPS-random-10k.mgf",
+    "sha256": "b501344f2d6bdbf7723c89af1c175e346e8ea849bb397a0142d6120769a8e054",
+    "eligible": 9977,
+    "python": "3.12.14",
+    "cpu": "Intel(R) Xeon(R) Platinum 8368 CPU @ 2.40GHz",
+    "cuda": "13.2",
+    "driver": "595.91.07",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "cpu_affinity": 152,
+    "packages": {
+      "simms-gpu": "1.0.0",
+      "matchms": "1.0.0",
+      "numpy": "2.4.6",
+      "torch": "2.15.0",
+      "numba": "0.68.1",
+      "numba-cuda": "0.30.4",
+      "chemap": "0.3.9",
+      "rdkit": "2026.3.5",
+      "nvidia-ml-py": "13.615.71"
+    },
+    "threadpools": [
+      [
+        "openmp",
+        8
+      ],
+      [
+        "openblas",
+        8
+      ],
+      [
+        "openmp",
+        8
+      ],
+      [
+        "openblas",
+        8
+      ]
+    ],
+    "rows": [
+      {
+        "case": "CosineGreedy",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 54.55656766300672,
+        "gpu_s": 0.1472446419938933,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 8.572265625,
+        "speedup": 370.5164882350649,
+        "max_abs_diff": 0.0,
+        "match_mismatches": 0,
+        "flash_cpu_s": 0.1276535940123722
+      },
+      {
+        "case": "CosineGreedy tolerance=0.5",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 58.22369840199826,
+        "gpu_s": 0.18972229200880975,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 8.572265625,
+        "speedup": 306.88907342156,
+        "max_abs_diff": 0.0,
+        "match_mismatches": 0,
+        "flash_cpu_s": 0.11602360100368969
+      },
+      {
+        "case": "CosineGreedy tolerance=0.5 mz_power=1.0",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 59.57188198901713,
+        "gpu_s": 0.19429365699761547,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 8.572265625,
+        "speedup": 306.6074462212024,
+        "max_abs_diff": 0.0,
+        "match_mismatches": 0
+      },
+      {
+        "case": "ModifiedCosineGreedy",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 59.27265289699426,
+        "gpu_s": 0.1564969680039212,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 8.572265625,
+        "speedup": 378.74633389388805,
+        "max_abs_diff": 0.0,
+        "match_mismatches": 0
+      },
+      {
+        "case": "NeutralLossesCosine",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 52.269137053983286,
+        "gpu_s": 0.1435553650080692,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 8.572265625,
+        "speedup": 364.1043791783418,
+        "max_abs_diff": 0.0,
+        "match_mismatches": 0
+      },
+      {
+        "case": "EntropyGreedy matching_mode=fragment",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 116.98112650500843,
+        "gpu_s": 0.11608633698779158,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 1.349609375,
+        "speedup": 1007.7079658160887,
+        "max_abs_diff": 4.440892098500626e-16,
+        "match_mismatches": null,
+        "flash_cpu_s": 0.12587492901366204
+      },
+      {
+        "case": "EntropyGreedy matching_mode=hybrid",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 145.93250617801095,
+        "gpu_s": 0.12935256300261244,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 1.349609375,
+        "speedup": 1128.1763792733173,
+        "max_abs_diff": 4.440892098500626e-16,
+        "match_mismatches": null,
+        "flash_cpu_s": 0.11360591000993736
+      },
+      {
+        "case": "CosineLinear",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 4.87284161298885,
+        "gpu_s": 0.07915923499967903,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 2.2353515625,
+        "speedup": 61.55746215850378,
+        "max_abs_diff": 0.0,
+        "match_mismatches": 0
+      },
+      {
+        "case": "ModifiedCosineLinear",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 5.854130454012193,
+        "gpu_s": 0.11345589402480982,
+        "process_peak_mib": 9302.0,
+        "torch_peak_allocated_mib": 2.228515625,
+        "speedup": 51.59829292546096,
+        "max_abs_diff": 0.0,
+        "match_mismatches": 0
+      },
+      {
+        "case": "BinnedEmbeddingSimilarity precision=float64",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 0.09480072697624564,
+        "gpu_s": 0.05628065700875595,
+        "process_peak_mib": 9384.0,
+        "torch_peak_allocated_mib": 16.984375,
+        "speedup": 1.6844282212536514,
+        "max_abs_diff": 2.4424906541753444e-15,
+        "match_mismatches": null
+      },
+      {
+        "case": "BinnedEmbeddingSimilarity precision=float32",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 0.09711063001304865,
+        "gpu_s": 0.03480804999708198,
+        "process_peak_mib": 9384.0,
+        "torch_peak_allocated_mib": 12.5546875,
+        "speedup": 2.7898899829547936,
+        "max_abs_diff": 3.5743322357451035e-07,
+        "match_mismatches": null
+      },
+      {
+        "case": "FingerprintSimilarity similarity_measure=tanimoto",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 0.08943320502294227,
+        "gpu_s": 0.015734025015262887,
+        "process_peak_mib": 9404.0,
+        "torch_peak_allocated_mib": 17.12548828125,
+        "speedup": 5.684063991012284,
+        "max_abs_diff": 2.9556022185239783e-08,
+        "match_mismatches": null
+      },
+      {
+        "case": "FingerprintSimilarity similarity_measure=cosine",
+        "shape": [
+          1024,
+          1024
+        ],
+        "cpu_s": 0.01899832600611262,
+        "gpu_s": 0.02162904100259766,
+        "process_peak_mib": 9404.0,
+        "torch_peak_allocated_mib": 17.6875,
+        "speedup": 0.878371167904805,
+        "max_abs_diff": 1.1920928955078125e-07,
+        "match_mismatches": null
+      }
+    ],
+    "torch_demo": {
+      "shape": [
+        2,
+        4096,
+        2048
+      ],
+      "pairs_per_s": 11415144.244765814,
+      "gpu_s": 0.734866579005029,
+      "process_peak_mib": 9532.0,
+      "torch_peak_allocated_mib": 137.361328125
+    }
+  },
+  "matchms_vram_scope": "process (NVML local PID)",
+  "transitive_alignment": {
+    "spectra": 1024,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "direct_edges": 77,
+    "reachable_non_edges": 176,
+    "new_transitive_edges": 176,
+    "new_edges_with_zero_direct_score": 0,
+    "new_edges_with_increased_score": 104,
+    "exact_parity": true,
+    "cold_gpu_s": 3.3174885959888343,
+    "cold_cpu_s": 33.69443897198653,
+    "warm_gpu_s": 0.09747353600687347,
+    "warm_cpu_s": 32.968530187004944,
+    "warm_speedup": 338.23057557571445
+  },
+  "scaling": {
+    "eligible": 9977,
+    "memory_scope": "process (NVML local PID)",
+    "batch_size": 256,
+    "min_score": 0.7,
+    "rows": [
+      {
+        "method": "CudaCosineGreedy",
+        "output": "torch",
+        "shape": [
+          4096,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          4096
+        ],
+        "query_slice": [
+          4096,
+          6144
+        ],
+        "pairs": 8388608,
+        "pairs_per_s": 11222570.531271994,
+        "at_or_above_threshold": 8155,
+        "gpu_s": 0.747476523014484,
+        "process_peak_mib": 9502.0,
+        "torch_peak_allocated_mib": 137.361328125
+      },
+      {
+        "method": "CudaCosineGreedy",
+        "output": "sparse",
+        "shape": [
+          4096,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          4096
+        ],
+        "query_slice": [
+          4096,
+          6144
+        ],
+        "pairs": 8388608,
+        "pairs_per_s": 11110436.250718992,
+        "at_or_above_threshold": 8155,
+        "gpu_s": 0.7550205780135002,
+        "process_peak_mib": 9566.0,
+        "torch_peak_allocated_mib": 9.42529296875
+      },
+      {
+        "method": "CudaModifiedCosineGreedy",
+        "output": "torch",
+        "shape": [
+          4096,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          4096
+        ],
+        "query_slice": [
+          4096,
+          6144
+        ],
+        "pairs": 8388608,
+        "pairs_per_s": 10785367.658372134,
+        "at_or_above_threshold": 15046,
+        "gpu_s": 0.7777767310035415,
+        "process_peak_mib": 9566.0,
+        "torch_peak_allocated_mib": 137.361328125
+      },
+      {
+        "method": "CudaModifiedCosineGreedy",
+        "output": "sparse",
+        "shape": [
+          4096,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          4096
+        ],
+        "query_slice": [
+          4096,
+          6144
+        ],
+        "pairs": 8388608,
+        "pairs_per_s": 10597738.687579973,
+        "at_or_above_threshold": 15046,
+        "gpu_s": 0.7915469750005286,
+        "process_peak_mib": 9568.0,
+        "torch_peak_allocated_mib": 9.4267578125
+      },
+      {
+        "method": "CudaEntropyGreedy",
+        "output": "torch",
+        "shape": [
+          4096,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          4096
+        ],
+        "query_slice": [
+          4096,
+          6144
+        ],
+        "pairs": 8388608,
+        "pairs_per_s": 24512981.241665296,
+        "at_or_above_threshold": 3108,
+        "gpu_s": 0.34221084401360713,
+        "process_peak_mib": 9568.0,
+        "torch_peak_allocated_mib": 65.38330078125
+      },
+      {
+        "method": "CudaEntropyGreedy",
+        "output": "sparse",
+        "shape": [
+          4096,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          4096
+        ],
+        "query_slice": [
+          4096,
+          6144
+        ],
+        "pairs": 8388608,
+        "pairs_per_s": 22220864.615189448,
+        "at_or_above_threshold": 3108,
+        "gpu_s": 0.3775104229862336,
+        "process_peak_mib": 9568.0,
+        "torch_peak_allocated_mib": 1.44677734375
+      },
+      {
+        "method": "CudaCosineLinear",
+        "output": "torch",
+        "shape": [
+          4096,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          4096
+        ],
+        "query_slice": [
+          4096,
+          6144
+        ],
+        "pairs": 8388608,
+        "pairs_per_s": 36420513.89543544,
+        "at_or_above_threshold": 6800,
+        "gpu_s": 0.23032645898638293,
+        "process_peak_mib": 9568.0,
+        "torch_peak_allocated_mib": 130.2470703125
+      },
+      {
+        "method": "CudaCosineLinear",
+        "output": "sparse",
+        "shape": [
+          4096,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          4096
+        ],
+        "query_slice": [
+          4096,
+          6144
+        ],
+        "pairs": 8388608,
+        "pairs_per_s": 31482861.36128452,
+        "at_or_above_threshold": 6800,
+        "gpu_s": 0.26644998698611744,
+        "process_peak_mib": 9568.0,
+        "torch_peak_allocated_mib": 2.31201171875
+      },
+      {
+        "method": "CudaCosineGreedy",
+        "output": "torch",
+        "shape": [
+          9000,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          9000
+        ],
+        "query_slice": [
+          7929,
+          9977
+        ],
+        "pairs": 18432000,
+        "pairs_per_s": 11272146.396393592,
+        "at_or_above_threshold": 21787,
+        "gpu_s": 1.6351810340129305,
+        "process_peak_mib": 10132.0,
+        "torch_peak_allocated_mib": 579.0751953125
+      },
+      {
+        "method": "CudaCosineGreedy",
+        "output": "sparse",
+        "shape": [
+          9000,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          9000
+        ],
+        "query_slice": [
+          7929,
+          9977
+        ],
+        "pairs": 18432000,
+        "pairs_per_s": 11018566.444618125,
+        "at_or_above_threshold": 21787,
+        "gpu_s": 1.6728128920076415,
+        "process_peak_mib": 10274.0,
+        "torch_peak_allocated_mib": 579.14013671875
+      },
+      {
+        "method": "CudaModifiedCosineGreedy",
+        "output": "torch",
+        "shape": [
+          9000,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          9000
+        ],
+        "query_slice": [
+          7929,
+          9977
+        ],
+        "pairs": 18432000,
+        "pairs_per_s": 10684244.115392216,
+        "at_or_above_threshold": 36556,
+        "gpu_s": 1.7251571380184032,
+        "process_peak_mib": 10556.0,
+        "torch_peak_allocated_mib": 861.0751953125
+      },
+      {
+        "method": "CudaModifiedCosineGreedy",
+        "output": "sparse",
+        "shape": [
+          9000,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          9000
+        ],
+        "query_slice": [
+          7929,
+          9977
+        ],
+        "pairs": 18432000,
+        "pairs_per_s": 10612805.878463188,
+        "at_or_above_threshold": 36556,
+        "gpu_s": 1.7367697299923748,
+        "process_peak_mib": 10556.0,
+        "torch_peak_allocated_mib": 579.140625
+      },
+      {
+        "method": "CudaEntropyGreedy",
+        "output": "torch",
+        "shape": [
+          9000,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          9000
+        ],
+        "query_slice": [
+          7929,
+          9977
+        ],
+        "pairs": 18432000,
+        "pairs_per_s": 25594402.362261925,
+        "at_or_above_threshold": 9583,
+        "gpu_s": 0.7201574679929763,
+        "process_peak_mib": 10556.0,
+        "torch_peak_allocated_mib": 709.90087890625
+      },
+      {
+        "method": "CudaEntropyGreedy",
+        "output": "sparse",
+        "shape": [
+          9000,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          9000
+        ],
+        "query_slice": [
+          7929,
+          9977
+        ],
+        "pairs": 18432000,
+        "pairs_per_s": 24315868.09747232,
+        "at_or_above_threshold": 9583,
+        "gpu_s": 0.7580235229979735,
+        "process_peak_mib": 10556.0,
+        "torch_peak_allocated_mib": 569.33935546875
+      },
+      {
+        "method": "CudaCosineLinear",
+        "output": "torch",
+        "shape": [
+          9000,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          9000
+        ],
+        "query_slice": [
+          7929,
+          9977
+        ],
+        "pairs": 18432000,
+        "pairs_per_s": 38037140.81423875,
+        "at_or_above_threshold": 18559,
+        "gpu_s": 0.4845790089748334,
+        "process_peak_mib": 10556.0,
+        "torch_peak_allocated_mib": 852.14453125
+      },
+      {
+        "method": "CudaCosineLinear",
+        "output": "sparse",
+        "shape": [
+          9000,
+          2048
+        ],
+        "reference_slice": [
+          0,
+          9000
+        ],
+        "query_slice": [
+          7929,
+          9977
+        ],
+        "pairs": 18432000,
+        "pairs_per_s": 33934717.76667468,
+        "at_or_above_threshold": 18559,
+        "gpu_s": 0.5431605509947985,
+        "process_peak_mib": 10556.0,
+        "torch_peak_allocated_mib": 570.20947265625
+      }
+    ]
+  },
+  "reproduction": {
+    "input": "GNPS-random-10k.mgf; nonempty peaks and finite positive precursor_mz in file order. Slice endpoints are zero-based, end excluded.",
+    "timing": "One full-shape warm-up followed by one synchronized wall-clock measurement per output. Includes scoring and output construction. Excludes initial PeakArrays packing. NVML sampled at 5 ms; also records peak Torch allocation.",
+    "uv_version": "0.12.5",
+    "scripts": {
+      "remote.sh": "set -euo pipefail\nexport DEBIAN_FRONTEND=noninteractive\nexport NUMBA_CUDA_LOW_OCCUPANCY_WARNINGS=0\nexport UV_PYTHON_INSTALL_DIR=/opt/simms-python UV_NO_PROGRESS=1 UV_LINK_MODE=copy\nunset NUMBA_ENABLE_CUDASIM PYTHONPATH\nexport OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8 NUMBA_NUM_THREADS=8 RAYON_NUM_THREADS=8\nmkdir -p results\nnvidia-smi > results/nvidia-smi.txt\nnvidia-smi --query-gpu=name,driver_version,memory.total,compute_cap --format=csv,noheader > results/gpu.csv\nlscpu > results/lscpu.txt\nnproc > results/nproc.txt\ncat /sys/fs/cgroup/cpu.max > results/cpu-max.txt || true\nif ! dpkg -s libxrender1 libxext6 libgomp1 curl ca-certificates >/dev/null 2>&1; then\n    apt-get -qq update\n    apt-get -qq install -y libxrender1 libxext6 libgomp1 curl ca-certificates\nfi\n./uv venv --python 3.12 --managed-python /opt/simms-venv\nsource /opt/simms-venv/bin/activate\ntorch=2.15.0\nif [[ $1 = cu12 ]]; then torch=2.10.0; fi\n./uv pip install --no-cache --python \"$VIRTUAL_ENV/bin/python\" \"simms_gpu-1.0.0-py3-none-any.whl[$1,fingerprints]\" \"torch==$torch\" matchms==1.0.0 pytest nvidia-ml-py\n./uv pip freeze --python \"$VIRTUAL_ENV/bin/python\" > results/freeze.txt\npython -c 'import torch,sys; assert torch.cuda.is_available() and torch.version.cuda.split(\".\")[0]==sys.argv[1][2:], torch.version.cuda' \"$1\"\npython -I .github/scripts/smoke_wheel.py 1.0.0 > results/smoke.txt\nsite=$(python -c 'import pathlib,simms; print(pathlib.Path(simms.__file__).parent)')\n# Both configured test roots, with package doctests taken directly from the installed wheel.\npytest -q --junitxml=results/pytest.xml \"$site\" tests > results/pytest.log 2>&1\npython scale.py > results/scale.log 2>&1\npython match.py --output /tmp/bench_matchms.json > results/match.log 2>&1\ncp /tmp/bench_matchms.json results/match.json\npython benchmarks/benchmark_transitive_alignment.py > results/transitive.log 2>&1\n",
+      "telemetry.py": "\"\"\"Associate the CUDA context with NVML's host PID when running in a PID namespace.\"\"\"\nimport os\nfrom pathlib import Path\nimport pynvml as nv\nimport torch\n\ndef configure():\n    nv.nvmlInit()\n    before = {nv.nvmlDeviceGetUUID(h): {p.pid for p in nv.nvmlDeviceGetComputeRunningProcesses(h)}\n              for i in range(nv.nvmlDeviceGetCount()) for h in [nv.nvmlDeviceGetHandleByIndex(i)]}\n    torch.zeros(1, device=\"cuda\")\n    torch.cuda.synchronize()\n    uuid = str(torch.cuda.get_device_properties(0).uuid)\n    h = nv.nvmlDeviceGetHandleByUUID(uuid)\n    query = nv.nvmlDeviceGetComputeRunningProcesses\n    procs = query(h)\n    host_ids = {p.pid for p in procs}\n    if os.getpid() in host_ids:\n        return \"process (NVML local PID)\"\n    new = host_ids - before.get(nv.nvmlDeviceGetUUID(h), set())\n    if len(new) != 1:\n        raise RuntimeError(f\"Cannot identify benchmark CUDA process in NVML: before={before}, after={host_ids}\")\n    pid = new.pop()\n    def namespaced(handle):\n        records = query(handle)\n        for p in records:\n            if p.pid == pid:\n                p.pid = os.getpid()\n        return records\n    nv.nvmlDeviceGetComputeRunningProcesses = namespaced\n    return \"process (NVML host PID identified by new CUDA context)\"\n",
+      "match.py": "import sys\nfrom pathlib import Path\nfrom telemetry import configure\nPath('results/match-telemetry.txt').write_text(configure())\nsys.path.insert(0,'benchmarks')\nimport benchmark_matchms\nbenchmark_matchms.main()\n",
+      "scale.py": "import gc\nimport json\nimport logging\nfrom pathlib import Path\nimport sys\nfrom telemetry import configure\nmemory_scope = configure()\nsys.path.insert(0, 'benchmarks')\nimport benchmark_matchms as bench\nfrom simms import PeakArrays, similarity\nimport numpy as np\n\nlogging.getLogger(\"matchms\").setLevel(logging.ERROR)\nrows = [s for s in bench.load_from_mgf('data/downloads/GNPS-random-10k.mgf')\n        if len(s.peaks) and np.isfinite(s.get('precursor_mz') or 0) and (s.get('precursor_mz') or 0)>0]\nreport = dict(eligible=len(rows), memory_scope=memory_scope, batch_size=256, min_score=0.7, rows=[])\nfor nr in (4096, 9000):\n    nc = 2048\n    qs = min(nr, len(rows)-nc)\n    left = PeakArrays.from_spectra(rows[:nr], require_precursor=True)\n    right = PeakArrays.from_spectra(rows[qs:qs+nc], require_precursor=True)\n    assert (len(left),len(right))==(nr,nc)\n    for name in ('CudaCosineGreedy','CudaModifiedCosineGreedy','CudaEntropyGreedy','CudaCosineLinear'):\n        method = getattr(similarity,name)(batch_size=256)\n        for mode in ('torch','sparse'):\n            if mode == 'torch':\n                call = lambda: method.matrix(left,right,array_type='torch',progress_bar=False)\n            else:\n                call = lambda: method.sparse_matrix(left,right,min_score=0.7,progress_bar=False)\n            output, stats = bench.measure_gpu(call)\n            if mode == 'torch':\n                assert output.is_cuda and tuple(output.shape[-2:])==(nr,nc)\n                scores = output if output.ndim==2 else output[0]\n                count = (scores>=0.7).count_nonzero().item()\n                del scores\n            else:\n                coo = output.to_coo('score')\n                assert coo.shape == (nr,nc) and coo.nnz == count and (coo.data>=0.7).all()\n                del coo\n            del output\n            row = dict(method=name, output=mode, shape=[nr,nc], reference_slice=[0,nr], query_slice=[qs,qs+nc],\n                       pairs=nr*nc,pairs_per_s=nr*nc/stats['gpu_s'],at_or_above_threshold=count,**stats)\n            report['rows'].append(row)\n            Path('results/scaling.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\\n')\n            print(json.dumps(row),flush=True)\n    del left, right\n    gc.collect()\n"
+    },
+    "scaling_instructions": [
+      "Use the recorded Git commit, wheel, Python 3.12 and dependency versions. Start in the checkout with the installed wheel environment active. The validation runner measured outside the source tree.",
+      "Put the GNPS-random-10k.mgf file under data/downloads and verify its SHA-256 against matchms.sha256. simms.utils.download(\"GNPS-random-10k.mgf\") retrieves the public copy.",
+      "Extract reproduction.scripts[\"scale.py\"] and [\"telemetry.py\"] as files of those names in the same temporary directory. Keep the repository root as the current working directory so the script finds benchmarks/benchmark_matchms.py and data/downloads.",
+      "Create results/ and set NUMBA_CUDA_LOW_OCCUPANCY_WARNINGS=0 plus OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS, NUMBA_NUM_THREADS and RAYON_NUM_THREADS to 8. Run python /path/to/scale.py. It writes results/scaling.json."
+    ]
+  }
+}
