@@ -1,11 +1,11 @@
 """Bounded CUDA greedy assignment and exact matchms recovery for oversized pairs."""
 
 from functools import lru_cache
-from math import sqrt
+from math import inf, isnan, log2, sqrt
 
 import numpy as np
 from matchms.similarity.spectrum_similarity_functions import collect_peak_pairs, score_best_matches
-from numba import cuda, float32, float64, int32, njit, uint8
+from numba import cuda, float32, float64, int32, njit, uint8, uint32
 
 
 @njit(fastmath=True)
@@ -27,7 +27,7 @@ def peak_weights(mz, intensity, lengths, mz_power, intensity_power):
     return weights, norms
 
 
-def exact_score(left, right, shifts, tolerance, mz_power, intensity_power):
+def exact_score(left, right, shifts, tolerance, mz_power, intensity_power, *, raise_zero_division=False):
     """Use matchms's candidate generation, reversed stable sort, assignment and normalization."""
     pairs = []
     for shift in shifts:
@@ -42,6 +42,8 @@ def exact_score(left, right, shifts, tolerance, mz_power, intensity_power):
         return score_best_matches(candidates[order], left, right, mz_power, intensity_power)
     except ZeroDivisionError:
         # matchms divides by zero when all valid weights on one side are zero.
+        if raise_zero_division:
+            raise
         return 0.0, 0
 
 
@@ -92,6 +94,8 @@ def _collect(
 # Above this size local arrays can exhaust device memory at launch. Count
 # candidates first, then use bounded batches of global scratch for large heaps.
 LOCAL_CANDIDATES = 2048
+# The Wave 1 launch ABI passes False for fixed shift and True for modified cosine.
+NEUTRAL_LOSS_ONLY = 2
 
 
 @lru_cache(maxsize=64)
@@ -141,7 +145,11 @@ def cosine_kernel(width, capacity, precision, count_only=False):
         out[0, k], out[1, k], retry[k] = 0, 0, 0
         nr, nq = rlen[i], qlen[j]
         truncated = nr > rmz.shape[1] or nq > qmz.shape[1]
-        if truncated:
+        # In neutral-loss-only mode let
+        # matchms distinguish a zero norm with matches (undefined cosine) from
+        # a zero norm without matches (score zero).
+        neutral_only = modified == NEUTRAL_LOSS_ONLY
+        if truncated or (neutral_only and nr and nq and (rn[i] == 0 or qn[j] == 0)):
             retry[k] = -1
         elif rn[i] != 0 and qn[j] != 0:
             if global_heap:
@@ -152,6 +160,7 @@ def cosine_kernel(width, capacity, precision, count_only=False):
                 right = cuda.local.array(local_capacity, int32)
                 order = cuda.local.array(local_capacity, int32)
                 values = cuda.local.array(local_capacity, real)
+            delta = rp[i] - qp[j]
             count = _collect(
                 rmz[i],
                 rw[i],
@@ -160,7 +169,7 @@ def cosine_kernel(width, capacity, precision, count_only=False):
                 qw[j],
                 nq,
                 tolerance,
-                shift,
+                delta if neutral_only else shift,
                 0,
                 limit,
                 left,
@@ -169,8 +178,7 @@ def cosine_kernel(width, capacity, precision, count_only=False):
                 values,
                 count_only,
             )
-            delta = rp[i] - qp[j]
-            if count >= 0 and modified and abs(delta) > tolerance:
+            if count >= 0 and modified and not neutral_only and abs(delta) > tolerance:
                 count = _collect(
                     rmz[i],
                     rw[i],
@@ -217,5 +225,88 @@ def cosine_kernel(width, capacity, precision, count_only=False):
             other = j * qmz.shape[0] + i
             out[0, other], out[1, other] = out[0, k], out[1, k]
             retry[other] = 0
+
+    return kernel
+
+
+ENTROPY_HYBRID_CAP = 8192
+
+
+@lru_cache(maxsize=64)
+def entropy_kernel(mode, words):
+    """Walk sorted fragment/loss masses; only hybrid needs per-pair peak bitsets."""
+    fragments = mode != "neutral_loss"
+    losses = mode != "fragment"
+    hybrid = fragments and losses
+
+    @cuda.jit
+    def kernel(left, lo, lp, right, ro, rp, positions, tolerance, use_ppm, diagonal, out):
+        k = cuda.grid(1)
+        if k >= out.size:
+            return
+        width = rp.size
+        pos = positions[k] if positions.size else k
+        i, j = pos // width, pos % width
+        if diagonal and i > j:
+            return
+        begin_l, begin_r = lo[i], ro[j]
+        size_l, size_r = lo[i + 1] - begin_l, ro[j + 1] - begin_r
+        use_losses = losses and not (isnan(lp[i]) or isnan(rp[j]))
+        track = hybrid and use_losses
+        used_l = cuda.local.array(words, uint32)
+        used_r = cuda.local.array(words, uint32)
+
+        total = 0.0
+        if track and max(size_l, size_r) > ENTROPY_HYBRID_CAP:
+            total = -inf  # Exact host walk before dense/sparse output.
+        else:
+            if track:
+                for w in range((size_l + 31) // 32):
+                    used_l[w] = 0
+                for w in range((size_r + 31) // 32):
+                    used_r[w] = 0
+            for phase in range(2):
+                reverse = phase == 1
+                if (reverse and not use_losses) or (not reverse and not fragments):
+                    continue
+                a, b = (size_l - 1, size_r - 1) if reverse else (0, 0)
+                step = -1 if reverse else 1
+                score = 0.0
+                while 0 <= a < size_l and 0 <= b < size_r:
+                    if track and reverse:
+                        if used_l[a // 32] & (uint32(1) << uint32(a % 32)):
+                            a -= 1
+                            continue
+                        if used_r[b // 32] & (uint32(1) << uint32(b % 32)):
+                            b -= 1
+                            continue
+                    x, y = begin_l + a, begin_r + b
+                    p, q = left[x, 1], right[y, 1]
+                    if p <= 0.0:
+                        a += step
+                        continue
+                    if q <= 0.0:
+                        b += step
+                        continue
+                    m, n = left[x, 0], right[y, 0]
+                    if reverse:
+                        m, n = lp[i] - m, rp[j] - n
+                    limit = tolerance * 1e-6 * 0.5 * (m + n) if use_ppm else tolerance
+                    if abs(m - n) <= limit:
+                        combined = p + q
+                        score += combined * log2(combined) - left[x, 2] - right[y, 2]
+                        if track and not reverse:
+                            used_l[a // 32] |= uint32(1) << uint32(a % 32)
+                            used_r[b // 32] |= uint32(1) << uint32(b % 32)
+                        a += step
+                        b += step
+                    elif m < n:
+                        a += step
+                    else:
+                        b += step
+                total += score
+        out[k] = total
+        if diagonal and i != j:
+            out[j * width + i] = total
 
     return kernel
