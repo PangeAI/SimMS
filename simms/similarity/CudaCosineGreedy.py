@@ -62,7 +62,7 @@ class _GreedySimilarity(CudaSimilarity):
 
     @property
     def device(self):
-        return get_device()
+        return get_device(require_cuda=True)
 
     def _inputs(self, spectra_1, spectra_2):
         def prepare(data, side):

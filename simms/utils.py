@@ -7,6 +7,7 @@ from typing import Iterable, Literal, Optional, Type
 import requests
 import torch
 from joblib import Memory
+from numba import cuda
 from matchms import Scores, Spectrum
 from matchms.filtering import (
     normalize_intensities,
@@ -56,21 +57,7 @@ def process_spectrum(spectrum: Spectrum) -> Optional[Spectrum]:
     return spectrum
 
 
-def download(
-    name: Literal[
-        "ALL_GNPS.mgf",
-        "ALL_GNPS.pickle",
-        "GNPS-random-1k.mgf",
-        "GNPS-random-10k.mgf",
-        "GNPS-LIBRARY.mgf",
-        "GNPS-LIBRARY.pickle",
-        "GNPS-LIBRARY-default-filter-nmax-2048.pickle",
-        "GNPS-LIBRARY-default-filter-nmax-1024.pickle",
-        "pesticides.mgf",
-        "GNPS-MSMLS.mgf",
-        "MASSBANK.mgf",
-    ]
-) -> str:
+def download(name: Literal["GNPS-random-10k.mgf", "pesticides.mgf"]) -> str:
     """
     Downloads a set of sample spectra files from https://github.com/PangeAI/simms/releases/tag/sample-files
     Downloaded files are cached, and not re-downloaded after the initial call.
@@ -125,12 +112,15 @@ def get_correct_scores(
     return similarity_class(**similarity_parameters).matrix(references, queries)
 
 
-def get_device() -> str:
-    """
-    Return device 'cpu' or 'cuda' if available.
-    """
-    if (
-        os.getenv("NUMBA_ENABLE_CUDASIM") == "1"
-    ):  # Used for testing the kernel then CUDA isn't available
+def get_device(*, require_cuda=False) -> str:
+    """Select the scoring device, allowing CPU vector math and the Numba simulator."""
+    if cuda.config.ENABLE_CUDASIM:
         return "cpu"
-    return "cuda" if torch.cuda.is_available() else "cpu"
+    if torch.cuda.is_available():
+        return "cuda"
+    if require_cuda:
+        raise RuntimeError(
+            "Spectral scoring requires CUDA. Install CUDA-enabled PyTorch and a compatible "
+            "NVIDIA driver, or set NUMBA_ENABLE_CUDASIM=1 before starting Python for testing."
+        )
+    return "cpu"

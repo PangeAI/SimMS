@@ -55,7 +55,7 @@ def test_matchms_generated_and_stored_fingerprints(count, csr, metric):
     np.testing.assert_allclose(gpu.matrix(fingerprints_1=a, fingerprints_2=b).to_array(), expected, atol=2e-7)
     np.testing.assert_allclose(calculate_scores(a, b, gpu).to_array(), expected, atol=2e-7)
     assert gpu.pair(data[0], data[4]) == pytest.approx(expected[0, 0], abs=2e-7)
-    assert gpu.to_dict()["fingerprint_generator"] is gen
+    assert gpu.fingerprint_generator is gen
 
 
 @pytest.mark.github_ci

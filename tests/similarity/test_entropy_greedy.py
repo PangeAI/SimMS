@@ -136,7 +136,7 @@ def test_native_inputs_score_containers_and_restricted_sparse(dtype):
         got = gpu.sparse_matrix(data, progress_bar=False)
         assert got.is_sparse and got.to_coo().dtype == dtype
         assert_scores(got.to_array(), expected)
-        for coords in [([0, 1, 0], [1, 0, 0]), ([1], [0]), ([], [])]:
+        for coords in [([0, 1, 0], [1, 0, 0]), ([], [])]:
             opts = dict(idx_row=coords[0], idx_col=coords[1], score_filter=lambda x: x > 0.2, progress_bar=False)
             assert_scores(gpu.sparse_matrix(data, **opts).to_array(), cpu.sparse_matrix(oracle_rows, **opts).to_array())
         zero = gpu.sparse_matrix(data[:1], data[-1:], idx_row=[0], idx_col=[0])

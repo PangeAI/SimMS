@@ -13,7 +13,10 @@ class CudaSimilarity(BaseSimilarityWithSparse):
     score_fields = score_datatype.names
 
     def to_dict(self):
-        params = {name: getattr(self, name) for name in inspect.signature(type(self)).parameters}
+        params = {}
+        for name in inspect.signature(type(self)).parameters:
+            value = getattr(self, name)
+            params[name] = value.item() if isinstance(value, np.generic) else value
         return {"__Similarity__": type(self).__name__, **params}
 
     def _fields(self, score_fields):
@@ -78,10 +81,13 @@ class CudaSimilarity(BaseSimilarityWithSparse):
         for i, j in zip(row, col):
             i, j = int(i), int(j)
             if symmetric and i > j:
-                continue
+                i, j = j, i
             r, c = i - i % self.batch_size, j - j % self.batch_size
             width = min(self.batch_size, shape[1] - c)
             tiles.setdefault(r, {}).setdefault(c, []).append((i - r) * width + j - c)
+        for columns in tiles.values():
+            for c, positions in columns.items():
+                columns[c] = list(dict.fromkeys(positions))
         return tiles
 
     def sparse_matrix(

@@ -61,6 +61,8 @@ class CudaBinnedEmbeddingSimilarity(_TiledVectorSimilarity, BinnedEmbeddingSimil
             valid = (mz >= 0) & (mz <= self.max_mz)
             # A device divisor preserves IEEE division. PyTorch lowers a Python
             # scalar divisor to reciprocal multiplication on CUDA.
+            if not mz.is_floating_point():
+                mz = mz.to(torch.float64)
             width = mz.new_tensor(self.bin_width)
             bins = (mz[valid] / width).floor().long().clamp_(0, self.n_bins - 1)
             output.view(-1).scatter_add_(

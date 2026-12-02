@@ -1,6 +1,6 @@
 """Array-native input for spectral similarity scoring."""
 
-from collections.abc import Sequence
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 
 import numpy as np
@@ -36,8 +36,8 @@ def _spectrum_rows(spectra):
                 raise TypeError(
                     "spectra must be a 1D object ndarray of spectra; use PeakArrays for numeric data"
                 )
-        elif not isinstance(spectra, Sequence) or isinstance(spectra, (str, bytes)):
-            raise TypeError("expected a sequence of spectra, SpectraCollection or PeakArrays")
+        elif not isinstance(spectra, Iterable) or isinstance(spectra, (str, bytes, Mapping)):
+            raise TypeError("expected an iterable of spectra, SpectraCollection or PeakArrays")
         for i, spectrum in enumerate(spectra):
             try:
                 peaks = spectrum.peaks

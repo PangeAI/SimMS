@@ -1,11 +1,15 @@
 """Tiled GPU similarity of matchms molecular fingerprints."""
 
+import json
+from itertools import chain
+
 import numpy as np
 import torch
 from matchms import Fingerprints
 from matchms.similarity import FingerprintSimilarity
 from scipy import sparse
 
+from ..peaks import PeakArrays
 from .vector_similarity_functions import _TiledVectorSimilarity
 
 
@@ -35,6 +39,14 @@ class CudaFingerprintSimilarity(_TiledVectorSimilarity, FingerprintSimilarity):
     ):
         if similarity_measure not in ("cosine", "tanimoto", "jaccard", "dice"):
             raise ValueError("Unknown similarity measure")
+        if isinstance(fingerprint_generator, dict):
+            from rdkit.Chem.rdFingerprintGenerator import FingerprintGeneratorFromJSON
+
+            fingerprint_generator = FingerprintGeneratorFromJSON(json.dumps(fingerprint_generator))
+        weights = fingerprint_config_kwargs.get("unfolded_weights")
+        if weights is not None:
+            # JSON object keys are strings. chemap looks up integer feature IDs.
+            fingerprint_config_kwargs["unfolded_weights"] = {int(k): float(v) for k, v in weights.items()}
         super().__init__(
             fingerprint_generator,
             "cosine" if similarity_measure == "cosine" else "tanimoto",
@@ -55,7 +67,13 @@ class CudaFingerprintSimilarity(_TiledVectorSimilarity, FingerprintSimilarity):
 
     def to_dict(self):
         parameters = super().to_dict()
-        config = parameters.pop("fingerprint_config_kwargs")
+        if self.fingerprint_generator is not None:
+            if not hasattr(self.fingerprint_generator, "ToJSON"):
+                raise TypeError("Serializing a fingerprint generator requires RDKit's ToJSON support")
+            parameters["fingerprint_generator"] = json.loads(self.fingerprint_generator.ToJSON())
+        config = dict(parameters.pop("fingerprint_config_kwargs"))
+        if config.get("folded_weights") is not None:
+            config["folded_weights"] = np.asarray(config["folded_weights"]).tolist()
         return {**parameters, **config}
 
     def _vectors(self, data):
@@ -77,13 +95,47 @@ class CudaFingerprintSimilarity(_TiledVectorSimilarity, FingerprintSimilarity):
                     shape=tuple(data.shape),
                 )
             return data.tocsr() if sparse.issparse(data) else data
+        if not hasattr(data, "__len__"):
+            data = list(data)
+        if len(data) == 0:
+            # Empty spectra have no feature width until the other axis is prepared.
+            return None
+        if isinstance(data, PeakArrays):
+            raise ValueError("Generating fingerprints requires spectra with chemical metadata")
         if self.fingerprint_generator is None:
             raise ValueError("Provide a fingerprint_generator for spectra or pass a 2D fingerprint matrix")
         return self._fingerprint_matrix(self._compute_fingerprints_from_spectra(data))
 
+    @staticmethod
+    def _unfolded_matrices(left, right):
+        # chemap returns feature IDs for binary rows, and (IDs, counts) for count rows.
+        # Build a common vocabulary before scoring disjoint compound collections.
+        rows = left if left is right else chain(left or (), right or ())
+        keys, values, offsets = [], [], [0]
+        for row in rows:
+            bits, weights = row if isinstance(row, tuple) else (row, np.ones(len(row)))
+            keys.append(bits)
+            values.append(weights)
+            offsets.append(offsets[-1] + len(bits))
+        vocabulary, columns = np.unique(np.concatenate(keys), return_inverse=True)
+        matrix = sparse.csr_matrix((np.concatenate(values), columns, offsets),
+                                   shape=(len(offsets) - 1, len(vocabulary)))
+        if left is right:
+            return matrix, matrix
+        split = len(left) if left is not None else 0
+        return matrix[:split], matrix[split:]
+
     def _inputs(self, spectra_1, spectra_2):
         left = self._vectors(spectra_1)
         right = left if spectra_2 is None or spectra_1 is spectra_2 else self._vectors(spectra_2)
+        if isinstance(left, list) or isinstance(right, list):
+            if any(side is not None and not isinstance(side, list) for side in (left, right)):
+                raise ValueError("Both inputs must use unfolded fingerprints with feature IDs")
+            left, right = self._unfolded_matrices(left, right)
+        if left is None:
+            left = np.empty((0, 0 if right is None else right.shape[1]))
+        if right is None:
+            right = np.empty((0, left.shape[1]))
         return left, right, spectra_2 is None
 
     @staticmethod

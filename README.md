@@ -21,7 +21,7 @@ For CUDA 12 fingerprints, use `simms-gpu[cu12,fingerprints]`. The CUDA extras su
 
 ## Quickstart
 
-This example loads the GNPS pesticide library and ranks references for the first query. Both collections use the same m/z grid. With `CosineGreedy` defaults, each spectrum needs a positive precursor m/z for precursor removal.
+This example loads the GNPS pesticide library and ranks references for the first query. Both collections use the same m/z grid. One-shot MGF iterators can also be passed directly to `calculate_scores`, `matrix`, `sparse_matrix`, or `PeakArrays.from_spectra`. With `CosineGreedy` defaults, each spectrum needs a positive finite precursor m/z for precursor removal.
 
 ```python
 import numpy as np
@@ -69,7 +69,9 @@ The default cosine tensor has shape `(2, n_refs, n_queries)`, with score and mat
 | `CudaBinnedEmbeddingSimilarity` | `BinnedEmbeddingSimilarity` | Cosine or Euclidean similarity of binned intensities |
 | `CudaFingerprintSimilarity` | `FingerprintSimilarity` | Tanimoto or cosine over molecular fingerprints |
 
-`CudaModifiedCosine` is an alias for `CudaModifiedCosineGreedy`. Fingerprint matrices are indexed by valid unique compounds, in matchms `Fingerprints.inchikeys` order on each axis. Use a chemap-compatible generator with valid InChIKey and SMILES or InChI metadata, or pass prepared containers as `fingerprints_1` and `fingerprints_2`. Embedding, entropy and fingerprint scorers return a single score field.
+`CudaModifiedCosine` is an alias for `CudaModifiedCosineGreedy`. Fingerprint matrices are indexed by valid unique compounds, in matchms `Fingerprints.inchikeys` order on each axis. Use a chemap-compatible generator with valid InChIKey and SMILES or InChI metadata, or pass prepared containers as `fingerprints_1` and `fingerprints_2`. A precursor mask for fingerprint scoring must use those same compound axes. A spectrum-level mask is directly reusable when each spectrum represents a different valid compound on its axis. RDKit generators with JSON support can be exported through `to_dict()` and reconstructed from the saved parameters. Embedding, entropy and fingerprint scorers return a single score field.
+
+Binned embeddings and precomputed fingerprints also run on CPU. The six spectral CUDA scorers require a CUDA device or the Numba simulator. For simulator tests, set `NUMBA_ENABLE_CUDASIM=1` before starting Python.
 
 ## RTX 4060 Laptop benchmark
 
@@ -119,7 +121,7 @@ ref_idx, query_idx, values = coo.row, coo.col, coo.data
 matched_peaks = hits.to_coo("matches").data  # same stored coordinates
 ```
 
-Use `idx_row` and `idx_col` to score only a supplied set of coordinate pairs. Thresholding alone still evaluates the pairs before selecting which results to store.
+Use `idx_row` and `idx_col` to score only a supplied set of coordinate pairs. Repeated coordinates count once. In a commutative self-comparison, either triangle selects the pair and both directions are returned. Thresholding alone still evaluates the pairs before selecting which results to store.
 
 ## Citing SimMS
 

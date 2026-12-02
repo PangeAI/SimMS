@@ -233,7 +233,7 @@ class CudaCosineLinear(CudaSimilarity):
 
     @property
     def device(self):
-        return get_device()
+        return get_device(require_cuda=True)
 
     def _prepare(self, data):
         masses, weights, norms, precursors = [], [], [], []
@@ -250,7 +250,7 @@ class CudaCosineLinear(CudaSimilarity):
                 offset_to_precursor=self.offset_to_precursor,
                 noise_cutoff=self.noise_cutoff,
             )
-            merged = sirius_merge_close_peaks(peaks, self.tolerance)
+            merged = sirius_merge_close_peaks(peaks.astype(np.float64, copy=False), self.tolerance)
             products, norm = _weighted_products(merged, self.mz_power, self.intensity_power)
             masses.append(merged[:, 0])
             weights.append(products)

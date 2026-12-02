@@ -116,7 +116,7 @@ class CudaEntropyGreedy(CudaSimilarity, EntropyGreedy):
     def _tiles(self, left, right, symmetric, requested, progress_bar):
         if not len(right):
             return
-        batch, device = self.batch_size, get_device()
+        batch, device = self.batch_size, get_device(require_cuda=True)
         starts = range(0, len(left), batch) if requested is None else sorted(requested)
         if cuda.config.ENABLE_CUDASIM:
             view, stream = torch.Tensor.numpy, 0
@@ -165,7 +165,7 @@ class CudaEntropyGreedy(CudaSimilarity, EntropyGreedy):
         left, right, symmetric = self._inputs(spectra_1, spectra_2)
         shape = (len(left), len(right))
         if array_type == "torch":
-            result = torch.empty(shape, dtype=getattr(torch, self.dtype.name), device=get_device())
+            result = torch.empty(shape, dtype=getattr(torch, self.dtype.name), device=get_device(require_cuda=True))
         elif array_type in ("numpy", "scores"):
             result = np.empty(shape, dtype=self.dtype)
         else:
