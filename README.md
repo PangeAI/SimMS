@@ -73,6 +73,23 @@ The default cosine tensor has shape `(2, n_refs, n_queries)`, with score and mat
 
 Binned embeddings and precomputed fingerprints also run on CPU. The six spectral CUDA scorers require a CUDA device or the Numba simulator. For simulator tests, set `NUMBA_ENABLE_CUDASIM=1` before starting Python.
 
+## Transitive alignment
+
+`CudaTransitiveAlignment` builds an undirected network from one collection of spectra. Its defaults retain direct modified-cosine edges with a score of at least 0.7 and at least six matches. Each reachable non-edge uses the fewest-hop path with the highest sum of direct scores. Set `max_hops` to limit path length. [Wang et al., JASMS 2024](https://doi.org/10.1021/jasms.4c00208)
+
+```python
+from simms.similarity import CudaTransitiveAlignment
+
+aligner = CudaTransitiveAlignment()
+result = aligner.align(spectra, return_peak_pairs=True)
+bridges = result.to_scores(sparse=True, transitive_only=True)
+for edge in result.transitive_edges:
+    key = (edge.row, edge.col)
+    print(edge.score, result.paths[key], result.peak_pairs[key])
+```
+
+Pass `base_scores=...` to `align`, `matrix`, or `sparse_matrix` to reuse dense or sparse direct scores with both `score` and `matches` fields. Use the same spectrum order and preprocessing as the original calculation. Paths use input spectrum indices. Peak pairs use zero-based indices after precursor and noise filtering. The score matrices store edges symmetrically with a zero diagonal. Use `result.to_dict()` to serialize the paths and evidence to JSON.
+
 ## RTX 4060 Laptop benchmark
 
 Each row compares 1,024 references with 1,024 disjoint queries on an Intel Core i9-14900HX and an 8 GB RTX 4060 Laptop GPU. The inputs are the first eligible spectra in file order from GNPS-random-10k, with nonempty peaks and positive finite precursor m/z. The fingerprint rows use two disjoint sets of 1,024 unique compounds from the same file, encoded once with RDKit Morgan radius 2, 2,048 bits and matchms/chemap.
