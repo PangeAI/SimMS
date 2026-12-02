@@ -1,130 +1,38 @@
-from typing import Type
 import numpy as np
 import pytest
 from matchms.filtering import reduce_to_number_of_peaks
-from matchms.similarity import CosineGreedy, ModifiedCosine
-from matchms.similarity.BaseSimilarity import BaseSimilarity
-from sparsestack import StackedSparseArray
-from simms.similarity import CudaCosineGreedy, CudaModifiedCosine
+from matchms.similarity import CosineGreedy, ModifiedCosineGreedy
+
+from simms.similarity import CudaCosineGreedy, CudaModifiedCosineGreedy
+from tests.utils import assert_scores_equal
 
 
-def trimmed_spectra(gnps, n_max_peaks):
-    spectra = [reduce_to_number_of_peaks(sp, n_max=n_max_peaks) for sp in gnps]
-    spectra = [sp for sp in spectra if sp is not None]
-    return spectra
-
-
+@pytest.mark.parametrize("sparse", [False, True])
 @pytest.mark.parametrize(
-    "array_type",
+    "oracle,method",
     [
-        "sparse",
-        "numpy",
+        (CosineGreedy, CudaCosineGreedy),
+        (ModifiedCosineGreedy, CudaModifiedCosineGreedy),
     ],
 )
-@pytest.mark.parametrize(
-    "Similarity, CudaSimilarity",
-    [
-        [CosineGreedy, CudaCosineGreedy],
-        [ModifiedCosine, CudaModifiedCosine],
-    ],
-)
-@pytest.mark.parametrize(
-    "reference_size, query_size",
-    [
-        [64, 128],  # large data
-        [16, 32],  # small data
-    ],
-)
-@pytest.mark.parametrize(
-    "tolerance, batch_size, n_max_peaks, match_limit, mz_power, intensity_power",
-    [
-        (
-            0.1,
-            64,
-            1024,
-            1024,
-            0,
-            1,
-        ),  # batch smaller than data
-    ],
-)
-def test_stress(
-    Similarity: Type[BaseSimilarity],
-    CudaSimilarity: Type[BaseSimilarity],
-    gnps: list,
-    reference_size: int,
-    query_size: int,
-    tolerance: float,
-    batch_size: int,
-    n_max_peaks: int,
-    match_limit: int,
-    mz_power: float,
-    intensity_power: float,
-    array_type: str,
-):
-    spectra = trimmed_spectra(tuple(gnps[: reference_size + query_size]), n_max_peaks)
-    references, queries = spectra[:reference_size], spectra[reference_size:]
+@pytest.mark.parametrize("nr,nq", [(64, 128), (16, 32)])
+def test_stress(gnps, oracle, method, nr, nq, sparse):
+    rows = [reduce_to_number_of_peaks(s, n_max=1024) for s in gnps[: nr + nq]]
+    refs, queries = rows[:nr], rows[nr:]
+    cpu = oracle(tolerance=0.1)
+    gpu = method(tolerance=0.1, batch_size=32, match_limit=1024)
+    if sparse:
 
-    kernel: BaseSimilarity = Similarity(
-        tolerance=tolerance,
-        mz_power=mz_power,
-        intensity_power=intensity_power,
-    )
-    target = kernel.matrix(references, queries)
+        def keep(s):
+            return s["score"] > 0.1
 
-    kernel: BaseSimilarity = CudaSimilarity(
-        mz_power=mz_power,
-        intensity_power=intensity_power,
-        tolerance=tolerance,
-        batch_size=batch_size,
-        n_max_peaks=n_max_peaks,
-        match_limit=match_limit,
-        sparse_threshold=0.1,
-        verbose=False,
-    )
-
-    if array_type == "sparse":
-        result: StackedSparseArray = kernel.matrix(
-            references, queries, array_type=array_type
-        )
-        assert isinstance(result, StackedSparseArray)
-        result = result.to_array()
-
-        score = result["sparse_score"]
-        matches = result["sparse_matches"]
-        overflow = result["sparse_overflow"]
-
-        mask = target["score"] > 0.1
-
-        equals = np.isclose(target["score"] * mask, score * mask, atol=1e-3)
-        assert equals.mean() > 0.999
-        # not_filtered = result_target['score'] > .1 # Not matching sub-threshold scores
-        # mask = (~overflow) & not_filtered
-        # equals = np.isclose(result_target['score'], result['sparse_score'], atol=1e-3) | mask
-        match_equals = np.isclose(matches, result["sparse_matches"]) | mask
-        equals_except_overflows = equals | overflow
-        match_equals_except_overflows = match_equals | overflow
-        overflow_rate = overflow.mean()
-        overflow_num = overflow.sum()
+        actual = gpu.sparse_matrix(refs, queries, score_filter=keep)
+        expected = cpu.sparse_matrix(refs, queries, score_filter=keep)
+        assert actual.to_coo("score").nnz > 0
+        assert_scores_equal(actual, expected)
     else:
-        result: np.ndarray = kernel.matrix(references, queries, array_type=array_type)
-        assert isinstance(result, np.ndarray)
-        equals = np.isclose(target["score"], result["score"], atol=1e-3)
-        match_equals = np.isclose(target["matches"], result["matches"])
-        equals_except_overflows = equals | result["overflow"]
-        match_equals_except_overflows = match_equals | result["overflow"]
-        overflow_rate = result["overflow"].mean()
-        overflow_num = result["overflow"].sum()
-
-    # Calculate accuracy rates and overflow statistics
-    accuracy_rate = equals_except_overflows.mean()
-    inaccuracy_num = (1 - equals_except_overflows).sum()
-    match_accuracy_rate = match_equals_except_overflows.mean()
-    match_inaccuracy_num = (1 - match_equals_except_overflows).sum()
-
-    report = f"""
-    accuracy={accuracy_rate:.7f}, num incorrect {inaccuracy_num}
-    match_acc={match_accuracy_rate:.7f}, num incorrect {match_inaccuracy_num}
-    overflow={overflow_rate:.7f}, num overflow {overflow_num}
-    """
-    assert accuracy_rate > 0.999, report
+        expected = cpu.matrix(refs, queries)
+        actual = gpu.matrix(refs, queries, array_type="numpy")
+        assert actual.shape == expected.shape == (nr, nq)
+        np.testing.assert_allclose(actual["score"], expected.to_array("score"), rtol=0, atol=1e-12)
+        np.testing.assert_array_equal(actual["matches"], expected.to_array("matches"))

@@ -1,0 +1,239 @@
+{
+  "dataset": "GNPS-random-10k.mgf",
+  "sha256": "b501344f2d6bdbf7723c89af1c175e346e8ea849bb397a0142d6120769a8e054",
+  "eligible": 9977,
+  "python": "3.12.3",
+  "cpu": "Intel(R) Core(TM) i9-14900HX",
+  "cuda": "13.2",
+  "driver": "580.105.08",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cpu_affinity": 32,
+  "packages": {
+    "simms-gpu": "1.0.0",
+    "matchms": "1.0.0",
+    "numpy": "2.4.6",
+    "torch": "2.15.0",
+    "numba": "0.68.1",
+    "numba-cuda": "0.30.4",
+    "chemap": "0.3.9",
+    "rdkit": "2026.3.5",
+    "nvidia-ml-py": "13.615.71"
+  },
+  "threadpools": [
+    [
+      "openmp",
+      32
+    ],
+    [
+      "openblas",
+      32
+    ],
+    [
+      "openmp",
+      24
+    ],
+    [
+      "openblas",
+      32
+    ]
+  ],
+  "rows": [
+    {
+      "case": "CosineGreedy",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 36.148238856112584,
+      "gpu_s": 0.2852462059818208,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 8.572265625,
+      "speedup": 126.72644928506557,
+      "max_abs_diff": 0.0,
+      "match_mismatches": 0,
+      "flash_cpu_s": 0.059244236908853054
+    },
+    {
+      "case": "CosineGreedy tolerance=0.5",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 39.003802112070844,
+      "gpu_s": 0.30840304400771856,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 8.572265625,
+      "speedup": 126.47022417552621,
+      "max_abs_diff": 0.0,
+      "match_mismatches": 0,
+      "flash_cpu_s": 0.06852152408100665
+    },
+    {
+      "case": "CosineGreedy tolerance=0.5 mz_power=1.0",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 39.6991261090152,
+      "gpu_s": 0.31520389090292156,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 8.572265625,
+      "speedup": 125.9474494280338,
+      "max_abs_diff": 0.0,
+      "match_mismatches": 0
+    },
+    {
+      "case": "ModifiedCosineGreedy",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 39.70854097791016,
+      "gpu_s": 0.2861825090367347,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 8.572265625,
+      "speedup": 138.75250836106525,
+      "max_abs_diff": 0.0,
+      "match_mismatches": 0
+    },
+    {
+      "case": "NeutralLossesCosine",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 35.54209607793018,
+      "gpu_s": 0.2778558898717165,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 8.572265625,
+      "speedup": 127.91557556811065,
+      "max_abs_diff": 0.0,
+      "match_mismatches": 0
+    },
+    {
+      "case": "EntropyGreedy matching_mode=fragment",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 80.55733559885994,
+      "gpu_s": 0.10263567487709224,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 1.349609375,
+      "speedup": 784.8863048382402,
+      "max_abs_diff": 4.440892098500626e-16,
+      "match_mismatches": null,
+      "flash_cpu_s": 0.06752451695501804
+    },
+    {
+      "case": "EntropyGreedy matching_mode=hybrid",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 100.48498482001014,
+      "gpu_s": 0.1533845930825919,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 1.349609375,
+      "speedup": 655.1178498475575,
+      "max_abs_diff": 4.440892098500626e-16,
+      "match_mismatches": null,
+      "flash_cpu_s": 0.07429953501559794
+    },
+    {
+      "case": "CosineLinear",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 3.3890344069804996,
+      "gpu_s": 0.0736602449323982,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 2.2353515625,
+      "speedup": 46.009002686466644,
+      "max_abs_diff": 0.0,
+      "match_mismatches": 0
+    },
+    {
+      "case": "ModifiedCosineLinear",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 4.135927991941571,
+      "gpu_s": 0.10123320505954325,
+      "process_peak_mib": 1600.0,
+      "torch_peak_allocated_mib": 2.228515625,
+      "speedup": 40.85544846188466,
+      "max_abs_diff": 0.0,
+      "match_mismatches": 0
+    },
+    {
+      "case": "BinnedEmbeddingSimilarity precision=float64",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 0.07006163615733385,
+      "gpu_s": 0.05583641701377928,
+      "process_peak_mib": 1620.0,
+      "torch_peak_allocated_mib": 16.984375,
+      "speedup": 1.2547659736125991,
+      "max_abs_diff": 2.3314683517128287e-15,
+      "match_mismatches": null
+    },
+    {
+      "case": "BinnedEmbeddingSimilarity precision=float32",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 0.07076564291492105,
+      "gpu_s": 0.03734567388892174,
+      "process_peak_mib": 1620.0,
+      "torch_peak_allocated_mib": 12.5546875,
+      "speedup": 1.8948819380097743,
+      "max_abs_diff": 4.613766271255315e-07,
+      "match_mismatches": null
+    },
+    {
+      "case": "FingerprintSimilarity similarity_measure=tanimoto",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 0.04208856704644859,
+      "gpu_s": 0.04757890896871686,
+      "process_peak_mib": 1640.0,
+      "torch_peak_allocated_mib": 17.12548828125,
+      "speedup": 0.8846055523072592,
+      "max_abs_diff": 2.9556022185239783e-08,
+      "match_mismatches": null
+    },
+    {
+      "case": "FingerprintSimilarity similarity_measure=cosine",
+      "shape": [
+        1024,
+        1024
+      ],
+      "cpu_s": 0.03276963694952428,
+      "gpu_s": 0.06396368215791881,
+      "process_peak_mib": 1640.0,
+      "torch_peak_allocated_mib": 17.6875,
+      "speedup": 0.5123162995623032,
+      "max_abs_diff": 7.380454547512016e-08,
+      "match_mismatches": null
+    }
+  ],
+  "torch_demo": {
+    "shape": [
+      2,
+      4096,
+      2048
+    ],
+    "pairs_per_s": 4104242.2705355124,
+    "gpu_s": 2.0438871409278363,
+    "process_peak_mib": 1768.0,
+    "torch_peak_allocated_mib": 137.361328125
+  }
+}

@@ -1,163 +1,127 @@
-
 # SimMS
 
-<table>
-<tr>
-  <!-- Disable huggingface space until there's any demand -->
-  <td>
-    <a href="https://huggingface.co/spaces/TornikeO/simms" rel="nofollow"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Spaces-Demo-blue" alt="Hugging Face Spaces" style="max-width: 100%;"></a>
-  </td>
-  <!-- Needs an update -->
-  <!-- <td>
-    <a target="_blank" href="https://colab.research.google.com/drive/1ppcCy5gTWUaOQdnH4eXqyEn2hBaQRolR?usp=sharing">
-      <img alt="Static Badge" src="https://img.shields.io/badge/colab-quickstart-blue?logo=googlecolab">
-    </a>
-  </td> -->
-  <td>
-    <a target="_blank" href="https://colab.research.google.com/github/PangeAI/simms/blob/main/notebooks/samples/colab_tutorial_pesticide.ipynb">
-      <img alt="Static Badge" src="https://img.shields.io/badge/colab-quickstart-blue?logo=googlecolab">
-    </a>
-  </td>
-  <td>
-    <a target="_blank" href="https://colab.research.google.com/github/PangeAI/simms/blob/main/notebooks/samples/upload_your_own_mgf.ipynb">
-      <img alt="Static Badge" src="https://img.shields.io/badge/colab-upload_your_mgf-blue?logo=googlecolab">
-    </a>
-  </td>
-</tr>
-</table>
+SimMS compares tandem mass spectra on an NVIDIA GPU using the scoring algorithms in matchms 1.0.0. A score matrix has one row per reference and one column per query. Peak-matching cosine methods also return the number of assigned peaks.
 
-Calculate the similarity between a large number of mass spectra using a GPU. SimMS aims to provide very fast replacements for commonly used similarity functions in [matchms](https://github.com/matchms/matchms).
+## Installation
 
-<div style='text-align:center'>
-  
-  ![img](./assets/perf_speedup.svg)
-  
-</div>
+The PyPI distribution is `simms-gpu`. Import it in Python as `simms`. Use Python 3.11 through 3.14, an NVIDIA driver compatible with your CUDA runtime and a CUDA-enabled build of PyTorch for that runtime. Choose the matching wheel with the [PyTorch installation selector](https://pytorch.org/get-started/locally/).
 
-# How SimMS works, in a nutshell
-
-![alt text](assets/visual_guide.png)
-
-Comparing large sets of mass spectra can be done in parallel since scores can be calculated independently of each other. 
-By leveraging a large number of threads in a GPU, we created a GPU program (kernel) that calculates a 4096x4096
- similarity matrix in a fraction of a second. 
-By iteratively calculating similarities for batches of spectra, SimMS can quickly process datasets much larger than the GPU's memory. 
-For details, visit the [preprint](https://www.biorxiv.org/content/biorxiv/early/2024/07/25/2024.07.24.605006.full.pdf).
-
-# Quickstart
-
-## Hardware
-
-Any GPU [supported](https://numba.pydata.org/numba-doc/dev/cuda/overview.html#requirements) by Numba can be used. We tested a number of GPUs:
-
-- GTX 1050 Ti
-- RTX 2070
-- T4 GPU (free on [Google Colab](https://colab.research.google.com/))
-- RTX 4090 (on vast.ai)
-- A100 80GB (on vast.ai)
-- H100SXM 80GB (on vast.ai)
-
-Performance (comparisons/s) is proportional to the peak GPU bandwidth (GB/s).
-
-The `pytorch/pytorch:2.2.1-cuda12.1-cudnn8-devel` docker [image](https://hub.docker.com/layers/pytorch/pytorch/2.2.1-cuda12.1-cudnn8-devel/images/sha256-42204bca460bb77cbd524577618e1723ad474e5d77cc51f94037fffbc2c88c6f?context=explore) was used for development and testing. 
-
-## Install
 ```bash
-pip install git+https://github.com/PangeAI/simms
+# CUDA 12, in an environment with a matching CUDA 12 PyTorch build
+pip install "simms-gpu[cu12]"
+
+# CUDA 13
+pip install "simms-gpu[cu13]"
+
+# Include chemap for generating molecular fingerprints
+pip install "simms-gpu[cu13,fingerprints]"
 ```
 
-## Use with MatchMS
+For CUDA 12 fingerprints, use `simms-gpu[cu12,fingerprints]`. The CUDA extras supply the numba-cuda compiler and runtime dependencies. Check PyTorch with `python -c "import torch; print(torch.version.cuda, torch.cuda.is_available())"` before running on the GPU.
 
-```py
-from matchms import calculate_scores
+## Quickstart
+
+This example loads the GNPS pesticide library and ranks references for the first query. Both collections use the same m/z grid. With `CosineGreedy` defaults, each spectrum needs a positive precursor m/z for precursor removal.
+
+```python
+import numpy as np
+from matchms import Scores, SpectraCollection, calculate_scores
 from matchms.importing import load_from_mgf
+from simms.similarity import CudaCosineGreedy
 from simms.utils import download
-from simms.similarity import CudaCosineGreedy, \
-                              CudaModifiedCosine, \
-                              CudaFingerprintSimilarity
 
-sample_file = download('pesticides.mgf')
-references = list(load_from_mgf(sample_file))
-queries = list(load_from_mgf(sample_file))
+spectra = list(load_from_mgf(download("pesticides.mgf")))
+refs = SpectraCollection(spectra[:40])
+queries = SpectraCollection(spectra[40:])
+sim = CudaCosineGreedy()
+scores = calculate_scores(spectra_1=refs, spectra_2=queries, similarity_function=sim)
+assert isinstance(scores, Scores)
 
-similarity_function = CudaCosineGreedy()
-
-scores = calculate_scores( 
-  references=references,
-  queries=queries,
-  similarity_function=similarity_function, 
-)
-
-scores.scores_by_query(queries[42], 'CudaCosineGreedy_score', sort=True)
+query_scores = scores.to_array("score")[:, 0]
+matches = scores.to_array("matches")[:, 0]
+for i in np.argsort(-query_scores, kind="stable")[:5]:
+    print(i, query_scores[i], matches[i])
 ```
 
-# Supported similarity functions
+For an all-against-all comparison use `sim.matrix(refs)`. To reuse padded peak arrays and keep the output on the GPU, use the same scorer directly.
 
-- `CudaModifiedCosine`, equivalent to [ModifiedCosine](https://matchms.readthedocs.io/en/latest/api/matchms.similarity.ModifiedCosine.html)
-- `CudaCosineGreedy`, equivalent to [CosineGreedy](https://matchms.readthedocs.io/en/latest/_modules/matchms/similarity/CosineGreedy.html)
-- `CudaFingerprintSimilarity`, equivalent to [FingerprintSimilarity](https://matchms.readthedocs.io/en/latest/_modules/matchms/similarity/FingerprintSimilarity.html) (`jaccard`, `cosine`, `dice`)
+```python
+from simms import PeakArrays
 
-- More coming soon - **requests are welcome**!
+left = PeakArrays.from_spectra(refs)
+right = PeakArrays.from_spectra(queries)
+planes = sim.matrix(left, right, array_type="torch")
+best_ref_per_query = planes[0].argmax(dim=0)
+```
 
+The default cosine tensor has shape `(2, n_refs, n_queries)`, with score and matches in that order. Scalar methods return a two-dimensional tensor. `batch_size` limits each tile axis. A dense Torch result still needs enough device memory for the entire output.
 
-# Installation
-The **easiest way** to get started is to use the <a target="_blank" href="https://colab.research.google.com/github/PangeAI/simms/blob/main/notebooks/samples/colab_tutorial_pesticide.ipynb">colab notebook
-</a>  that has everything ready for you.
+## GPU similarities
 
-For local installations, we recommend using [`micromamba`](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html), it is much faster. 
+| SimMS class | matchms 1.0.0 counterpart | What it compares |
+| --- | --- | --- |
+| `CudaCosineGreedy` | `CosineGreedy` | One-to-one fragment matches ranked by weighted intensity product |
+| `CudaModifiedCosineGreedy` | `ModifiedCosineGreedy` | Direct and precursor-shifted candidates in a shared assignment |
+| `CudaNeutralLossesCosine` | `NeutralLossesCosine` | Precursor-shifted fragment matches |
+| `CudaEntropyGreedy` | `EntropyGreedy` | Entropy-weighted fragment, neutral-loss or hybrid matches |
+| `CudaCosineLinear` | `CosineLinear` | Linear fragment matching after merging nearby peaks |
+| `CudaModifiedCosineLinear` | `ModifiedCosineLinear` | Linear matching with a precursor shift and conflict resolution |
+| `CudaBinnedEmbeddingSimilarity` | `BinnedEmbeddingSimilarity` | Cosine or Euclidean similarity of binned intensities |
+| `CudaFingerprintSimilarity` | `FingerprintSimilarity` | Tanimoto or cosine over molecular fingerprints |
 
-Total size of install in a fresh conda environment will be around 7-8GB (heaviest packages are `pytorch`, and `cudatoolkit`).
+`CudaModifiedCosine` is an alias for `CudaModifiedCosineGreedy`. Fingerprint matrices are indexed by valid unique compounds, in matchms `Fingerprints.inchikeys` order on each axis. Use a chemap-compatible generator with valid InChIKey and SMILES or InChI metadata, or pass prepared containers as `fingerprints_1` and `fingerprints_2`. Embedding, entropy and fingerprint scorers return a single score field.
+
+## RTX 4060 Laptop benchmark
+
+Each row compares 1,024 references with 1,024 disjoint queries on an Intel Core i9-14900HX and an 8 GB RTX 4060 Laptop GPU. The inputs are the first eligible spectra in file order from GNPS-random-10k, with nonempty peaks and positive finite precursor m/z. The fingerprint rows use two disjoint sets of 1,024 unique compounds from the same file, encoded once with RDKit Morgan radius 2, 2,048 bits and matchms/chemap.
+
+Times are seconds for one warmed dense `matrix` call, using matchms 1.0.0 defaults unless indicated. They include spectrum preparation, device transfers and host output. MGF parsing, fingerprint generation and JIT warmup are excluded. GPU tile size was 256. Flash times include building its CPU index, with the default worker count. Speedup uses the named CPU counterpart. VRAM is peak process memory sampled with NVML every 5 ms, including the CUDA context and allocator caches retained across cases. The JSON also records PyTorch's peak allocated bytes in MiB.
+
+| Method and settings | matchms CPU (s) | SimMS GPU (s) | Speedup | Flash CPU (s) | Max abs. score difference | Count mismatches | VRAM (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CosineGreedy | 36.148 | 0.285 | 126.73× | 0.059 | 0 | 0 | 1600 |
+| CosineGreedy 0.5 Da | 39.004 | 0.308 | 126.47× | 0.069 | 0 | 0 | 1600 |
+| CosineGreedy 0.5 Da mz_power=1.0 | 39.699 | 0.315 | 125.95× | n/a | 0 | 0 | 1600 |
+| ModifiedCosineGreedy | 39.709 | 0.286 | 138.75× | n/a | 0 | 0 | 1600 |
+| NeutralLossesCosine | 35.542 | 0.278 | 127.92× | n/a | 0 | 0 | 1600 |
+| EntropyGreedy fragment | 80.557 | 0.103 | 784.89× | 0.068 | 4.44e-16 | n/a | 1600 |
+| EntropyGreedy hybrid | 100.485 | 0.153 | 655.12× | 0.074 | 4.44e-16 | n/a | 1600 |
+| CosineLinear | 3.389 | 0.074 | 46.01× | n/a | 0 | 0 | 1600 |
+| ModifiedCosineLinear | 4.136 | 0.101 | 40.86× | n/a | 0 | 0 | 1600 |
+| BinnedEmbeddingSimilarity float64 | 0.070 | 0.056 | 1.25× | n/a | 2.33e-15 | n/a | 1620 |
+| BinnedEmbeddingSimilarity float32 | 0.071 | 0.037 | 1.89× | n/a | 4.61e-07 | n/a | 1620 |
+| FingerprintSimilarity tanimoto | 0.042 | 0.048 | 0.88× | n/a | 2.96e-08 | n/a | 1640 |
+| FingerprintSimilarity cosine | 0.033 | 0.064 | 0.51× | n/a | 7.38e-08 | n/a | 1640 |
+
+Every cosine peak-matching row agreed on all 1,048,576 scores and counts. Entropy, embedding and fingerprint methods return scores only. Fingerprint CPU computations use float32 inputs, which accounts for small differences against the FP64 GPU calculation.
+
+**Choosing an implementation.** For default fragment cosine or fragment/hybrid entropy on this GNPS slice, the CPU Flash implementations finished first. CosineFlash also led at 0.5 Da. Its interface supports intensity weighting but has no `mz_power` parameter. Use GPU greedy cosine when you need that weighting, or when later operations can consume the device tensor. For repeated searches against a fixed library, matchms can reuse a Flash index. Flash has its own matching conventions, so the parity columns above compare SimMS with the named CPU oracle. For precomputed Morgan fingerprints at this size, the CPU won both comparisons.
+
+**Device-resident output.** With prepacked `PeakArrays`, `CudaCosineGreedy` produced a `(2, 4096, 2048)` FP64 CUDA tensor in 2.044 s, or **4.10 million pairs/s**. The timer excludes initial array construction and includes scoring through CUDA synchronization. Sampled process VRAM peaked at 1,768 MiB, with 137.36 MiB of live PyTorch allocations at their peak.
+
+To reproduce on Linux with a CUDA GPU, run these commands from the checkout. Use `--mgf tests/data/pesticides.mgf --size 32 --demo-rows 48 --demo-cols 24` for a smaller run against the bundled file, with `--output /tmp/pesticides.json` to keep its results separate.
 
 ```bash
-# Install cudatoolkit
-conda install nvidia::cuda-toolkit -y
-
-# Install torch (follow the official guide https://pytorch.org/get-started/locally/#start-locally)
-conda install pytorch -c pytorch -c nvidia -y
-
-# Install numba (follow the offical guide: https://numba.pydata.org/numba-doc/latest/user/installing.html#installing-using-conda-on-x86-x86-64-power-platforms)
-conda install numba -y
-
-# Install this repository
-pip install git+https://github.com/PangeAI/simms
+python -m pip install -e ".[cu13,fingerprints]" nvidia-ml-py
+NUMBA_CUDA_LOW_OCCUPANCY_WARNINGS=0 python benchmarks/benchmark_matchms.py
 ```
 
-## Run in docker
+The full-precision results include the dataset SHA-256, software versions, timings and peak memory for each row. [Benchmark script](benchmarks/benchmark_matchms.py) · [Measured results](benchmarks/rtx4060.json)
 
-The `pytorch/pytorch:2.2.1-cuda12.1-cudnn8-devel` has nearly everything you need. Once inside, do:
+## How do I get reference IDs, query IDs and scores as arrays?
 
-```sh
-pip install git+https://github.com/PangeAI/simms
+Use a predicate on the full pair result. Each selected field is available as a SciPy `coo_array`. Its row and column indices refer to positions in your two input collections.
+
+```python
+hits = sim.sparse_matrix(refs, queries, score_filter=lambda s: s["score"] >= 0.75)
+coo = hits.to_coo("score")
+ref_idx, query_idx, values = coo.row, coo.col, coo.data
+matched_peaks = hits.to_coo("matches").data  # same stored coordinates
 ```
 
-## Run on vast.ai
+Use `idx_row` and `idx_col` to score only a supplied set of coordinate pairs. Thresholding alone still evaluates the pairs before selecting which results to store.
 
-Use [this template](https://cloud.vast.ai/?ref_id=51575&template_id=f45f6048db515291bda978a34e908d09) as a starting point, once inside, simply do:
-
-```sh
-pip install git+https://github.com/PangeAI/simms
-```
-
-# Frequently asked questions
-
-### I want to get `referenece_id`, `query_id` and `score` as 1D arrays, separately. How do I do this?
-
-Use the `"sparse"` mode. It directly gives you the columns. You can set `sparse_threshold` to `0`, at which point you will get *all* the scores.
-
-```py
-from simms.similarity import CudaCosineGreedy
-
-scores_cu = CudaCosineGreedy(
-    sparse_threshold=0.75, # anything with a lower score gets discarded
-).matrix(references, queries, array_type='sparse')
-
-# Unpack sparse results as 1D arrays
-ref_id, query_id, scores = scores_cu.data['sparse_score']
-ref_id, query_id, matches = scores_cu.data['sparse_matches']
-```
-
-
-# Citing SimMS  
+## Citing SimMS
 
 ```bibtex
 @article{onoprishvili2025simms,
