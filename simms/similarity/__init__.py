@@ -4,6 +4,7 @@ from .CudaCosineLinear import CudaCosineLinear, CudaModifiedCosineLinear
 from .CudaEntropyGreedy import CudaEntropyGreedy
 from .CudaFingerprintSimilarity import CudaFingerprintSimilarity
 from .CudaModifiedCosine import CudaModifiedCosine, CudaModifiedCosineGreedy
+from .CudaMyopicMCES import CudaMyopicMCES
 from .CudaNeutralLossesCosine import CudaNeutralLossesCosine
 from .CudaTransitiveAlignment import CudaTransitiveAlignment as CudaTransitiveAlignment
 from .CudaTransitiveAlignment import TransitiveAlignmentResult as TransitiveAlignmentResult
@@ -20,5 +21,6 @@ __all__ = [
     "CudaModifiedCosine",
     "CudaModifiedCosineGreedy",
     "CudaModifiedCosineLinear",
+    "CudaMyopicMCES",
     "CudaNeutralLossesCosine",
 ]
