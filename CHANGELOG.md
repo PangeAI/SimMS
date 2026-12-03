@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0
+
+- Added `backend="cpu"` and `backend="auto"` to `CudaMyopicMCES`. CUDA remains the default. Both CPU and CUDA use the same exact verifier and support finite inclusive thresholds and unrestricted distances.
+- Added a histogram screen for exact-hit queries, staged PDHG refinement, integer dual certificates, and ring-edge disjunctions before HiGHS. Dense scoring preserves the v1.1 neighborhood bounds. The default DFS budget is 8,192 frames.
+- Reduced local scratch for greedy spectral cosine by using its bounded global workspace above 512 candidates.
+- One million GNPS pairs at threshold 10 returned all 11,245 exact hits in 4.62 s on an RTX 4060 Laptop GPU and 11.01 s on eight CPU cores (warm medians). [Measurements](benchmarks/myopic_mces_v1_2_rtx4060.json)
+
 ## v1.1.0
 
 - Added `CudaMyopicMCES` and the cached `MolecularGraphs` container for exact thresholded (`threshold=10.0`) and unrestricted (`threshold=None`) Myopic MCES molecular distances on CUDA with automatic in-process SciPy HiGHS (`scipy.optimize.milp`) fallback and zero new required dependencies.

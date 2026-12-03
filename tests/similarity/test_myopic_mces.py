@@ -51,23 +51,25 @@ def test_threshold_contract():
 @pytest.mark.github_ci
 @pytest.mark.parametrize("config", [{"max_frames": 1}, {"max_gpu_atoms": 4}])
 def test_proven_fallback_before_filter(config, monkeypatch):
-    module = importlib.import_module("simms.similarity.CudaMyopicMCES")
-    original = module.solve_milp
-    calls = []
+    # A tight DFS budget and a low CUDA atom limit can change the route,
+    # but every unique pair still needs a proof before expanding duplicates.
+    module = importlib.import_module("simms.similarity._mces_engine")
+    original = module.front
+    seen = []
 
-    def observed(a, b, threshold):
-        calls.append((a.key, b.key))
-        return original(a, b, threshold)
+    def observed(library, left, right, *args):
+        seen.extend(zip(left, right))
+        return original(library, left, right, *args)
 
-    monkeypatch.setattr(module, "solve_milp", observed)
+    monkeypatch.setattr(module, "front", observed)
     s = CudaMyopicMCES(None, batch_size=1, **config)
     a, b = "C1CCCCC1", "C1CC1.C1CC1"
     result = s.sparse_matrix([a, b, a], idx_row=[0, 1], idx_col=[1, 2], max_distance=4, exact_only=True)
     assert sorted(result.to_coo("score").data) == [4.] * 4
-    assert len(calls) == 1
+    assert len(seen) == 1
     s = CudaMyopicMCES(1, **config)
     assert s.pair(a, b).item() == (1, False)
-    assert len(calls) == 2
+    assert len(seen) == 2
 
 
 @pytest.mark.github_ci
@@ -181,3 +183,144 @@ def test_above_default_atom_limit_and_torch_stream():
                 ["C1CCCCC1"], ["C1CC1.C1CC1"], array_type="torch", progress_bar=False
             )
             np.testing.assert_equal(tensor.cpu().numpy().ravel(), [4, 1])
+
+
+@pytest.mark.github_ci
+@pytest.mark.parametrize("threshold", [0., 2., 5., 7.5, 10., 10.2, 15., 20., 50., None])
+@pytest.mark.parametrize("stronger", [True, False])
+def test_upstream_contract(threshold, stronger):
+    pytest.importorskip("myopic_mces")
+    from myopic_mces.myopic_mces import MCES
+
+    pairs = [("CC", "NN"), ("C#N", "C=N"), ("c1ccoc1", "C1CCOC1"),
+             ("ClCCl", "BrCBr"), ("C1CCCCC1", "C1CC1.C1CC1"),
+             ("CC.CC", "CCC"), ("C#CC#C", "N#CC#N"), ("CO.CO", "CC.OO"),
+             ("C" * 12, "N")]
+    s = CudaMyopicMCES(threshold, stronger, backend="cpu")
+    left, right = zip(*pairs)
+    idx = np.arange(len(pairs))
+    result = s.sparse_matrix(left, right, idx, idx, progress_bar=False)
+    for (a, b), score, exact in zip(pairs, result.to_coo("score").data, result.to_coo("exact").data):
+        _, expected, _, mode = MCES(a, b, threshold=-1 if threshold is None else threshold,
+                                    always_stronger_bound=stronger, solver="COIN_CMD", solver_options={"msg": False})
+        if mode != 1 and not stronger:
+            expected = threshold
+        assert (score, exact) == pytest.approx((expected, mode == 1), abs=1e-7)
+
+
+@pytest.mark.github_ci
+@pytest.mark.parametrize("backend", ["cpu", "cuda", "auto"])
+def test_sparse_contracts_and_backend(backend):
+    mols = ["CC", "NN", "CCC", None, "CC"]
+    scorer = CudaMyopicMCES(2., backend=backend)
+    scores = scorer.matrix(mols, array_type="numpy")
+    assert json.loads(json.dumps(scorer.to_dict()))["backend"] == backend
+    tensor = scorer.matrix(mols, score_fields=("exact", "score"), array_type="torch")
+    assert tensor.is_cuda == (backend != "cpu" and not cuda.config.ENABLE_CUDASIM)
+    np.testing.assert_equal(tensor.cpu().numpy()[1], scores["score"])
+    for maximum, only_exact in [(None, False), (None, True), (1.5, False), (2., False), (3., True)]:
+        mask = np.ones(scores.shape, bool)
+        if only_exact:
+            mask &= scores["exact"]
+        if maximum is not None:
+            mask &= scores["score"] <= maximum
+        coo = scorer.sparse_matrix(mols, max_distance=maximum, exact_only=only_exact).to_coo("score")
+        assert sorted(zip(coo.row, coo.col)) == list(zip(*np.nonzero(mask)))
+        np.testing.assert_equal(coo.data, scores["score"][coo.row, coo.col])
+    # An explicit pair of axes preserves coordinate direction, even if aliased.
+    assert scorer.sparse_matrix(mols, mols, [0], [2]).to_coo("score").nnz == 1
+    assert scorer.sparse_matrix(mols, idx_row=[0], idx_col=[2]).to_coo("score").nnz == 2
+    class Filtered(CudaMyopicMCES):
+        def keep_score(self, record):
+            return record["exact"] and record["score"] == 1
+    projected = Filtered(backend=backend).sparse_matrix(mols, score_fields="score")
+    np.testing.assert_equal(projected.to_coo().data, np.ones(4))
+
+
+@pytest.mark.github_ci
+def test_without_cuda(monkeypatch):
+    monkeypatch.setattr(cuda, "is_available", lambda: False)
+    for backend in ("cpu", "auto"):
+        scorer = CudaMyopicMCES(backend=backend)
+        assert scorer.device is None and scorer.pair("ClCl", "Cl").item() == (1., True)
+    with pytest.raises(RuntimeError):
+        CudaMyopicMCES(backend="cuda")
+    with pytest.raises(ValueError, match="backend"):
+        CudaMyopicMCES(backend="invalid")
+
+
+@pytest.mark.github_ci
+def test_dynamic_graph_size_and_histogram_counts():
+    s = CudaMyopicMCES(backend="cpu")
+    chain = "C" * 200  # 398 directed edges
+    assert s.pair(chain, "CC").item() == (198., False)
+    assert CudaMyopicMCES(None, backend="cpu").pair(chain, "C=C").item() == (199., True)
+    # Repeated disjoint bonds produce histogram channel counts greater than 255.
+    disjoint = ".".join(["CC"] * 130)
+    close = disjoint + ".C"
+    assert s.sparse_matrix([disjoint], [close], exact_only=True).to_coo("score").data.tolist() == [0.]
+    assert s.pair(Chem.Mol(), "CC").item() == (1., True)
+    assert s.pair(Chem.Mol(), Chem.Mol()).item() == (0., True)
+    for bad in [-1., np.nan, np.inf]:
+        with pytest.raises(ValueError, match="threshold"):
+            CudaMyopicMCES(bad, backend="cpu")
+
+
+# GNPS axes (805, 14) and (680, 389). The LP can fractionally preserve a
+# cycle in a forest, although every integer injection must drop a ring edge.
+@pytest.mark.parametrize("left,right,expected", [
+    ("C=CCCCCCCCCCC(=O)NC(Cc1ccccc1)C(=O)O", "CCCCCCC=CCCCCCCCCC(=O)NCC(=O)O", (10., True)),
+    ("CCCCCCCCC=CCCCCCCCC(=O)NCc1ccccc1", "CCCCCCCCC=CCCCCCCCCCCCCCC(=O)O", (10., False)),
+])
+def test_ring_integrality_gap(left, right, expected):
+    assert CudaMyopicMCES(backend="cpu").pair(left, right).item() == expected
+
+
+@pytest.mark.github_ci
+def test_explicit_symmetric_axes():
+    scorer = CudaMyopicMCES(backend="cpu")
+    axes = ["CC", "CCO"]
+    result = scorer.sparse_matrix(axes, list(axes), idx_row=[0], idx_col=[1], is_symmetric=True)
+    assert sorted(zip(result.to_coo("score").row, result.to_coo("score").col)) == [(0, 1), (1, 0)]
+    with pytest.raises(ValueError, match="identical molecular axes"):
+        scorer.matrix(axes, ["N", "Cl"], is_symmetric=True)
+
+
+@pytest.mark.github_ci
+def test_oriented_milp_and_concurrent_calls():
+    from concurrent.futures import ThreadPoolExecutor
+    from simms.similarity._mces_milp import solve_milp
+
+    # Both sides contain cycles, so the forest disjunction cannot settle this.
+    a, b = MolecularGraphs.from_smiles(["C1CCCCC1", "C1CC1.C1CC1"]).graphs
+    assert solve_milp(a, b, None) == (4., True)
+    assert solve_milp(a, b, 3.5) == (3.5, False)
+    assert solve_milp(b, a, 4.) == (4., True)
+    scorer = CudaMyopicMCES(2.)
+    def run(pair):
+        return scorer.sparse_matrix([pair[0]], [pair[1]], exact_only=True,
+                                    progress_bar=False).to_coo("score").data.tolist()
+    with ThreadPoolExecutor(2) as pool:
+        actual = list(pool.map(run, [("CC", "NN"), ("CCCC", "N"), ("C", "C")]))
+    assert actual == [[2.], [], [0.]]
+
+
+@pytest.mark.github_ci
+def test_histogram_word_boundaries_and_wide_counts():
+    from simms.similarity._mces_search import cpu_screen, device_features, screen_kernel
+
+    for large_count, expect_packed in [(3, True), (1024, False)]:
+        hist = np.zeros((4, 64), np.uint16)
+        hist[0, :32] = 1
+        hist[1, 31:33] = large_count
+        hist[2, 32:] = 1
+        hist[3] = hist[0]
+        features, packed = device_features(hist)
+        assert packed == expect_packed
+        weights = hist.sum(axis=1, dtype=np.int64) // 2
+        left, right = np.indices((4, 4), dtype=np.int32).reshape(2, -1)
+        device = [cuda.to_device(x) for x in (left, right, weights, features)]
+        keep = cuda.device_array(16, np.bool_)
+        for limit in (0., 2., 10.2, 32.):
+            screen_kernel[1, 16](*device, packed, limit, keep)
+            np.testing.assert_equal(keep.copy_to_host(), cpu_screen(left, right, weights, hist, limit))
