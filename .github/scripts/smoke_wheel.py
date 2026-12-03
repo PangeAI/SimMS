@@ -50,6 +50,13 @@ def main(version):
         if "matches" in expected.score_fields:
             assert planes[1] == expected.to_array("matches").item() == 2
         print(f"Cuda{name}: {planes.tolist()} ({actual.device})")
+    molecules = simms.MolecularGraphs.from_smiles(["CC", "NN"])
+    distances = gpu.CudaMyopicMCES(threshold=2).matrix(molecules, progress_bar=False)
+    np.testing.assert_array_equal(distances.to_array("score"), [[0, 2], [2, 0]])
+    assert distances.to_array("exact").all()
+    forced = gpu.CudaMyopicMCES(max_frames=1).pair("C1CCCCC1", "C1CC1.C1CC1")
+    assert forced.item() == (4, True)
+    print("CudaMyopicMCES: exact GPU and HiGHS fallback distances")
     network = gpu.CudaTransitiveAlignment(min_direct_matches=2).sparse_matrix([spectrum, spectrum])
     matches = network.to_coo("matches")
     assert sorted(zip(matches.row, matches.col, matches.data)) == [(0, 1, 2), (1, 0, 2)]

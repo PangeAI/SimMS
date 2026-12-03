@@ -487,7 +487,9 @@ import numpy as np
 from matchms import Spectrum
 s = Spectrum(np.array([1.]), np.array([1.]), {"precursor_mz": 100.})
 for name in gpu.__all__:
-    if name not in ("CudaFingerprintSimilarity", "CudaModifiedCosine"):
+    if name == "CudaMyopicMCES":
+        assert np.isnan(gpu.CudaMyopicMCES().matrix([s]).to_array("score").item())
+    elif name not in ("CudaFingerprintSimilarity", "CudaModifiedCosine"):
         scores = getattr(gpu, name)().matrix(iter([s]), progress_bar=False)
         assert scores.to_array("score").item() == 1., name
 """
