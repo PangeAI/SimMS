@@ -115,7 +115,7 @@ class MolecularGraphs:
         keys, parsed = {}, {}
 
         def register(mol):
-            if mol is None or not mol.GetNumAtoms():
+            if mol is None:
                 return -1
             try:
                 key = Chem.MolToSmiles(mol, allBondsExplicit=True)

@@ -93,7 +93,7 @@ def _collect(
 
 # Above this size local arrays can exhaust device memory at launch. Count
 # candidates first, then use bounded batches of global scratch for large heaps.
-LOCAL_CANDIDATES = 2048
+LOCAL_CANDIDATES = 512
 # The Wave 1 launch ABI passes False for fixed shift and True for modified cosine.
 NEUTRAL_LOSS_ONLY = 2
 
