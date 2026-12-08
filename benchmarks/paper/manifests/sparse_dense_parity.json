@@ -1,0 +1,230 @@
+[
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_cbc_2k__10__cpu8__sparse.json",
+    "dense": "rtx4090/gnps_cbc_2k__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_cbc_2k__10__cuda8__sparse.json",
+    "dense": "rtx4090/gnps_cbc_2k__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_disjoint_12k__10__cpu8__sparse.json",
+    "dense": "rtx4090/gnps_disjoint_12k__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_disjoint_12k__10__cuda8__sparse.json",
+    "dense": "rtx4090/gnps_disjoint_12k__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_100k__10__cpu8__sparse.json",
+    "dense": "rtx4090/gnps_random_100k__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_100k__10__cuda8__sparse.json",
+    "dense": "rtx4090/gnps_random_100k__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_10k__20__cpu8__sparse.json",
+    "dense": "rtx4090/gnps_random_10k__20__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_10k__20__cuda8__sparse.json",
+    "dense": "rtx4090/gnps_random_10k__20__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_10k__2__cpu8__sparse.json",
+    "dense": "rtx4090/gnps_random_10k__2__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_10k__2__cuda8__sparse.json",
+    "dense": "rtx4090/gnps_random_10k__2__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_10k__5__cpu8__sparse.json",
+    "dense": "rtx4090/gnps_random_10k__5__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_10k__5__cuda8__sparse.json",
+    "dense": "rtx4090/gnps_random_10k__5__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_1m__10__cpu8__sparse.json",
+    "dense": "rtx4090/gnps_random_1m__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/gnps_random_1m__10__cuda8__sparse.json",
+    "dense": "rtx4090/gnps_random_1m__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/heavy_natural_products_10k__10__cpu8__sparse.json",
+    "dense": "rtx4090/heavy_natural_products_10k__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/heavy_natural_products_10k__10__cuda8__sparse.json",
+    "dense": "rtx4090/heavy_natural_products_10k__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/heavy_natural_products__10__cpu8__sparse.json",
+    "dense": "rtx4090/heavy_natural_products__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/heavy_natural_products__10__cuda8__sparse.json",
+    "dense": "rtx4090/heavy_natural_products__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/massspecgym_analogs_20k__10__cpu8__sparse.json",
+    "dense": "rtx4090/massspecgym_analogs_20k__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/massspecgym_analogs_20k__10__cuda8__sparse.json",
+    "dense": "rtx4090/massspecgym_analogs_20k__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/massspecgym_analogs__10__cpu8__sparse.json",
+    "dense": "rtx4090/massspecgym_analogs__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/massspecgym_analogs__10__cuda8__sparse.json",
+    "dense": "rtx4090/massspecgym_analogs__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/massspecgym_random_1m__10__cpu8__sparse.json",
+    "dense": "rtx4090/massspecgym_random_1m__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/massspecgym_random_1m__10__cuda8__sparse.json",
+    "dense": "rtx4090/massspecgym_random_1m__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/massspecgym_random_50k__10__cpu8__sparse.json",
+    "dense": "rtx4090/massspecgym_random_50k__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "rtx4090",
+    "sparse": "rtx4090/massspecgym_random_50k__10__cuda8__sparse.json",
+    "dense": "rtx4090/massspecgym_random_50k__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/gnps_random_1m__10__cpu30__sparse.json",
+    "dense": "datacenter/gnps_random_1m__10__cpu30__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/gnps_random_1m__10__cpu8__sparse.json",
+    "dense": "datacenter/gnps_random_1m__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/gnps_random_1m__10__cuda30__sparse.json",
+    "dense": "datacenter/gnps_random_1m__10__cuda30__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/gnps_random_1m__10__cuda8__sparse.json",
+    "dense": "datacenter/gnps_random_1m__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/massspecgym_analogs__10__cpu30__sparse.json",
+    "dense": "datacenter/massspecgym_analogs__10__cpu30__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/massspecgym_analogs__10__cpu8__sparse.json",
+    "dense": "datacenter/massspecgym_analogs__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/massspecgym_analogs__10__cuda30__sparse.json",
+    "dense": "datacenter/massspecgym_analogs__10__cuda30__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/massspecgym_analogs__10__cuda8__sparse.json",
+    "dense": "datacenter/massspecgym_analogs__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/massspecgym_random_1m__10__cpu30__sparse.json",
+    "dense": "datacenter/massspecgym_random_1m__10__cpu30__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/massspecgym_random_1m__10__cpu8__sparse.json",
+    "dense": "datacenter/massspecgym_random_1m__10__cpu8__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/massspecgym_random_1m__10__cuda30__sparse.json",
+    "dense": "datacenter/massspecgym_random_1m__10__cuda30__dense.json",
+    "exact_subset_bitwise_match": true
+  },
+  {
+    "tier": "datacenter",
+    "sparse": "datacenter/massspecgym_random_1m__10__cuda8__sparse.json",
+    "dense": "datacenter/massspecgym_random_1m__10__cuda8__dense.json",
+    "exact_subset_bitwise_match": true
+  }
+]

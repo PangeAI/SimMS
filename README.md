@@ -204,4 +204,14 @@ Use `idx_row` and `idx_col` to score only a supplied set of coordinate pairs. Re
   month   = {02},
   doi     = {10.1093/bioinformatics/btaf081}
 }
+
+@article{onoprishvili2026mces,
+  author  = {Onoprishvili, Tornike},
+  title   = {{SimMS-GPU}: Fast Exact Myopic MCES at Ten-Million-Pair Scale},
+  journal = {ChemRxiv},
+  year    = {2026},
+  doi     = {10.26434/chemrxiv.15013521/v1}
+}
 ```
+
+Full reproducibility scripts, deterministic molecular axes (`seed=4060`), and benchmark manifests for the Myopic MCES paper are available in [`benchmarks/paper/`](benchmarks/paper/).
