@@ -1,0 +1,3816 @@
+[
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_cbc_2k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      20,
+      100
+    ],
+    "pairs": 2000,
+    "hits": 16,
+    "seconds": [
+      0.07831792626529932,
+      0.06106956070289016,
+      0.06514318520203233
+    ],
+    "median_seconds": 0.06514318520203233,
+    "pairs_per_s": 30701.599772827878,
+    "rdkit_seconds": 0.017492104787379503,
+    "graph_seconds": 0.0749536408111453,
+    "hit_sha256": "7cfc275e1c662fafb39bb7a37acdd7b5d107b827b5f4188af99b81cccbd0c12f",
+    "dense_sha256": "3eef1b266f8c333be868688129ea7ffae4156569fa0fd4065adcce74a096300a",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_cbc_2k__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_cbc_2k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      20,
+      100
+    ],
+    "pairs": 2000,
+    "hits": 16,
+    "seconds": [
+      0.07043327810242772,
+      0.06271297996863723,
+      0.06419443665072322
+    ],
+    "median_seconds": 0.06419443665072322,
+    "pairs_per_s": 31155.3477894329,
+    "rdkit_seconds": 0.0188350030221045,
+    "graph_seconds": 0.07345087407156825,
+    "hit_sha256": "7cfc275e1c662fafb39bb7a37acdd7b5d107b827b5f4188af99b81cccbd0c12f",
+    "dense_sha256": "3eef1b266f8c333be868688129ea7ffae4156569fa0fd4065adcce74a096300a",
+    "peak_process_vram_bytes": 406847488,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_cbc_2k__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_cbc_2k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      20,
+      100
+    ],
+    "pairs": 2000,
+    "hits": 16,
+    "seconds": [
+      0.08624517498537898,
+      0.06602267408743501,
+      0.0732862139120698
+    ],
+    "median_seconds": 0.0732862139120698,
+    "pairs_per_s": 27290.262291344978,
+    "rdkit_seconds": 0.017519034910947084,
+    "graph_seconds": 0.0765179987065494,
+    "hit_sha256": "7cfc275e1c662fafb39bb7a37acdd7b5d107b827b5f4188af99b81cccbd0c12f",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_cbc_2k__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_cbc_2k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      20,
+      100
+    ],
+    "pairs": 2000,
+    "hits": 16,
+    "seconds": [
+      0.060993211809545755,
+      0.05904798582196236,
+      0.05771997617557645
+    ],
+    "median_seconds": 0.05904798582196236,
+    "pairs_per_s": 33870.757353693145,
+    "rdkit_seconds": 0.01874943310394883,
+    "graph_seconds": 0.08098534401506186,
+    "hit_sha256": "7cfc275e1c662fafb39bb7a37acdd7b5d107b827b5f4188af99b81cccbd0c12f",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 406847488,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_cbc_2k__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_disjoint_12k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      12,
+      1000
+    ],
+    "pairs": 12000,
+    "hits": 136,
+    "seconds": [
+      0.6541055678389966,
+      0.6731634382158518,
+      0.7528156009502709
+    ],
+    "median_seconds": 0.6731634382158518,
+    "pairs_per_s": 17826.280095967075,
+    "rdkit_seconds": 0.15763792395591736,
+    "graph_seconds": 0.6555890096351504,
+    "hit_sha256": "6b51f737d845fd2f36ff80866e279c67c6c270333ae9a78e8a0337308e64930e",
+    "dense_sha256": "750043c2b8a25fff9ad75272551b95cf6261ca3c34591091c33c5cacb0188a8f",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_disjoint_12k__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_disjoint_12k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      12,
+      1000
+    ],
+    "pairs": 12000,
+    "hits": 136,
+    "seconds": [
+      0.3274839697405696,
+      0.3237135373055935,
+      0.3369924142025411
+    ],
+    "median_seconds": 0.3274839697405696,
+    "pairs_per_s": 36643.0149527817,
+    "rdkit_seconds": 0.16856483602896333,
+    "graph_seconds": 0.7234157272614539,
+    "hit_sha256": "6b51f737d845fd2f36ff80866e279c67c6c270333ae9a78e8a0337308e64930e",
+    "dense_sha256": "750043c2b8a25fff9ad75272551b95cf6261ca3c34591091c33c5cacb0188a8f",
+    "peak_process_vram_bytes": 455081984,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_disjoint_12k__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_disjoint_12k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      12,
+      1000
+    ],
+    "pairs": 12000,
+    "hits": 136,
+    "seconds": [
+      0.6065716128796339,
+      0.6273275557905436,
+      0.6272246879525483
+    ],
+    "median_seconds": 0.6272246879525483,
+    "pairs_per_s": 19131.899988139245,
+    "rdkit_seconds": 0.158259523101151,
+    "graph_seconds": 0.669035681989044,
+    "hit_sha256": "6b51f737d845fd2f36ff80866e279c67c6c270333ae9a78e8a0337308e64930e",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_disjoint_12k__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_disjoint_12k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      12,
+      1000
+    ],
+    "pairs": 12000,
+    "hits": 136,
+    "seconds": [
+      0.34540500631555915,
+      0.34422955987975,
+      0.339129701256752
+    ],
+    "median_seconds": 0.34422955987975,
+    "pairs_per_s": 34860.45766723802,
+    "rdkit_seconds": 0.1553432447835803,
+    "graph_seconds": 0.6720511876046658,
+    "hit_sha256": "6b51f737d845fd2f36ff80866e279c67c6c270333ae9a78e8a0337308e64930e",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 434110464,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_disjoint_12k__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_100k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      1000
+    ],
+    "pairs": 100000,
+    "hits": 1056,
+    "seconds": [
+      5.264602973125875,
+      7.529661310836673,
+      1.670849225949496
+    ],
+    "median_seconds": 5.264602973125875,
+    "pairs_per_s": 18994.78469895417,
+    "rdkit_seconds": 0.18343670992180705,
+    "graph_seconds": 0.7414194331504405,
+    "hit_sha256": "20ba67bfff67854fb9afc9ec50a00f7c43d0865639b986da64c0c85b7c332c08",
+    "dense_sha256": "e8071846fa171e47fc250c4c0457cd68f6b26ab834e43a857a001efae9c61f3a",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_100k__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_100k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      1000
+    ],
+    "pairs": 100000,
+    "hits": 1056,
+    "seconds": [
+      3.5374651509337127,
+      0.9235425046645105,
+      8.258909915108234
+    ],
+    "median_seconds": 3.5374651509337127,
+    "pairs_per_s": 28268.82972221084,
+    "rdkit_seconds": 0.17298434395343065,
+    "graph_seconds": 0.7384633980691433,
+    "hit_sha256": "20ba67bfff67854fb9afc9ec50a00f7c43d0865639b986da64c0c85b7c332c08",
+    "dense_sha256": "e8071846fa171e47fc250c4c0457cd68f6b26ab834e43a857a001efae9c61f3a",
+    "peak_process_vram_bytes": 478150656,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_100k__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_100k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      1000
+    ],
+    "pairs": 100000,
+    "hits": 1056,
+    "seconds": [
+      3.67264509992674,
+      1.3434624467045069,
+      6.8426672839559615
+    ],
+    "median_seconds": 3.67264509992674,
+    "pairs_per_s": 27228.33197304982,
+    "rdkit_seconds": 0.1666169478558004,
+    "graph_seconds": 0.7146235019899905,
+    "hit_sha256": "20ba67bfff67854fb9afc9ec50a00f7c43d0865639b986da64c0c85b7c332c08",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_100k__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_100k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      1000
+    ],
+    "pairs": 100000,
+    "hits": 1056,
+    "seconds": [
+      12.098326284904033,
+      0.6450987569987774,
+      0.7703963071107864
+    ],
+    "median_seconds": 0.7703963071107864,
+    "pairs_per_s": 129803.32210447571,
+    "rdkit_seconds": 0.18013158673420548,
+    "graph_seconds": 0.7205703188665211,
+    "hit_sha256": "20ba67bfff67854fb9afc9ec50a00f7c43d0865639b986da64c0c85b7c332c08",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 476053504,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_100k__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 2.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 5,
+    "seconds": [
+      0.03433171333745122,
+      0.033854232635349035,
+      0.03339005308225751
+    ],
+    "median_seconds": 0.033854232635349035,
+    "pairs_per_s": 295384.0397953212,
+    "rdkit_seconds": 0.02802396100014448,
+    "graph_seconds": 0.12146206293255091,
+    "hit_sha256": "d2e6407c6c02d9ace833ac76c9281ba863c2c5cd372e1a10786b75554dde098f",
+    "dense_sha256": "576c683f1f99fc89a9add24856f11da1f9ce95f77b3683c914d15d4fad53f22e",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__2__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 2.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 5,
+    "seconds": [
+      0.03456878289580345,
+      0.03450885321944952,
+      0.03459859313443303
+    ],
+    "median_seconds": 0.03456878289580345,
+    "pairs_per_s": 289278.33618388604,
+    "rdkit_seconds": 0.02813507104292512,
+    "graph_seconds": 0.12439171131700277,
+    "hit_sha256": "d2e6407c6c02d9ace833ac76c9281ba863c2c5cd372e1a10786b75554dde098f",
+    "dense_sha256": "576c683f1f99fc89a9add24856f11da1f9ce95f77b3683c914d15d4fad53f22e",
+    "peak_process_vram_bytes": 406847488,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__2__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 2.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 5,
+    "seconds": [
+      0.01820298470556736,
+      0.014189810957759619,
+      0.014674710109829903
+    ],
+    "median_seconds": 0.014674710109829903,
+    "pairs_per_s": 681444.4663749416,
+    "rdkit_seconds": 0.028709101025015116,
+    "graph_seconds": 0.12312054121866822,
+    "hit_sha256": "d2e6407c6c02d9ace833ac76c9281ba863c2c5cd372e1a10786b75554dde098f",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__2__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 2.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 5,
+    "seconds": [
+      0.0499379220418632,
+      0.046342607121914625,
+      0.03316669538617134
+    ],
+    "median_seconds": 0.046342607121914625,
+    "pairs_per_s": 215784.14813160503,
+    "rdkit_seconds": 0.027683725114911795,
+    "graph_seconds": 0.12707266630604863,
+    "hit_sha256": "d2e6407c6c02d9ace833ac76c9281ba863c2c5cd372e1a10786b75554dde098f",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 406847488,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__2__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 5.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 16,
+    "seconds": [
+      0.0411188961006701,
+      0.04112968686968088,
+      0.0523889409378171
+    ],
+    "median_seconds": 0.04112968686968088,
+    "pairs_per_s": 243133.38517954023,
+    "rdkit_seconds": 0.02781913708895445,
+    "graph_seconds": 0.12485457584261894,
+    "hit_sha256": "4a3006a7a7ff97b72c696bfffdd84667d2243f6878f912a4f5083ec07b318c01",
+    "dense_sha256": "83cf06c7fccb7e0fa2e7c2a4c181f03108246e4c64c43640248dce048d7989ed",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__5__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 5.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 16,
+    "seconds": [
+      0.061054990626871586,
+      0.05978641426190734,
+      0.043659280985593796
+    ],
+    "median_seconds": 0.05978641426190734,
+    "pairs_per_s": 167262.07991321964,
+    "rdkit_seconds": 0.03045947104692459,
+    "graph_seconds": 0.13479323405772448,
+    "hit_sha256": "4a3006a7a7ff97b72c696bfffdd84667d2243f6878f912a4f5083ec07b318c01",
+    "dense_sha256": "83cf06c7fccb7e0fa2e7c2a4c181f03108246e4c64c43640248dce048d7989ed",
+    "peak_process_vram_bytes": 406847488,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__5__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 16,
+    "seconds": [
+      0.021471291780471802,
+      0.020344064105302095,
+      0.02249183924868703
+    ],
+    "median_seconds": 0.021471291780471802,
+    "pairs_per_s": 465738.16341572086,
+    "rdkit_seconds": 0.027879005763679743,
+    "graph_seconds": 0.12354802899062634,
+    "hit_sha256": "4a3006a7a7ff97b72c696bfffdd84667d2243f6878f912a4f5083ec07b318c01",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__5__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 16,
+    "seconds": [
+      0.030801159795373678,
+      0.028431985061615705,
+      0.026718659326434135
+    ],
+    "median_seconds": 0.028431985061615705,
+    "pairs_per_s": 351716.5607089599,
+    "rdkit_seconds": 0.027565077878534794,
+    "graph_seconds": 0.12182025332003832,
+    "hit_sha256": "4a3006a7a7ff97b72c696bfffdd84667d2243f6878f912a4f5083ec07b318c01",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 406847488,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__5__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 20.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 1273,
+    "seconds": [
+      31.415738326963037
+    ],
+    "median_seconds": 31.415738326963037,
+    "pairs_per_s": 318.3117931504206,
+    "rdkit_seconds": 0.02917597396299243,
+    "graph_seconds": 0.12701840419322252,
+    "hit_sha256": "112c8738682dde558d66890257e41f1af76a8e56b8fb3adf4a68d69affe18027",
+    "dense_sha256": "5e4883dcdfaac02ab320f4868a684ced795bb4b86662551e1c2cbbfce7def441",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__20__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 20.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 1273,
+    "seconds": [
+      27.770920184906572,
+      24.858415885362774,
+      26.876176722813398
+    ],
+    "median_seconds": 26.876176722813398,
+    "pairs_per_s": 372.07673186311746,
+    "rdkit_seconds": 0.028114466927945614,
+    "graph_seconds": 0.12354114092886448,
+    "hit_sha256": "112c8738682dde558d66890257e41f1af76a8e56b8fb3adf4a68d69affe18027",
+    "dense_sha256": "5e4883dcdfaac02ab320f4868a684ced795bb4b86662551e1c2cbbfce7def441",
+    "peak_process_vram_bytes": 509607936,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__20__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 20.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 1273,
+    "seconds": [
+      29.435707026161253,
+      29.323782508261502,
+      27.88510772306472
+    ],
+    "median_seconds": 29.323782508261502,
+    "pairs_per_s": 341.02012580343825,
+    "rdkit_seconds": 0.02998130163177848,
+    "graph_seconds": 0.1358577641658485,
+    "hit_sha256": "112c8738682dde558d66890257e41f1af76a8e56b8fb3adf4a68d69affe18027",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__20__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_10k",
+    "threshold": 20.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 1273,
+    "seconds": [
+      26.230823959223926,
+      24.599012250080705,
+      25.57607026770711
+    ],
+    "median_seconds": 25.57607026770711,
+    "pairs_per_s": 390.9904803720458,
+    "rdkit_seconds": 0.027642047964036465,
+    "graph_seconds": 0.12533068470656872,
+    "hit_sha256": "112c8738682dde558d66890257e41f1af76a8e56b8fb3adf4a68d69affe18027",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 497025024,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_10k__20__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 2.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 394,
+    "seconds": [
+      0.3149742800742388,
+      0.22378415893763304,
+      0.23306544683873653
+    ],
+    "median_seconds": 0.23306544683873653,
+    "pairs_per_s": 4290640.305389943,
+    "rdkit_seconds": 0.30319950729608536,
+    "graph_seconds": 1.3062805831432343,
+    "hit_sha256": "a5711d8256a633c8b2b281297dced428b0b06d7aa60d8fe70dfd1d8f228d8c8c",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/gnps_random_1m__2__cpu8__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__2__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 2.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 394,
+    "seconds": [
+      0.292305083014071,
+      0.26842260686680675,
+      0.27324067521840334
+    ],
+    "median_seconds": 0.27324067521840334,
+    "pairs_per_s": 3659777.224604984,
+    "rdkit_seconds": 0.2994179963134229,
+    "graph_seconds": 1.303935098927468,
+    "hit_sha256": "a5711d8256a633c8b2b281297dced428b0b06d7aa60d8fe70dfd1d8f228d8c8c",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/gnps_random_1m__2__cpu23__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__2__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 2.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 394,
+    "seconds": [
+      0.2249103058129549,
+      0.2128509641624987,
+      0.21043881913647056
+    ],
+    "median_seconds": 0.2128509641624987,
+    "pairs_per_s": 4698122.95159049,
+    "rdkit_seconds": 0.2983506373129785,
+    "graph_seconds": 1.291818224824965,
+    "hit_sha256": "a5711d8256a633c8b2b281297dced428b0b06d7aa60d8fe70dfd1d8f228d8c8c",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 417333248,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/gnps_random_1m__2__cuda8__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__2__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 2123,
+    "seconds": [
+      16.789538868702948,
+      0.9412042140029371,
+      0.8717175531201065
+    ],
+    "median_seconds": 0.9412042140029371,
+    "pairs_per_s": 1062468.6812089426,
+    "rdkit_seconds": 0.3043788759969175,
+    "graph_seconds": 1.3130264841020107,
+    "hit_sha256": "fb354ab4cb20adf9fb2b58ac17c03e584ddfb4e17f81a28a118d7b8c47aa4180",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/gnps_random_1m__5__cpu8__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__5__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 2123,
+    "seconds": [
+      2.718405934050679,
+      0.7509808191098273,
+      4.082931516226381
+    ],
+    "median_seconds": 2.718405934050679,
+    "pairs_per_s": 367862.6460728426,
+    "rdkit_seconds": 0.2994815669953823,
+    "graph_seconds": 1.3029231699183583,
+    "hit_sha256": "fb354ab4cb20adf9fb2b58ac17c03e584ddfb4e17f81a28a118d7b8c47aa4180",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/gnps_random_1m__5__cpu23__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__5__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 2123,
+    "seconds": [
+      3.1317590582184494,
+      0.7874109321273863,
+      7.364744022954255
+    ],
+    "median_seconds": 3.1317590582184494,
+    "pairs_per_s": 319309.3662093104,
+    "rdkit_seconds": 0.2988324770703912,
+    "graph_seconds": 1.3021506746299565,
+    "hit_sha256": "fb354ab4cb20adf9fb2b58ac17c03e584ddfb4e17f81a28a118d7b8c47aa4180",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 497025024,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/gnps_random_1m__5__cuda8__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__5__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      12.356717409100384,
+      12.283693766687065,
+      12.14312543720007
+    ],
+    "median_seconds": 12.283693766687065,
+    "pairs_per_s": 81408.73738744318,
+    "rdkit_seconds": 0.29684977419674397,
+    "graph_seconds": 1.2873217472806573,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": "0d1034b2aa9bb44cc218cc90a5fda24f1809fe25379057cc9dfd70ba99648f7f",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 3,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/gnps_random_1m__10__cpu8__dense.json",
+    "profile_file": "rtx4090/gnps_random_1m__10__cpu8__dense__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      7.749931627884507,
+      7.969931880012155,
+      7.081316465977579
+    ],
+    "median_seconds": 7.749931627884507,
+    "pairs_per_s": 129033.39642403649,
+    "rdkit_seconds": 0.3015864733606577,
+    "graph_seconds": 1.3798036901280284,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": "0d1034b2aa9bb44cc218cc90a5fda24f1809fe25379057cc9dfd70ba99648f7f",
+    "peak_process_vram_bytes": 509607936,
+    "pdhg_survivors_after_pass3": 3,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/gnps_random_1m__10__cuda8__dense.json",
+    "profile_file": "rtx4090/gnps_random_1m__10__cuda8__dense__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 1,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      49.16871952684596
+    ],
+    "median_seconds": 49.16871952684596,
+    "pairs_per_s": 20338.133870946207,
+    "rdkit_seconds": 0.3257056698203087,
+    "graph_seconds": 1.324422855861485,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_1m__10__cpu1__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 2,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      27.84395816689357,
+      28.13149817287922,
+      27.759509204886854
+    ],
+    "median_seconds": 27.84395816689357,
+    "pairs_per_s": 35914.43407600715,
+    "rdkit_seconds": 0.3078253627754748,
+    "graph_seconds": 1.3128600460477173,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_1m__10__cpu2__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 4,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      15.720897033810616,
+      21.67460162099451,
+      15.649602408986539
+    ],
+    "median_seconds": 15.720897033810616,
+    "pairs_per_s": 63609.601783493665,
+    "rdkit_seconds": 0.2982140681706369,
+    "graph_seconds": 1.2817765213549137,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/gnps_random_1m__10__cpu4__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      9.507809157017618,
+      10.286952184978873,
+      10.10168714588508
+    ],
+    "median_seconds": 10.10168714588508,
+    "pairs_per_s": 98993.36472792565,
+    "rdkit_seconds": 0.29760145395994186,
+    "graph_seconds": 1.2986418190412223,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 3,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/gnps_random_1m__10__cpu8__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__10__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 16,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      6.552165244705975,
+      6.285959762055427,
+      6.450324133969843
+    ],
+    "median_seconds": 6.450324133969843,
+    "pairs_per_s": 155030.96886769182,
+    "rdkit_seconds": 0.2996489591896534,
+    "graph_seconds": 1.2929862556047738,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 3,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/gnps_random_1m__10__cpu16__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__10__cpu16__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      5.130959419999272,
+      5.042682982981205,
+      5.433021618053317
+    ],
+    "median_seconds": 5.130959419999272,
+    "pairs_per_s": 194895.3242744886,
+    "rdkit_seconds": 0.2988381730392575,
+    "graph_seconds": 1.3062903201207519,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 3,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/gnps_random_1m__10__cpu23__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__10__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      6.0483528496697545,
+      4.493869154714048,
+      4.628604036290199
+    ],
+    "median_seconds": 4.628604036290199,
+    "pairs_per_s": 216047.8606853341,
+    "rdkit_seconds": 0.29764757491648197,
+    "graph_seconds": 1.3260299181565642,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 538968064,
+    "pdhg_survivors_after_pass3": 3,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/gnps_random_1m__10__cuda8__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__10__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 43150,
+    "seconds": [
+      142.1633258787915
+    ],
+    "median_seconds": 142.1633258787915,
+    "pairs_per_s": 7034.162951791099,
+    "rdkit_seconds": 0.2983737266622484,
+    "graph_seconds": 1.2690256061032414,
+    "hit_sha256": "89aa7ac37b8248c3f25cc4b8aa60eda96365f5e4cf454d6abc9e070ba5d0d5a6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 341,
+    "highs_milp_calls": 302,
+    "timing_file": "rtx4090/gnps_random_1m__15__cpu8__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__15__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 43150,
+    "seconds": [
+      62.65007064398378
+    ],
+    "median_seconds": 62.65007064398378,
+    "pairs_per_s": 15961.673941001836,
+    "rdkit_seconds": 0.3125651036389172,
+    "graph_seconds": 1.3336225748062134,
+    "hit_sha256": "89aa7ac37b8248c3f25cc4b8aa60eda96365f5e4cf454d6abc9e070ba5d0d5a6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 341,
+    "highs_milp_calls": 302,
+    "timing_file": "rtx4090/gnps_random_1m__15__cpu23__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__15__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "gnps_random_1m",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 43150,
+    "seconds": [
+      121.73059261403978
+    ],
+    "median_seconds": 121.73059261403978,
+    "pairs_per_s": 8214.861839789197,
+    "rdkit_seconds": 0.29907876579090953,
+    "graph_seconds": 1.3214261280372739,
+    "hit_sha256": "89aa7ac37b8248c3f25cc4b8aa60eda96365f5e4cf454d6abc9e070ba5d0d5a6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 538968064,
+    "pdhg_survivors_after_pass3": 340,
+    "highs_milp_calls": 301,
+    "timing_file": "rtx4090/gnps_random_1m__15__cuda8__sparse.json",
+    "profile_file": "rtx4090/gnps_random_1m__15__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      44.743788999971
+    ],
+    "median_seconds": 44.743788999971,
+    "pairs_per_s": 5587.367667949668,
+    "rdkit_seconds": 0.244620889890939,
+    "graph_seconds": 1.572628344874829,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": "4aa594300b690081cddbe81d3866a872729d62a3c279dbbec8c6a420fbbcf604",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/heavy_natural_products__10__cpu8__dense.json",
+    "profile_file": "rtx4090/heavy_natural_products__10__cpu8__dense__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      67.59011831739917
+    ],
+    "median_seconds": 67.59011831739917,
+    "pairs_per_s": 3698.765532943956,
+    "rdkit_seconds": 0.24084845883771777,
+    "graph_seconds": 1.4874612907879055,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": "4aa594300b690081cddbe81d3866a872729d62a3c279dbbec8c6a420fbbcf604",
+    "peak_process_vram_bytes": 509607936,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/heavy_natural_products__10__cuda8__dense.json",
+    "profile_file": "rtx4090/heavy_natural_products__10__cuda8__dense__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      36.443268093746156
+    ],
+    "median_seconds": 36.443268093746156,
+    "pairs_per_s": 6859.977523335819,
+    "rdkit_seconds": 0.22946031391620636,
+    "graph_seconds": 1.5096948482096195,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/heavy_natural_products__10__cpu8__sparse.json",
+    "profile_file": "rtx4090/heavy_natural_products__10__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 16,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      38.61069751577452
+    ],
+    "median_seconds": 38.61069751577452,
+    "pairs_per_s": 6474.889501746549,
+    "rdkit_seconds": 0.24626748077571392,
+    "graph_seconds": 1.556284342892468,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/heavy_natural_products__10__cpu16__sparse.json",
+    "profile_file": "rtx4090/heavy_natural_products__10__cpu16__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      35.59494782611728
+    ],
+    "median_seconds": 35.59494782611728,
+    "pairs_per_s": 7023.468645642069,
+    "rdkit_seconds": 0.2241267617791891,
+    "graph_seconds": 1.466589875984937,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/heavy_natural_products__10__cpu23__sparse.json",
+    "profile_file": "rtx4090/heavy_natural_products__10__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      35.0847376617603
+    ],
+    "median_seconds": 35.0847376617603,
+    "pairs_per_s": 7125.605510013005,
+    "rdkit_seconds": 0.22751360014081,
+    "graph_seconds": 1.4660325329750776,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 497025024,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/heavy_natural_products__10__cuda8__sparse.json",
+    "profile_file": "rtx4090/heavy_natural_products__10__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products_10k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 160,
+    "seconds": [
+      1.390944215003401,
+      1.3272416312247515,
+      1.26586920209229
+    ],
+    "median_seconds": 1.3272416312247515,
+    "pairs_per_s": 7534.4230957947,
+    "rdkit_seconds": 0.04527710424736142,
+    "graph_seconds": 0.2886628690175712,
+    "hit_sha256": "a6618abe6589b7d7063db393b302c0c6967a75247a4d81fcfde61d302e5aacaf",
+    "dense_sha256": "e2849d8c86d21af69c89f8c521c9f663371636cc2fb474b6c84d1e008c528ca1",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/heavy_natural_products_10k__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products_10k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 160,
+    "seconds": [
+      0.6947161089628935,
+      0.6847465028986335,
+      0.6061976011842489
+    ],
+    "median_seconds": 0.6847465028986335,
+    "pairs_per_s": 14603.944609674554,
+    "rdkit_seconds": 0.04536216892302036,
+    "graph_seconds": 0.27925089513882995,
+    "hit_sha256": "a6618abe6589b7d7063db393b302c0c6967a75247a4d81fcfde61d302e5aacaf",
+    "dense_sha256": "e2849d8c86d21af69c89f8c521c9f663371636cc2fb474b6c84d1e008c528ca1",
+    "peak_process_vram_bytes": 486539264,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/heavy_natural_products_10k__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products_10k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 160,
+    "seconds": [
+      1.2121294103562832,
+      1.364386464934796,
+      1.3126408369280398
+    ],
+    "median_seconds": 1.3126408369280398,
+    "pairs_per_s": 7618.2301499951045,
+    "rdkit_seconds": 0.049021138809621334,
+    "graph_seconds": 0.3046199241653085,
+    "hit_sha256": "a6618abe6589b7d7063db393b302c0c6967a75247a4d81fcfde61d302e5aacaf",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/heavy_natural_products_10k__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "heavy_natural_products_10k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      100,
+      100
+    ],
+    "pairs": 10000,
+    "hits": 160,
+    "seconds": [
+      0.5606206269003451,
+      0.48341964231804013,
+      0.47815542202442884
+    ],
+    "median_seconds": 0.48341964231804013,
+    "pairs_per_s": 20685.961273830562,
+    "rdkit_seconds": 0.04563294304534793,
+    "graph_seconds": 0.2852140152826905,
+    "hit_sha256": "a6618abe6589b7d7063db393b302c0c6967a75247a4d81fcfde61d302e5aacaf",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 455081984,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/heavy_natural_products_10k__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_10m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      3163,
+      3163
+    ],
+    "pairs": 10004569,
+    "hits": 40729,
+    "seconds": [
+      83.52831834275275
+    ],
+    "median_seconds": 83.52831834275275,
+    "pairs_per_s": 119774.57703562203,
+    "rdkit_seconds": 0.3571019400842488,
+    "graph_seconds": 1.8064606809057295,
+    "hit_sha256": "7621be1b9ff1d8411ed8194aa060fd5e5958d102bbb23de026c08156b39f889b",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 19,
+    "highs_milp_calls": 10,
+    "timing_file": "rtx4090/massspecgym_10m__10__cpu23__sparse.json",
+    "profile_file": "rtx4090/massspecgym_10m__10__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_10m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      3163,
+      3163
+    ],
+    "pairs": 10004569,
+    "hits": 40729,
+    "seconds": [
+      63.61956071294844
+    ],
+    "median_seconds": 63.61956071294844,
+    "pairs_per_s": 157256.1785696797,
+    "rdkit_seconds": 0.3718143622390926,
+    "graph_seconds": 1.9614154160954058,
+    "hit_sha256": "7621be1b9ff1d8411ed8194aa060fd5e5958d102bbb23de026c08156b39f889b",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 545259520,
+    "pdhg_survivors_after_pass3": 19,
+    "highs_milp_calls": 10,
+    "timing_file": "rtx4090/massspecgym_10m__10__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_10m__10__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 5967,
+    "seconds": [
+      0.33056703908368945,
+      0.2534830938093364,
+      0.4009828451089561
+    ],
+    "median_seconds": 0.33056703908368945,
+    "pairs_per_s": 756276.2479071837,
+    "rdkit_seconds": 0.07066090404987335,
+    "graph_seconds": 0.3170668398961425,
+    "hit_sha256": "b5f32492903cb62e16d4536480bcccdd41bc849a0605e930a90da6c1b4c45612",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_analogs__5__cpu8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__5__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 5967,
+    "seconds": [
+      0.23681206302717328,
+      0.17338815378025174,
+      0.353942614980042
+    ],
+    "median_seconds": 0.23681206302717328,
+    "pairs_per_s": 1055689.4644818555,
+    "rdkit_seconds": 0.07815863098949194,
+    "graph_seconds": 0.36244073510169983,
+    "hit_sha256": "b5f32492903cb62e16d4536480bcccdd41bc849a0605e930a90da6c1b4c45612",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_analogs__5__cpu23__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__5__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 5967,
+    "seconds": [
+      0.34280192805454135,
+      0.28852520789951086,
+      0.2863372890278697
+    ],
+    "median_seconds": 0.28852520789951086,
+    "pairs_per_s": 866475.4175901031,
+    "rdkit_seconds": 0.07029001507908106,
+    "graph_seconds": 0.31499280594289303,
+    "hit_sha256": "b5f32492903cb62e16d4536480bcccdd41bc849a0605e930a90da6c1b4c45612",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 408944640,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_analogs__5__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__5__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      15.634281184058636,
+      14.094562018290162,
+      16.11359185539186
+    ],
+    "median_seconds": 15.634281184058636,
+    "pairs_per_s": 15990.501709468446,
+    "rdkit_seconds": 0.07052804762497544,
+    "graph_seconds": 0.32896415377035737,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": "d0a11eda9c8b67801a4e6d410522bd9bca3e55d2d57e82e8273172b2a5b1a734",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cpu8__dense.json",
+    "profile_file": "rtx4090/massspecgym_analogs__10__cpu8__dense__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      9.410986635833979,
+      9.101310700178146,
+      9.275402859784663
+    ],
+    "median_seconds": 9.275402859784663,
+    "pairs_per_s": 26953.00719324271,
+    "rdkit_seconds": 0.07055833609774709,
+    "graph_seconds": 0.3144373828545213,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": "d0a11eda9c8b67801a4e6d410522bd9bca3e55d2d57e82e8273172b2a5b1a734",
+    "peak_process_vram_bytes": 509607936,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cuda8__dense.json",
+    "profile_file": "rtx4090/massspecgym_analogs__10__cuda8__dense__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 1,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      56.96184131782502
+    ],
+    "median_seconds": 56.96184131782502,
+    "pairs_per_s": 4388.903065915598,
+    "rdkit_seconds": 0.07068938203155994,
+    "graph_seconds": 0.3203312926925719,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cpu1__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 2,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      31.69271846394986
+    ],
+    "median_seconds": 31.69271846394986,
+    "pairs_per_s": 7888.247273088057,
+    "rdkit_seconds": 0.07722799712792039,
+    "graph_seconds": 0.3356796409934759,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cpu2__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 4,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      29.414802006911486,
+      20.598634565249085,
+      20.978226758074015
+    ],
+    "median_seconds": 20.978226758074015,
+    "pairs_per_s": 11917.117823306062,
+    "rdkit_seconds": 0.07028644671663642,
+    "graph_seconds": 0.31815242068842053,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cpu4__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      18.10978021705523,
+      11.937354994006455,
+      16.75713907973841
+    ],
+    "median_seconds": 16.75713907973841,
+    "pairs_per_s": 14919.014445746468,
+    "rdkit_seconds": 0.07106962194666266,
+    "graph_seconds": 0.3182684751227498,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cpu8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__10__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 16,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      13.917490974068642,
+      10.49830172304064,
+      10.948197050020099
+    ],
+    "median_seconds": 10.948197050020099,
+    "pairs_per_s": 22834.81004751746,
+    "rdkit_seconds": 0.07077420921996236,
+    "graph_seconds": 0.3134673899039626,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cpu16__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__10__cpu16__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      6.857142652850598,
+      7.054315138142556,
+      6.810953754931688
+    ],
+    "median_seconds": 6.857142652850598,
+    "pairs_per_s": 36458.334419522675,
+    "rdkit_seconds": 0.07083790423348546,
+    "graph_seconds": 0.317816480062902,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cpu23__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__10__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      7.988461019936949,
+      7.758067874703556,
+      7.866310533601791
+    ],
+    "median_seconds": 7.866310533601791,
+    "pairs_per_s": 31781.0997839582,
+    "rdkit_seconds": 0.07003926718607545,
+    "graph_seconds": 0.3209569239988923,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 522190848,
+    "pdhg_survivors_after_pass3": 6,
+    "highs_milp_calls": 6,
+    "timing_file": "rtx4090/massspecgym_analogs__10__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__10__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 127915,
+    "seconds": [
+      188.86365824006498
+    ],
+    "median_seconds": 188.86365824006498,
+    "pairs_per_s": 1323.706224530632,
+    "rdkit_seconds": 0.07160042598843575,
+    "graph_seconds": 0.32069266587495804,
+    "hit_sha256": "485100073195b21e119b946cde9d98cba82fc531f89bc61a86fbf23a9734e4a7",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 700,
+    "highs_milp_calls": 700,
+    "timing_file": "rtx4090/massspecgym_analogs__15__cpu8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__15__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 127915,
+    "seconds": [
+      66.7083056261763
+    ],
+    "median_seconds": 66.7083056261763,
+    "pairs_per_s": 3747.6592705106896,
+    "rdkit_seconds": 0.07094696303829551,
+    "graph_seconds": 0.321154594887048,
+    "hit_sha256": "485100073195b21e119b946cde9d98cba82fc531f89bc61a86fbf23a9734e4a7",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 700,
+    "highs_milp_calls": 700,
+    "timing_file": "rtx4090/massspecgym_analogs__15__cpu23__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__15__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 127915,
+    "seconds": [
+      144.93577428394929
+    ],
+    "median_seconds": 144.93577428394929,
+    "pairs_per_s": 1724.9019521585838,
+    "rdkit_seconds": 0.07093806518241763,
+    "graph_seconds": 0.31936742598190904,
+    "hit_sha256": "485100073195b21e119b946cde9d98cba82fc531f89bc61a86fbf23a9734e4a7",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 497025024,
+    "pdhg_survivors_after_pass3": 699,
+    "highs_milp_calls": 699,
+    "timing_file": "rtx4090/massspecgym_analogs__15__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_analogs__15__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs_20k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      200,
+      100
+    ],
+    "pairs": 20000,
+    "hits": 3310,
+    "seconds": [
+      5.5681109903380275,
+      2.5640995879657567,
+      1.8465859489515424
+    ],
+    "median_seconds": 2.5640995879657567,
+    "pairs_per_s": 7800.009053418677,
+    "rdkit_seconds": 0.022371844854205847,
+    "graph_seconds": 0.0987112708389759,
+    "hit_sha256": "6d3a5848f4664514988346b00cb088a9ba5a545e413a443ea6930c694b805557",
+    "dense_sha256": "4894d15bcabad42e7284a16f7a14f718b1761f1b9bd05a6b288d2a40b5d16fef",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_analogs_20k__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs_20k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      200,
+      100
+    ],
+    "pairs": 20000,
+    "hits": 3310,
+    "seconds": [
+      9.83849588688463,
+      5.292890496086329,
+      1.1634592046029866
+    ],
+    "median_seconds": 5.292890496086329,
+    "pairs_per_s": 3778.65365149504,
+    "rdkit_seconds": 0.02303535770624876,
+    "graph_seconds": 0.10389635898172855,
+    "hit_sha256": "6d3a5848f4664514988346b00cb088a9ba5a545e413a443ea6930c694b805557",
+    "dense_sha256": "4894d15bcabad42e7284a16f7a14f718b1761f1b9bd05a6b288d2a40b5d16fef",
+    "peak_process_vram_bytes": 486539264,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_analogs_20k__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs_20k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      200,
+      100
+    ],
+    "pairs": 20000,
+    "hits": 3310,
+    "seconds": [
+      1.776328125037253,
+      1.1870692227967083,
+      2.1980816163122654
+    ],
+    "median_seconds": 1.776328125037253,
+    "pairs_per_s": 11259.181070265699,
+    "rdkit_seconds": 0.024063110817223787,
+    "graph_seconds": 0.10242442367598414,
+    "hit_sha256": "6d3a5848f4664514988346b00cb088a9ba5a545e413a443ea6930c694b805557",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_analogs_20k__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_analogs_20k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      200,
+      100
+    ],
+    "pairs": 20000,
+    "hits": 3310,
+    "seconds": [
+      0.6612333250232041,
+      0.6023550573736429,
+      0.6511876969598234
+    ],
+    "median_seconds": 0.6511876969598234,
+    "pairs_per_s": 30713.110971496055,
+    "rdkit_seconds": 0.02170859184116125,
+    "graph_seconds": 0.09968394786119461,
+    "hit_sha256": "6d3a5848f4664514988346b00cb088a9ba5a545e413a443ea6930c694b805557",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 486539264,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_analogs_20k__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 2.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 61,
+    "seconds": [
+      0.16175128193572164,
+      0.15566277597099543,
+      0.15793919982388616
+    ],
+    "median_seconds": 0.15793919982388616,
+    "pairs_per_s": 6331550.375809639,
+    "rdkit_seconds": 0.2245986587367952,
+    "graph_seconds": 1.1520921769551933,
+    "hit_sha256": "53a624ee39306c92c274eb5b78ec7960d21ba35fd3dbaef4d10bb04d342ba220",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_random_1m__2__cpu8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__2__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 2.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 61,
+    "seconds": [
+      0.17441836325451732,
+      0.1702417228370905,
+      0.15773961041122675
+    ],
+    "median_seconds": 0.1702417228370905,
+    "pairs_per_s": 5874000.705202746,
+    "rdkit_seconds": 0.22511800844222307,
+    "graph_seconds": 1.1245977100916207,
+    "hit_sha256": "53a624ee39306c92c274eb5b78ec7960d21ba35fd3dbaef4d10bb04d342ba220",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_random_1m__2__cpu23__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__2__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 2.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 61,
+    "seconds": [
+      0.17411107290536165,
+      0.16137312212958932,
+      0.16617417195811868
+    ],
+    "median_seconds": 0.16617417195811868,
+    "pairs_per_s": 6017782.3558045635,
+    "rdkit_seconds": 0.24168144026771188,
+    "graph_seconds": 1.1544567300006747,
+    "hit_sha256": "53a624ee39306c92c274eb5b78ec7960d21ba35fd3dbaef4d10bb04d342ba220",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 421527552,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_random_1m__2__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__2__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 469,
+    "seconds": [
+      0.38382080802693963,
+      0.377599302213639,
+      0.37829597014933825
+    ],
+    "median_seconds": 0.37829597014933825,
+    "pairs_per_s": 2643432.8644982246,
+    "rdkit_seconds": 0.22619021590799093,
+    "graph_seconds": 1.1419576620683074,
+    "hit_sha256": "36cc874111fd5b08cd759fbc94dd45e9900edfc11905c8d9a8e94a21381caf46",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_random_1m__5__cpu8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__5__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 469,
+    "seconds": [
+      0.4644717941991985,
+      0.41420112922787666,
+      0.4870818918570876
+    ],
+    "median_seconds": 0.4644717941991985,
+    "pairs_per_s": 2152983.265052967,
+    "rdkit_seconds": 0.24001635378226638,
+    "graph_seconds": 1.1867295121774077,
+    "hit_sha256": "36cc874111fd5b08cd759fbc94dd45e9900edfc11905c8d9a8e94a21381caf46",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_random_1m__5__cpu23__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__5__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 5.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 469,
+    "seconds": [
+      0.34941775584593415,
+      0.3471431313082576,
+      0.32832947419956326
+    ],
+    "median_seconds": 0.3471431313082576,
+    "pairs_per_s": 2880656.161138375,
+    "rdkit_seconds": 0.22502614790573716,
+    "graph_seconds": 1.148288727272302,
+    "hit_sha256": "36cc874111fd5b08cd759fbc94dd45e9900edfc11905c8d9a8e94a21381caf46",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 429916160,
+    "pdhg_survivors_after_pass3": 0,
+    "highs_milp_calls": 0,
+    "timing_file": "rtx4090/massspecgym_random_1m__5__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__5__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      7.103718722239137,
+      7.0588035229593515,
+      6.59780813427642
+    ],
+    "median_seconds": 7.0588035229593515,
+    "pairs_per_s": 141667.06818618992,
+    "rdkit_seconds": 0.23179551679641008,
+    "graph_seconds": 1.120778321288526,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": "1edc2971dd3c567f7ab7598fb23e5140dd151e4ea76dee919afe0212c2742521",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 4,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/massspecgym_random_1m__10__cpu8__dense.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__10__cpu8__dense__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      11.86394783295691,
+      9.245091462973505,
+      10.30569995008409
+    ],
+    "median_seconds": 10.30569995008409,
+    "pairs_per_s": 97033.68086044854,
+    "rdkit_seconds": 0.22810298018157482,
+    "graph_seconds": 1.1353077949024737,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": "1edc2971dd3c567f7ab7598fb23e5140dd151e4ea76dee919afe0212c2742521",
+    "peak_process_vram_bytes": 509607936,
+    "pdhg_survivors_after_pass3": 4,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/massspecgym_random_1m__10__cuda8__dense.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__10__cuda8__dense__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      5.217969688586891,
+      5.171894250903279,
+      5.359889589250088
+    ],
+    "median_seconds": 5.217969688586891,
+    "pairs_per_s": 191645.42143417776,
+    "rdkit_seconds": 0.22390296589583158,
+    "graph_seconds": 1.1171379839070141,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 4,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/massspecgym_random_1m__10__cpu8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__10__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 16,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      3.5588271943852305,
+      3.485560862813145,
+      3.5629320181906223
+    ],
+    "median_seconds": 3.5588271943852305,
+    "pairs_per_s": 280991.4461645404,
+    "rdkit_seconds": 0.23683766834437847,
+    "graph_seconds": 1.1200310341082513,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 4,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/massspecgym_random_1m__10__cpu16__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__10__cpu16__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      3.1315153427422047,
+      3.153210582677275,
+      3.019623488653451
+    ],
+    "median_seconds": 3.1315153427422047,
+    "pairs_per_s": 319334.2170006168,
+    "rdkit_seconds": 0.23621465731412172,
+    "graph_seconds": 1.1303506339900196,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 4,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/massspecgym_random_1m__10__cpu23__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__10__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      2.0483399140648544,
+      2.106717756949365,
+      2.1690426729619503
+    ],
+    "median_seconds": 2.106717756949365,
+    "pairs_per_s": 474672.032692244,
+    "rdkit_seconds": 0.22375070117413998,
+    "graph_seconds": 1.1272930400446057,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 507510784,
+    "pdhg_survivors_after_pass3": 4,
+    "highs_milp_calls": 1,
+    "timing_file": "rtx4090/massspecgym_random_1m__10__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__10__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 21232,
+    "seconds": [
+      86.73885295633227
+    ],
+    "median_seconds": 86.73885295633227,
+    "pairs_per_s": 11528.85893595387,
+    "rdkit_seconds": 0.22684574825689197,
+    "graph_seconds": 1.1658384785987437,
+    "hit_sha256": "9cf9e6fdcc6d3bcaa6c28954a05455e245ccc674af1a3c64268795e292a13815",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 208,
+    "highs_milp_calls": 164,
+    "timing_file": "rtx4090/massspecgym_random_1m__15__cpu8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__15__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 23,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 21232,
+    "seconds": [
+      48.217034275177866
+    ],
+    "median_seconds": 48.217034275177866,
+    "pairs_per_s": 20739.558436815765,
+    "rdkit_seconds": 0.27598612988367677,
+    "graph_seconds": 1.3394870096817613,
+    "hit_sha256": "9cf9e6fdcc6d3bcaa6c28954a05455e245ccc674af1a3c64268795e292a13815",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 208,
+    "highs_milp_calls": 164,
+    "timing_file": "rtx4090/massspecgym_random_1m__15__cpu23__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__15__cpu23__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 15.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 21232,
+    "seconds": [
+      59.59753545420244
+    ],
+    "median_seconds": 59.59753545420244,
+    "pairs_per_s": 16779.217334724304,
+    "rdkit_seconds": 0.22396079683676362,
+    "graph_seconds": 1.1349615310318768,
+    "hit_sha256": "9cf9e6fdcc6d3bcaa6c28954a05455e245ccc674af1a3c64268795e292a13815",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 497025024,
+    "pdhg_survivors_after_pass3": 207,
+    "highs_milp_calls": 163,
+    "timing_file": "rtx4090/massspecgym_random_1m__15__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__15__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_1m",
+    "threshold": 20.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 80357,
+    "seconds": [
+      1025.5953446049243
+    ],
+    "median_seconds": 1025.5953446049243,
+    "pairs_per_s": 975.0434274691603,
+    "rdkit_seconds": 0.22394648380577564,
+    "graph_seconds": 1.145095792133361,
+    "hit_sha256": "908b4c099f973b53bcc4a79d8427cc2858144bb0563e8dcde2575ded7b832a05",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 497025024,
+    "pdhg_survivors_after_pass3": 3882,
+    "highs_milp_calls": 3527,
+    "timing_file": "rtx4090/massspecgym_random_1m__20__cuda8__sparse.json",
+    "profile_file": "rtx4090/massspecgym_random_1m__20__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_50k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      50,
+      1000
+    ],
+    "pairs": 50000,
+    "hits": 157,
+    "seconds": [
+      0.4718038672581315,
+      0.5162486480548978,
+      0.612966432236135
+    ],
+    "median_seconds": 0.5162486480548978,
+    "pairs_per_s": 96852.55387764814,
+    "rdkit_seconds": 0.117921425960958,
+    "graph_seconds": 0.6067710258066654,
+    "hit_sha256": "64df26e70ab79f8a40fa3910da83b24be84f6dc523d2cefe0f2da4b8373ddcc3",
+    "dense_sha256": "ea543cbc01dd8273e5ee016678f6415be69b3571a94d2627df246b9b358fe2d0",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_random_50k__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_50k",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      50,
+      1000
+    ],
+    "pairs": 50000,
+    "hits": 157,
+    "seconds": [
+      0.3598658670671284,
+      0.36571150412783027,
+      0.3569940230809152
+    ],
+    "median_seconds": 0.3598658670671284,
+    "pairs_per_s": 138940.65699393806,
+    "rdkit_seconds": 0.11748049827292562,
+    "graph_seconds": 0.6029685940593481,
+    "hit_sha256": "64df26e70ab79f8a40fa3910da83b24be84f6dc523d2cefe0f2da4b8373ddcc3",
+    "dense_sha256": "ea543cbc01dd8273e5ee016678f6415be69b3571a94d2627df246b9b358fe2d0",
+    "peak_process_vram_bytes": 413138944,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_random_50k__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_50k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      50,
+      1000
+    ],
+    "pairs": 50000,
+    "hits": 157,
+    "seconds": [
+      0.47532381024211645,
+      0.42282585613429546,
+      0.3969469638541341
+    ],
+    "median_seconds": 0.42282585613429546,
+    "pairs_per_s": 118251.99257473813,
+    "rdkit_seconds": 0.11846177512779832,
+    "graph_seconds": 0.6068793460726738,
+    "hit_sha256": "64df26e70ab79f8a40fa3910da83b24be84f6dc523d2cefe0f2da4b8373ddcc3",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_random_50k__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "rtx4090",
+    "panel": "massspecgym_random_50k",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      50,
+      1000
+    ],
+    "pairs": 50000,
+    "hits": 157,
+    "seconds": [
+      0.28714817902073264,
+      0.28571486193686724,
+      0.2743779178708792
+    ],
+    "median_seconds": 0.28571486193686724,
+    "pairs_per_s": 174999.6470643806,
+    "rdkit_seconds": 0.12760444497689605,
+    "graph_seconds": 0.6244063870981336,
+    "hit_sha256": "64df26e70ab79f8a40fa3910da83b24be84f6dc523d2cefe0f2da4b8373ddcc3",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 421527552,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "rtx4090/massspecgym_random_50k__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      14.218311740085483,
+      13.884642201010138,
+      14.13219967810437
+    ],
+    "median_seconds": 14.13219967810437,
+    "pairs_per_s": 70760.39277518442,
+    "rdkit_seconds": 0.399284838931635,
+    "graph_seconds": 1.6502068869303912,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": "0d1034b2aa9bb44cc218cc90a5fda24f1809fe25379057cc9dfd70ba99648f7f",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/gnps_random_1m__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      6.119316886877641,
+      7.5071027260273695,
+      5.547769217053428
+    ],
+    "median_seconds": 6.119316886877641,
+    "pairs_per_s": 163416.93337444504,
+    "rdkit_seconds": 0.4027786429505795,
+    "graph_seconds": 1.6562402388080955,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": "0d1034b2aa9bb44cc218cc90a5fda24f1809fe25379057cc9dfd70ba99648f7f",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/gnps_random_1m__10__cpu30__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      8.64526625117287,
+      8.166045902995393,
+      8.187448777025566
+    ],
+    "median_seconds": 8.187448777025566,
+    "pairs_per_s": 122138.16870599,
+    "rdkit_seconds": 0.4011144828982651,
+    "graph_seconds": 1.6185595530550927,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": "0d1034b2aa9bb44cc218cc90a5fda24f1809fe25379057cc9dfd70ba99648f7f",
+    "peak_process_vram_bytes": 541065216,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/gnps_random_1m__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      4.599583511939272,
+      4.4993321150541306,
+      4.2842607269994915
+    ],
+    "median_seconds": 4.4993321150541306,
+    "pairs_per_s": 222255.20909073172,
+    "rdkit_seconds": 0.40263767587020993,
+    "graph_seconds": 1.6472808439284563,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": "0d1034b2aa9bb44cc218cc90a5fda24f1809fe25379057cc9dfd70ba99648f7f",
+    "peak_process_vram_bytes": 541065216,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/gnps_random_1m__10__cuda30__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      10.913731501903385,
+      11.336074530147016,
+      11.092180541018024
+    ],
+    "median_seconds": 11.092180541018024,
+    "pairs_per_s": 90153.59931278412,
+    "rdkit_seconds": 0.3989634409081191,
+    "graph_seconds": 1.620474942959845,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/gnps_random_1m__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      4.482928856974468,
+      4.348870344925672,
+      4.327839683042839
+    ],
+    "median_seconds": 4.348870344925672,
+    "pairs_per_s": 229944.77201805182,
+    "rdkit_seconds": 0.40093698003329337,
+    "graph_seconds": 1.6576179419644177,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/gnps_random_1m__10__cpu30__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      7.730883278185502,
+      5.011798925930634,
+      4.942161627113819
+    ],
+    "median_seconds": 5.011798925930634,
+    "pairs_per_s": 199529.1540580534,
+    "rdkit_seconds": 0.40920103597454727,
+    "graph_seconds": 1.6393995489925146,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 555745280,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/gnps_random_1m__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 11245,
+    "seconds": [
+      3.431494129821658,
+      3.1866475800052285,
+      2.9680375810712576
+    ],
+    "median_seconds": 3.1866475800052285,
+    "pairs_per_s": 313809.4109541788,
+    "rdkit_seconds": 0.40234799892641604,
+    "graph_seconds": 1.632933272048831,
+    "hit_sha256": "366fdebb2547c5d04377bfa8dc55bc885eaed8bda4acfb5099e4268ce8368355",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 570425344,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/gnps_random_1m__10__cuda30__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 20.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 122474,
+    "seconds": [
+      592.3667588559911
+    ],
+    "median_seconds": 592.3667588559911,
+    "pairs_per_s": 1688.143342025557,
+    "rdkit_seconds": 0.4039460311178118,
+    "graph_seconds": 1.6449051778763533,
+    "hit_sha256": "3ce2349a47e24a2552cd47a84e8398301a26fe36d6961b137fe86dc62feef1ee",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 5238,
+    "highs_milp_calls": 4905,
+    "timing_file": "datacenter/gnps_random_1m__20__cpu30__sparse.json",
+    "profile_file": "datacenter/gnps_random_1m__20__cpu30__sparse__profile.json"
+  },
+  {
+    "tier": "datacenter",
+    "panel": "gnps_random_1m",
+    "threshold": 20.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 122474,
+    "seconds": [
+      547.1045807020273
+    ],
+    "median_seconds": 547.1045807020273,
+    "pairs_per_s": 1827.8041077938547,
+    "rdkit_seconds": 0.40534642501734197,
+    "graph_seconds": 1.6461422368884087,
+    "hit_sha256": "3ce2349a47e24a2552cd47a84e8398301a26fe36d6961b137fe86dc62feef1ee",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 528482304,
+    "pdhg_survivors_after_pass3": 5237,
+    "highs_milp_calls": 4904,
+    "timing_file": "datacenter/gnps_random_1m__20__cuda30__sparse.json",
+    "profile_file": "datacenter/gnps_random_1m__20__cuda30__sparse__profile.json"
+  },
+  {
+    "tier": "datacenter",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      43.30045620910823
+    ],
+    "median_seconds": 43.30045620910823,
+    "pairs_per_s": 5773.611224618289,
+    "rdkit_seconds": 0.3132097979541868,
+    "graph_seconds": 1.876027587102726,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/heavy_natural_products__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      24.378486847970635,
+      24.429340708069503,
+      24.1658574428875
+    ],
+    "median_seconds": 24.378486847970635,
+    "pairs_per_s": 10254.943284997651,
+    "rdkit_seconds": 0.3191377269104123,
+    "graph_seconds": 1.8602687949314713,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/heavy_natural_products__10__cpu30__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      23.75728414207697,
+      24.1717981970869,
+      24.425136854173616
+    ],
+    "median_seconds": 24.1717981970869,
+    "pairs_per_s": 10342.63144022645,
+    "rdkit_seconds": 0.31343867001123726,
+    "graph_seconds": 1.8858289700001478,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 553648128,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/heavy_natural_products__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "heavy_natural_products",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 4238,
+    "seconds": [
+      19.762412572046742,
+      19.649622726952657,
+      20.00160877383314
+    ],
+    "median_seconds": 19.762412572046742,
+    "pairs_per_s": 12650.277342839025,
+    "rdkit_seconds": 0.3181634619832039,
+    "graph_seconds": 1.8382972290273756,
+    "hit_sha256": "6757c084e6af9541a5e3f197d4200329a1fa885814e1eb4afe6ed1d880959bb6",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 553648128,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/heavy_natural_products__10__cuda30__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_10m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      3163,
+      3163
+    ],
+    "pairs": 10004569,
+    "hits": 40729,
+    "seconds": [
+      37.35162053303793
+    ],
+    "median_seconds": 37.35162053303793,
+    "pairs_per_s": 267848.3251121821,
+    "rdkit_seconds": 0.4831535348203033,
+    "graph_seconds": 2.2894448840525,
+    "hit_sha256": "7621be1b9ff1d8411ed8194aa060fd5e5958d102bbb23de026c08156b39f889b",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 19,
+    "highs_milp_calls": 10,
+    "timing_file": "datacenter/massspecgym_10m__10__cpu8__sparse.json",
+    "profile_file": "datacenter/massspecgym_10m__10__cpu8__sparse__profile.json"
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_10m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      3163,
+      3163
+    ],
+    "pairs": 10004569,
+    "hits": 40729,
+    "seconds": [
+      21.659174662083387,
+      21.9879083619453,
+      22.588533722097054
+    ],
+    "median_seconds": 21.9879083619453,
+    "pairs_per_s": 455003.21519053675,
+    "rdkit_seconds": 0.494366048136726,
+    "graph_seconds": 2.3212039470672607,
+    "hit_sha256": "7621be1b9ff1d8411ed8194aa060fd5e5958d102bbb23de026c08156b39f889b",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 19,
+    "highs_milp_calls": 10,
+    "timing_file": "datacenter/massspecgym_10m__10__cpu30__sparse.json",
+    "profile_file": "datacenter/massspecgym_10m__10__cpu30__sparse__profile.json"
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_10m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      3163,
+      3163
+    ],
+    "pairs": 10004569,
+    "hits": 40729,
+    "seconds": [
+      19.961791309993714,
+      19.883727866923437,
+      20.106021472951397
+    ],
+    "median_seconds": 19.961791309993714,
+    "pairs_per_s": 501185.93289727916,
+    "rdkit_seconds": 0.4868602459318936,
+    "graph_seconds": 2.2815221820492297,
+    "hit_sha256": "7621be1b9ff1d8411ed8194aa060fd5e5958d102bbb23de026c08156b39f889b",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 593494016,
+    "pdhg_survivors_after_pass3": 19,
+    "highs_milp_calls": 10,
+    "timing_file": "datacenter/massspecgym_10m__10__cuda8__sparse.json",
+    "profile_file": "datacenter/massspecgym_10m__10__cuda8__sparse__profile.json"
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_10m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      3163,
+      3163
+    ],
+    "pairs": 10004569,
+    "hits": 40729,
+    "seconds": [
+      17.610583550063893,
+      17.489864479051903,
+      17.569755817996338
+    ],
+    "median_seconds": 17.569755817996338,
+    "pairs_per_s": 569419.9227147213,
+    "rdkit_seconds": 0.48832053993828595,
+    "graph_seconds": 2.328039415879175,
+    "hit_sha256": "7621be1b9ff1d8411ed8194aa060fd5e5958d102bbb23de026c08156b39f889b",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 593494016,
+    "pdhg_survivors_after_pass3": 19,
+    "highs_milp_calls": 10,
+    "timing_file": "datacenter/massspecgym_10m__10__cuda30__sparse.json",
+    "profile_file": "datacenter/massspecgym_10m__10__cuda30__sparse__profile.json"
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      14.826615241821855,
+      13.82239598990418,
+      13.691581228049472
+    ],
+    "median_seconds": 13.82239598990418,
+    "pairs_per_s": 18086.58934258568,
+    "rdkit_seconds": 0.09555347007699311,
+    "graph_seconds": 0.40413243509829044,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": "d0a11eda9c8b67801a4e6d410522bd9bca3e55d2d57e82e8273172b2a5b1a734",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_analogs__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      6.547817314043641,
+      6.307894279947504,
+      5.819294997025281
+    ],
+    "median_seconds": 6.307894279947504,
+    "pairs_per_s": 39632.87729706221,
+    "rdkit_seconds": 0.09685582690872252,
+    "graph_seconds": 0.4175511028151959,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": "d0a11eda9c8b67801a4e6d410522bd9bca3e55d2d57e82e8273172b2a5b1a734",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_analogs__10__cpu30__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      9.317252222215757,
+      9.074147660983726,
+      8.964307096786797
+    ],
+    "median_seconds": 9.074147660983726,
+    "pairs_per_s": 27550.796982831725,
+    "rdkit_seconds": 0.09650199697352946,
+    "graph_seconds": 0.40727496496401727,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": "d0a11eda9c8b67801a4e6d410522bd9bca3e55d2d57e82e8273172b2a5b1a734",
+    "peak_process_vram_bytes": 541065216,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_analogs__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      5.206970690982416,
+      4.731394828064367,
+      5.222581829177216
+    ],
+    "median_seconds": 5.206970690982416,
+    "pairs_per_s": 48012.56139831117,
+    "rdkit_seconds": 0.09624372702091932,
+    "graph_seconds": 0.4034047359600663,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": "d0a11eda9c8b67801a4e6d410522bd9bca3e55d2d57e82e8273172b2a5b1a734",
+    "peak_process_vram_bytes": 541065216,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_analogs__10__cuda30__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      13.198569828877226,
+      13.156432697083801,
+      13.692712618038058
+    ],
+    "median_seconds": 13.198569828877226,
+    "pairs_per_s": 18941.446174950226,
+    "rdkit_seconds": 0.0948250531218946,
+    "graph_seconds": 0.4031137730926275,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_analogs__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      5.7570431309286505,
+      6.23203862295486,
+      5.614957568934187
+    ],
+    "median_seconds": 5.7570431309286505,
+    "pairs_per_s": 43425.06983436014,
+    "rdkit_seconds": 0.09557859902270138,
+    "graph_seconds": 0.41282603587023914,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_analogs__10__cpu30__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      8.599436776945367,
+      8.63253027596511,
+      8.515330996131524
+    ],
+    "median_seconds": 8.599436776945367,
+    "pairs_per_s": 29071.67137622742,
+    "rdkit_seconds": 0.09407298802398145,
+    "graph_seconds": 0.4033905020914972,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 553648128,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_analogs__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_analogs",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      500,
+      500
+    ],
+    "pairs": 250000,
+    "hits": 43539,
+    "seconds": [
+      4.693986198166385,
+      4.6805505570955575,
+      4.630767833208665
+    ],
+    "median_seconds": 4.6805505570955575,
+    "pairs_per_s": 53412.51994832283,
+    "rdkit_seconds": 0.09529962902888656,
+    "graph_seconds": 0.40338407806120813,
+    "hit_sha256": "4ab159647d52c6b55da97bd168b63ff629c8567787a8ad2621032fe68bd22c6d",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 553648128,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_analogs__10__cuda30__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      7.950332076987252,
+      7.77292069606483,
+      7.886844820808619
+    ],
+    "median_seconds": 7.886844820808619,
+    "pairs_per_s": 126793.41647012049,
+    "rdkit_seconds": 0.3052653099875897,
+    "graph_seconds": 1.4360622488893569,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": "1edc2971dd3c567f7ab7598fb23e5140dd151e4ea76dee919afe0212c2742521",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_random_1m__10__cpu8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      4.7196506389882416,
+      3.5153786370065063,
+      3.822780462913215
+    ],
+    "median_seconds": 3.822780462913215,
+    "pairs_per_s": 261589.70144938244,
+    "rdkit_seconds": 0.3177747370209545,
+    "graph_seconds": 1.454867515945807,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": "1edc2971dd3c567f7ab7598fb23e5140dd151e4ea76dee919afe0212c2742521",
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_random_1m__10__cpu30__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      4.434795549837872,
+      4.5030164669733495,
+      4.425069442950189
+    ],
+    "median_seconds": 4.434795549837872,
+    "pairs_per_s": 225489.5380772532,
+    "rdkit_seconds": 0.30583205400034785,
+    "graph_seconds": 1.4718669049907476,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": "1edc2971dd3c567f7ab7598fb23e5140dd151e4ea76dee919afe0212c2742521",
+    "peak_process_vram_bytes": 530579456,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_random_1m__10__cuda8__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "dense",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      3.447991447057575,
+      2.772297851042822,
+      2.8990988079458475
+    ],
+    "median_seconds": 2.8990988079458475,
+    "pairs_per_s": 344934.77671723394,
+    "rdkit_seconds": 0.3113454030826688,
+    "graph_seconds": 1.4493018661160022,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": "1edc2971dd3c567f7ab7598fb23e5140dd151e4ea76dee919afe0212c2742521",
+    "peak_process_vram_bytes": 541065216,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_random_1m__10__cuda30__dense.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      5.777832227060571,
+      5.580687041161582,
+      5.646899744169787
+    ],
+    "median_seconds": 5.646899744169787,
+    "pairs_per_s": 177088.3219650681,
+    "rdkit_seconds": 0.3065339350141585,
+    "graph_seconds": 1.4662548650521785,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_random_1m__10__cpu8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      3.0425120489671826,
+      2.5472614699974656,
+      2.5391291310079396
+    ],
+    "median_seconds": 2.5472614699974656,
+    "pairs_per_s": 392578.46584590897,
+    "rdkit_seconds": 0.3164723908994347,
+    "graph_seconds": 1.4675777039956301,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_random_1m__10__cpu30__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 8,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      2.4770269088912755,
+      2.420737224863842,
+      2.397030465072021
+    ],
+    "median_seconds": 2.420737224863842,
+    "pairs_per_s": 413097.2952077632,
+    "rdkit_seconds": 0.30351917585358024,
+    "graph_seconds": 1.4262732488568872,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 553648128,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_random_1m__10__cuda8__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 10.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 4066,
+    "seconds": [
+      2.114746561041102,
+      1.9916747738607228,
+      1.7520946078002453
+    ],
+    "median_seconds": 1.9916747738607228,
+    "pairs_per_s": 502090.0064228708,
+    "rdkit_seconds": 0.3173899189569056,
+    "graph_seconds": 1.4444106069859117,
+    "hit_sha256": "f14ab1c8c3c436a113b90ba1c5452fb3c772e0b823a6861d42e5f79392d93aaa",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 543162368,
+    "pdhg_survivors_after_pass3": null,
+    "highs_milp_calls": null,
+    "timing_file": "datacenter/massspecgym_random_1m__10__cuda30__sparse.json",
+    "profile_file": null
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 20.0,
+    "mode": "sparse",
+    "backend": "cpu",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 80357,
+    "seconds": [
+      431.52008065907285
+    ],
+    "median_seconds": 431.52008065907285,
+    "pairs_per_s": 2317.3892590877153,
+    "rdkit_seconds": 0.30773828900419176,
+    "graph_seconds": 1.4618854708969593,
+    "hit_sha256": "908b4c099f973b53bcc4a79d8427cc2858144bb0563e8dcde2575ded7b832a05",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 0,
+    "pdhg_survivors_after_pass3": 3879,
+    "highs_milp_calls": 3524,
+    "timing_file": "datacenter/massspecgym_random_1m__20__cpu30__sparse.json",
+    "profile_file": "datacenter/massspecgym_random_1m__20__cpu30__sparse__profile.json"
+  },
+  {
+    "tier": "datacenter",
+    "panel": "massspecgym_random_1m",
+    "threshold": 20.0,
+    "mode": "sparse",
+    "backend": "cuda",
+    "host_threads": 30,
+    "shape": [
+      1000,
+      1000
+    ],
+    "pairs": 1000000,
+    "hits": 80357,
+    "seconds": [
+      403.7429130950477
+    ],
+    "median_seconds": 403.7429130950477,
+    "pairs_per_s": 2476.8236607154604,
+    "rdkit_seconds": 0.31276818504557014,
+    "graph_seconds": 1.4632768279407173,
+    "hit_sha256": "908b4c099f973b53bcc4a79d8427cc2858144bb0563e8dcde2575ded7b832a05",
+    "dense_sha256": null,
+    "peak_process_vram_bytes": 528482304,
+    "pdhg_survivors_after_pass3": 3882,
+    "highs_milp_calls": 3527,
+    "timing_file": "datacenter/massspecgym_random_1m__20__cuda30__sparse.json",
+    "profile_file": "datacenter/massspecgym_random_1m__20__cuda30__sparse__profile.json"
+  }
+]

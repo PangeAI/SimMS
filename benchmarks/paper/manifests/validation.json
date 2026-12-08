@@ -1,0 +1,35 @@
+{
+  "completed_measurements": {
+    "rtx4090": {
+      "timing_configurations": 93,
+      "timed_calls": 235,
+      "nvml_samples": 71015,
+      "timings_with_lightweight_counts": 10
+    },
+    "datacenter": {
+      "timing_configurations": 36,
+      "timed_calls": 96,
+      "nvml_samples": 57640,
+      "timings_with_lightweight_counts": 8
+    },
+    "backend_parity": {
+      "comparisons": 91,
+      "mismatches": 0
+    },
+    "cross_host_parity": {
+      "comparisons": 122,
+      "mismatches": 0
+    },
+    "sparse_dense_parity": {
+      "comparisons": 38,
+      "mismatches": 0
+    },
+    "direct_oracle": {
+      "comparisons": 36,
+      "score_mismatches": 0,
+      "flag_mismatches": 0,
+      "max_abs_diff": 5.135127878475032e-10
+    }
+  },
+  "errors": []
+}
