@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+title: "SimMS-GPU: Certified CPU/CUDA Exact Myopic MCES and Mass Spectrometry Similarity"
+message: "If you use this software, please cite the software archive and the corresponding paper."
+type: software
+version: "1.2.0"
+date-released: "2026-12-08"
+license: MIT
+repository-code: "https://github.com/PangeAI/SimMS"
+doi: "10.5281/zenodo.24982632"
+authors:
+  - family-names: Onoprishvili
+    given-names: Tornike
+    orcid: "https://orcid.org/0009-0002-0259-4714"
+    affiliation: "Independent Researcher"
+preferred-citation:
+  type: article
+  title: "SimMS-GPU: Fast Exact Myopic MCES at Ten-Million-Pair Scale"
+  authors:
+    - family-names: Onoprishvili
+      given-names: Tornike
+      orcid: "https://orcid.org/0009-0002-0259-4714"
+      affiliation: "Independent Researcher"
+  journal: "ChemRxiv"
+  year: 2026
+  doi: "10.26434/chemrxiv.15013521/v1"
+references:
+  - type: article
+    title: "SimMS: A GPU-Accelerated Cosine Similarity implementation for Tandem Mass Spectrometry"
+    authors:
+      - family-names: Onoprishvili
+        given-names: Tornike
+        orcid: "https://orcid.org/0009-0002-0259-4714"
+      - family-names: Yuan
+        given-names: Jui-Hung
+      - family-names: Petrov
+        given-names: Kamen
+      - family-names: Ingalalli
+        given-names: Vijay
+      - family-names: Khederlarian
+        given-names: Lila
+      - family-names: Leuchtenmuller
+        given-names: Niklas
+      - family-names: Chandra
+        given-names: Sona
+      - family-names: Duarte
+        given-names: Aurelien
+      - family-names: Bender
+        given-names: Andreas
+      - family-names: Gloaguen
+        given-names: Yoann
+    journal: "Bioinformatics"
+    year: 2025
+    month: 2
+    doi: "10.1093/bioinformatics/btaf081"

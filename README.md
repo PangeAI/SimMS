@@ -1,5 +1,7 @@
 # SimMS
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982632.svg)](https://doi.org/10.5281/zenodo.24982632)
+
 SimMS compares tandem mass spectra on an NVIDIA GPU using the scoring algorithms in matchms 1.0.0. A score matrix has one row per reference and one column per query. Peak-matching cosine methods also return the number of assigned peaks.
 
 ## Installation
@@ -214,4 +216,4 @@ Use `idx_row` and `idx_col` to score only a supplied set of coordinate pairs. Re
 }
 ```
 
-Full reproducibility scripts, deterministic molecular axes (`seed=4060`), and benchmark manifests for the Myopic MCES paper are available in [`benchmarks/paper/`](benchmarks/paper/).
+Full reproducibility scripts, deterministic molecular axes (`seed=4060`), and benchmark manifests for the Myopic MCES paper are available in [`benchmarks/paper/`](benchmarks/paper/) and persistently archived on Zenodo ([`10.5281/zenodo.24982632`](https://doi.org/10.5281/zenodo.24982632)).
